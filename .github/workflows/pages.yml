@@ -28,7 +28,7 @@ jobs:
       - run: pnpm install --frozen-lockfile
       - run: pnpm check
       - run: pnpm site
-      - run: pnpm docs:site
+      - run: node scripts/docs-site.mjs build
       - uses: actions/configure-pages@v6
       - uses: actions/upload-pages-artifact@v5
         with:

@@ -30,7 +30,7 @@ const open = async (page, address = "famous.html#solve=park-3.13") => {
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await serve(page);
-  await page.goto(`http://kyuubu.test/${address}`);
+  await page.goto(`/${address}`);
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   return errors;
 };

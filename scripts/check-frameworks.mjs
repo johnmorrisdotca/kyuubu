@@ -291,6 +291,7 @@ for (const [name, project] of Object.entries(projects)) {
 // Open each built page in a browser and turn the cube: it has to draw, take the key, turn, and hand the turn back.
 if (process.env.KYUUBU_BROWSER !== "none") {
   const { chromium, webkit } = createRequire(import.meta.url)(process.env.KYUUBU_BROWSER ?? "@playwright/test");
+  const origin = `http://check.test:${process.env.KYUUBU_TEST_PORT ?? "8751"}`;
   const { solvedCube, turnCube, parseMove } = await import("../dist/index.js");
   const wanted = turnCube(solvedCube(3), 3, parseMove("R", 3));
   const types = {
@@ -310,7 +311,7 @@ if (process.env.KYUUBU_BROWSER !== "none") {
       const tab = await context.newPage();
       const errors = [];
       tab.on("pageerror", (error) => errors.push(String(error)));
-      await tab.route("http://check.test/**", (route) => {
+      await tab.route(`${origin}/**`, (route) => {
         let file = join(out, decodeURIComponent(new URL(route.request().url()).pathname));
         if (existsSync(file) && statSync(file).isDirectory()) file = join(file, "index.html");
         if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
@@ -319,7 +320,7 @@ if (process.env.KYUUBU_BROWSER !== "none") {
           contentType: types[extname(file)] ?? "application/octet-stream",
         });
       });
-      await tab.goto("http://check.test/");
+      await tab.goto(`${origin}/`);
       let turned = "";
       let state = "";
       try {

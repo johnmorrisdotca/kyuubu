@@ -23,7 +23,7 @@ async function open(page, address = "cuboids.html?lang=en") {
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await serve(page);
-  await page.goto(`http://kyuubu.test/${address}`);
+  await page.goto(`/${address}`);
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   await expect(page.locator(`#stage ${stage}`)).toBeVisible();
   return errors;
@@ -74,7 +74,7 @@ test("opens on a floppy, solved, and the other pages link to it", async ({ page 
   await sound(page, errors);
   for (const address of ["", "famous.html", "cubes.html"]) {
     await serve(page);
-    await page.goto(`http://kyuubu.test/${address}?lang=en`);
+    await page.goto(`/${address}?lang=en`);
     await expect(page.locator('header a[href="cuboids.html"], nav a[href="cuboids.html"]').first()).toHaveText(
       "Cuboids",
     );

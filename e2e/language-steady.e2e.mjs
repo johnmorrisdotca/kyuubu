@@ -1,38 +1,11 @@
 // Switching English and Japanese moves nothing that matters: at a fixed window, the board keeps its place and its size
 // and the main controls stay where they were, there and back. Each language's words have room kept for them.
-import { existsSync, readFileSync } from "node:fs";
-import { dirname, join } from "node:path";
-import { fileURLToPath } from "node:url";
 import { expect, test } from "@playwright/test";
 
-const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
-const TYPES = {
-  ".html": "text/html",
-  ".js": "text/javascript",
-  ".mjs": "text/javascript",
-  ".css": "text/css",
-  ".json": "application/json",
-  ".svg": "image/svg+xml",
-  ".png": "image/png",
-  ".jpg": "image/jpeg",
-  ".webp": "image/webp",
-  ".wasm": "application/wasm",
-};
+import { serve } from "./page.mjs";
+
 const BOARD = ".cube-stage";
 const CONTROLS = "#sizes, #scramble, #undo";
-const PAGE = "?seed=42";
-
-async function serve(page) {
-  await page.route("http://steady.test/**", (route) => {
-    const { pathname } = new URL(route.request().url());
-    const file = join(site, pathname.endsWith("/") ? `${pathname}index.html` : pathname);
-    if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
-    return route.fulfill({
-      body: readFileSync(file),
-      contentType: TYPES[file.slice(file.lastIndexOf("."))] ?? "application/octet-stream",
-    });
-  });
-}
 
 const places = (page) =>
   page.evaluate(
@@ -62,7 +35,7 @@ for (const width of [390, 828, 1280])
     test.setTimeout(60000);
     await serve(page);
     await page.setViewportSize({ width, height: 900 });
-    await page.goto(`http://steady.test/${PAGE}`);
+    await page.goto("/?seed=42");
     await expect(page.locator(BOARD).first()).toBeVisible();
     await page.locator('[data-lang="en"]').first().click();
     const english = await places(page);

@@ -33,6 +33,8 @@
     "rules": {
       "complexity": { "noImportantStyles": "off" },
       "correctness": {
+        "noNestedComponentDefinitions": "error",
+        "noReactPropAssignments": "error",
         "noUnusedImports": "error",
         "useExhaustiveDependencies": "error",
         "useHookAtTopLevel": "error"
@@ -41,7 +43,8 @@
         "noFloatingPromises": "error",
         "noMisusedPromises": "error",
         "noUselessAssignment": "error",
-        "useExhaustiveSwitchCases": "error"
+        "useExhaustiveSwitchCases": "error",
+        "useReactCompiler": "error"
       },
       "performance": { "noDelete": "error" },
       "style": {
@@ -85,7 +88,7 @@
       "linter": { "rules": { "suspicious": { "noTemplateCurlyInString": "off" } } }
     },
     {
-      // The replay fixture's after() returns cube stickers. It is not a test hook.
+      // The replay fixture's after() returns cube stickers from notation.
       "includes": ["test/solve.replay.test.ts", "test/solve.replay-scrub.test.ts"],
       "linter": { "rules": { "suspicious": { "noDuplicateTestHooks": "off" } } }
     }

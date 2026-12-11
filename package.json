@@ -194,7 +194,7 @@
     "solve:check": "pnpm build && node scripts/solve-check.mjs",
     "screenshots:readme": "pnpm site && node scripts/readme-pictures.mjs",
     "test:readme": "pnpm build && node scripts/check-readme-examples.mjs",
-    "docs:site": "pnpm build && node scripts/docs-site.mjs build",
+    "docs:site": "pnpm site && node scripts/docs-site.mjs build",
     "docs:check": "pnpm build && node scripts/docs-site.mjs check",
     "size": "node scripts/docs-site.mjs size",
     "format": "biome check --write .",

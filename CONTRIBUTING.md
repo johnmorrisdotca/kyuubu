@@ -100,12 +100,14 @@ Open an [issue](https://github.com/johnmorrisdotca/kyuubu/issues). Include:
 ### Commands and rules
 
 ```sh
-pnpm check          # lint, types, tests and a build: the same as CI
-pnpm test:site      # the demo in real browsers: builds it, then taps it
+pnpm check          # Biome, types, build, Vitest coverage and package checks
+pnpm test:site      # Playwright flows, screenshots and axe checks
 pnpm test:cli       # the command line, run as a child process
 pnpm test:package   # npm pack, install the tarball, import every entry, run the command
 pnpm site           # builds the demo into ./site
 ```
+
+Kyuubu extends the Biome configuration published by `@johnmorrisdotca/kazoku-ui` and uses the local `biome.jsonc` for its own settings.
 
 | Path | Holds |
 | --- | --- |

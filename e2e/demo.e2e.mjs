@@ -198,15 +198,15 @@ test("the language is chosen by a tap, remembered, and overruled by the address"
   await sound(page, errors);
   await page.reload();
   await expect(page.locator(id("scramble"))).toHaveText("スクランブル");
-  await page.goto("http://kyuubu.test/?lang=en");
+  await page.goto("/?lang=en");
   await expect(page.locator(id("scramble"))).toHaveText("Scramble");
   await panel(page, "keys");
   await expect(page.locator("#panel-keys tbody tr")).toHaveCount(8);
   await sound(page, errors);
 });
 
-test("a browser set to Japanese is answered in Japanese", async ({ browser }) => {
-  const context = await browser.newContext({ locale: "ja-JP", viewport: { width: 390, height: 844 } });
+test("a browser set to Japanese is answered in Japanese", async ({ baseURL, browser }) => {
+  const context = await browser.newContext({ baseURL, locale: "ja-JP", viewport: { width: 390, height: 844 } });
   const page = await context.newPage();
   const errors = await open(page, "");
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");

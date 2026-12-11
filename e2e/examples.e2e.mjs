@@ -78,7 +78,7 @@ test("the code, run as written, makes the cube beside it", async ({ page }) => {
   // The code as the page would run it: its import is the package, here served from the page, and its element a box.
   const made = await page.evaluate(async (source) => {
     const body = source
-      .replace('from "@johnmorrisdotca/kyuubu"', 'from "http://kyuubu.test/dist/index.js"')
+      .replace('"@johnmorrisdotca/kyuubu"', JSON.stringify(new URL("/dist/index.js", location.href).href))
       .replace('document.getElementById("cube")', "window.__box");
     const box = document.createElement("div");
     box.style.cssText = "width:160px;height:160px;position:relative";
@@ -117,7 +117,7 @@ test.describe("on the page of turning cubes", () => {
   const frame = (page) => page.getByTestId("embed-frame");
   const goto = async (page) => {
     await serve(page);
-    await page.goto("http://kyuubu.test/cubes.html?lang=en");
+    await page.goto("/cubes.html?lang=en");
     await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   };
 

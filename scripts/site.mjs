@@ -134,9 +134,11 @@ writeFileSync("site/famous.html", fillPage("famous.html"));
 writeFileSync("site/cubes.html", fillPage("cubes.html"));
 writeFileSync("site/builder.html", fillPage("builder.html"));
 writeFileSync("site/cuboids.html", fillPage("cuboids.html"));
+// Keep the shared source intact. The demo and docs copy use AA contrast for muted text on light paper.
+const familyCss = readFileSync("demo/family.css", "utf8");
+writeFileSync("site/family.css", `${familyCss.slice(familyCss.indexOf("\n") + 1)}\n:root { --muted: #646862; }\n`);
 for (const file of [
   "downloads.js",
-  "family.css",
   "kyuubu.css",
   "cuboids.css",
   "app.js",

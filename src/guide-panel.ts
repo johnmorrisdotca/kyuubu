@@ -185,7 +185,7 @@ export function mountGuide(host: HTMLElement, view: CubeView, options: GuidePane
   let spoken = "";
   const paint = (heard: GuideHeard | null) => {
     root.setAttribute("aria-label", say("guideLabel"));
-    root.dataset.lang = language;
+    root.lang = language;
     back.textContent = say("guideTakeBack");
     doIt.textContent = say("guideDoIt");
     const next = guide.next;

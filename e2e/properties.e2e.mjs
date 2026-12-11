@@ -11,7 +11,7 @@ async function bare(page) {
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await serve(page);
-  await page.goto("http://kyuubu.test/api.html");
+  await page.goto("/api.html");
   await page.evaluate(() => import("/dist/element-define.js"));
   return errors;
 }

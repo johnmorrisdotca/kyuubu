@@ -10,18 +10,23 @@ const site = join(dirname(fileURLToPath(import.meta.url)), "..", "site");
 const TYPES = {
   ".html": "text/html",
   ".js": "text/javascript",
+  ".mjs": "text/javascript",
   ".css": "text/css",
   ".json": "application/json",
+  ".svg": "image/svg+xml",
   ".png": "image/png",
+  ".jpg": "image/jpeg",
+  ".webp": "image/webp",
+  ".wasm": "application/wasm",
 };
 
-/** The built site answered at http://kyuubu.test/, with no port and no server. */
+/** Answer requests for the Playwright base URL from site/ without opening a listening socket. */
 export async function serve(page) {
   if (!existsSync(join(site, "index.html")))
     throw new Error("site/ is not built: run `pnpm site` first (`pnpm test:site` does)");
-  await page.route("http://kyuubu.test/**", (route) => {
+  await page.route("/**", (route) => {
     const { pathname } = new URL(route.request().url());
-    const file = join(site, pathname === "/" ? "index.html" : pathname);
+    const file = join(site, decodeURIComponent(pathname.endsWith("/") ? `${pathname}index.html` : pathname));
     if (!existsSync(file)) return route.fulfill({ status: 404, body: "" });
     return route.fulfill({
       body: readFileSync(file),
@@ -38,7 +43,7 @@ export async function open(page, query = "?lang=en") {
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await serve(page);
-  await page.goto(`http://kyuubu.test/${query}`);
+  await page.goto(`/${query}`);
   await expect(page.locator(":is(#stage, #player) [data-kyuubu]")).toBeVisible();
   return errors;
 }

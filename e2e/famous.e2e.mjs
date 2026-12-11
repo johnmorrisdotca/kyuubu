@@ -6,7 +6,7 @@ import { serve } from "./page.mjs";
 const player = (page) => page.locator("[data-kyuubu-player]");
 const open = async (page, address = "famous.html") => {
   await serve(page);
-  await page.goto(`http://kyuubu.test/${address}`);
+  await page.goto(`/${address}`);
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
 };
 
@@ -96,7 +96,7 @@ test("the embed code is written for what is showing, and the embed page plays it
   expect(await page.getByTestId("e-link").inputValue()).toMatch(/famous\.html#solve=du-3\.47$/);
   const src = /src="([^"]+)"/.exec(frame)[1].replace(/&amp;/g, "&");
   await page.setViewportSize({ width: 360, height: 600 });
-  await page.goto(`http://kyuubu.test/${new URL(src).pathname.split("/").pop()}${new URL(src).hash}&autoplay=1`);
+  await page.goto(`/${new URL(src).pathname.split("/").pop()}${new URL(src).hash}&autoplay=1`);
   await expect(player(page)).toHaveAttribute("data-ended", "true", { timeout: 8000 });
   expect(await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth)).toBeLessThanOrEqual(0);
 });
@@ -133,7 +133,7 @@ test("on the cube's own page a pasted solve with comments is turned, and a big c
   page,
 }) => {
   await serve(page);
-  await page.goto("http://kyuubu.test/?lang=en");
+  await page.goto("/?lang=en");
   await expect(page.locator("#stage [data-kyuubu]")).toBeVisible();
   await page.locator("#tab-moves").click();
   await page.getByTestId("moves").fill("x' // inspection\nr' U F // cross");

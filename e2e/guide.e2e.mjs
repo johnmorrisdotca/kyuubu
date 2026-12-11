@@ -149,7 +149,7 @@ test("the hint is in Japanese too, and the cube's corners are rounded", async ({
 
 test("the player hands the cube over to follow a famous solve by hand", async ({ page }) => {
   await serve(page);
-  await page.goto("http://kyuubu.test/famous.html?lang=en");
+  await page.goto("/famous.html?lang=en");
   const player = page.locator("[data-kyuubu-player]");
   await expect(player).toHaveAttribute("data-position", "0");
   await tap(page, '[data-kyuubu-player] [data-act="follow"]');

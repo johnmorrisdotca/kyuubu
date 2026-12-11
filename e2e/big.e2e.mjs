@@ -22,10 +22,8 @@ for (const size of [3, 6, 7]) {
   }) => {
     test.skip(browserName !== "chromium", "CPU slowdown is Chromium's");
     await serve(page);
-    await page.route("http://kyuubu.test/perf.html", (route) =>
-      route.fulfill({ contentType: "text/html", body: BARE }),
-    );
-    await page.goto("http://kyuubu.test/perf.html");
+    await page.route("/perf.html", (route) => route.fulfill({ contentType: "text/html", body: BARE }));
+    await page.goto("/perf.html");
     await page.evaluate(async (n) => {
       const { CubeView, randomScramble, solvedCube, turnAll } = await import("/dist/index.js");
       const state = turnAll(

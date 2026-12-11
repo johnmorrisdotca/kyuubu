@@ -229,7 +229,7 @@ export function mountCuboidPlayer(host: HTMLElement, options: CuboidPlayerOption
   };
 
   const paint = () => {
-    root.dataset.lang = language;
+    root.lang = language;
     for (const one of labelled) one.text.textContent = say(one.key);
     const status = replay?.status ?? null;
     root.dataset.playing = String(status?.playing === true);

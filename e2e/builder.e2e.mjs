@@ -6,7 +6,6 @@ import { CUBE_OPTION_GROUPS, CUBE_OPTIONS } from "../dist/index.js";
 
 import { serve } from "./page.mjs";
 
-const HOST = "http://kyuubu.test/";
 const code = (page) => page.getByTestId("bld-code");
 const stage = (page) => page.getByTestId("bld-stage");
 const tab = (page, format) => page.locator(`#bld-formats [data-format="${format}"]`);
@@ -16,7 +15,7 @@ const open = async (page, address = "builder.html?lang=en") => {
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await serve(page);
-  await page.goto(`${HOST}${address}`);
+  await page.goto(`/${address}`);
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   return errors;
 };
@@ -181,7 +180,7 @@ test("a link opens the same cube, with the same code", async ({ page, context })
   const here = await stage(page).locator("[data-kyuubu]").getAttribute("data-state");
   const other = await context.newPage();
   await serve(other);
-  await other.goto(`${HOST}builder.html${hash}`);
+  await other.goto(`/builder.html${hash}`);
   await expect(other.locator("html")).toHaveAttribute("data-ready", "true");
   await expect(other.locator('#bld-makers [data-maker="player"]')).toHaveAttribute("aria-pressed", "true");
   await expect(other.getByTestId("bld-code")).toHaveText(text);
@@ -200,7 +199,7 @@ test.describe("the copied code makes the same cube", () => {
     const text = await code(page).textContent();
     const same = await page.evaluate(async (source) => {
       const body = source
-        .replace('"@johnmorrisdotca/kyuubu"', '"http://kyuubu.test/dist/index.js"')
+        .replace('"@johnmorrisdotca/kyuubu"', JSON.stringify(new URL("/dist/index.js", location.href).href))
         .replace('document.getElementById("cube")', "window.__box");
       const box = document.createElement("div");
       box.style.cssText = "width:300px;height:300px;position:relative";
@@ -271,7 +270,7 @@ test.describe("the copied code makes the same cube", () => {
     let src = /src="([^"]+)"/
       .exec(await code(page).textContent())[1]
       .replaceAll("&amp;", "&")
-      .replace("https://johnmorrisdotca.github.io/kyuubu/", HOST);
+      .replace("https://johnmorrisdotca.github.io/kyuubu/", "/");
     const solve = await context.newPage();
     await serve(solve);
     await solve.goto(src);
@@ -298,7 +297,7 @@ test.describe("the copied code makes the same cube", () => {
     src = /src="([^"]+)"/
       .exec(await code(page).textContent())[1]
       .replaceAll("&amp;", "&")
-      .replace("https://johnmorrisdotca.github.io/kyuubu/", HOST);
+      .replace("https://johnmorrisdotca.github.io/kyuubu/", "/");
     const turning = await context.newPage();
     await serve(turning);
     await turning.goto(src);
@@ -349,10 +348,10 @@ test("the page is in Japanese when asked, and fits a phone, light and dark", asy
 test("the header links to it from the other pages", async ({ page }) => {
   await serve(page);
   for (const address of ["", "famous.html", "cubes.html"]) {
-    await page.goto(`${HOST}${address}?lang=en`);
+    await page.goto(`/${address}?lang=en`);
     await expect(page.locator('a[href="builder.html"]').first()).toHaveText("Builder");
   }
-  await page.goto(`${HOST}famous.html?lang=ja`);
+  await page.goto("/famous.html?lang=ja");
   await expect(page.locator('a[href="builder.html"]').first()).toHaveText("ビルダー");
   await page.locator('a[href="builder.html"]').first().click();
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
@@ -363,14 +362,14 @@ test("the cloth is an option of the player: the code says it, the stage wears it
   page,
 }) => {
   await serve(page);
-  await page.goto(`${HOST}builder.html?lang=en#make=player`);
+  await page.goto("/builder.html?lang=en#make=player");
   await expect(code(page)).not.toHaveText("");
   const blue = page.locator('[data-option="cloth"] button[data-value="blue"]');
   await blue.click();
   await expect(code(page)).toContainText("blue");
   await expect(stage(page).locator(".kyuubu-player")).toHaveCSS("--kyuubu-player-felt", "#2865a6");
-  await page.goto(`${HOST}embed.html#scramble=R+U&moves=U'+R'&cloth=red`);
+  await page.goto("/embed.html#scramble=R+U&moves=U'+R'&cloth=red");
   await expect(page.locator(".kyuubu-player")).toHaveCSS("--kyuubu-player-felt", "#a3342e");
-  await page.goto(`${HOST}embed.html#scramble=R+U&moves=U'+R'&cloth=plaid`);
+  await page.goto("/embed.html#scramble=R+U&moves=U'+R'&cloth=plaid");
   await expect(page.locator(".kyuubu-player-cube")).toHaveCSS("background-color", "rgba(0, 0, 0, 0)");
 });

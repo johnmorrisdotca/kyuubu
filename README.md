@@ -1122,14 +1122,21 @@ Kyuubu is one of thirty-two packages, each made for the same site, each at
 
 ```sh
 pnpm install --frozen-lockfile
-pnpm check             # lint, types, tests and the build
-pnpm test:site         # the demo in real browsers
+pnpm check             # Biome, strict types, build, Vitest coverage and package checks
+pnpm lint              # Biome formatting and lint checks
+pnpm test --coverage   # Vitest and the coverage floor (run pnpm build first)
+pnpm exec playwright install chromium webkit
+pnpm test:site         # Playwright flows, screenshots and axe checks
 pnpm test:cli          # the command line, as a child process
 pnpm test:package      # pack it as npm does, install it and import every entry
 pnpm test:frameworks   # the framework examples, built from the packed tarball and played
 pnpm test:readme       # every TypeScript and JavaScript example in this README, type-checked and run
 pnpm screenshots:readme  # retake the README's pictures into docs/images (builds the demo first)
 ```
+
+Vitest enforces line, branch, function and statement coverage floors. Playwright uses port 8751 for its routed test URL. Set `KYUUBU_TEST_PORT` for an assigned worktree port. The visual tests use desktop Chromium on x64 Linux. To refresh the baselines there, run `pnpm test:site e2e/quality.e2e.mjs --project=chromium-desk --update-snapshots`.
+
+`pnpm check` で Biome、型、ビルド、Vitest のカバレッジ下限、パッケージを確認できます。`pnpm test:site` では Playwright で操作を確認し、スクリーンショットの比較と axe のアクセシビリティ検査を行います。
 
 The pictures are taken on the maintainer's Mac and are retaken only when the look changes; they are in `docs/images` and are not in the package that npm installs.
 

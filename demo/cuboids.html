@@ -74,9 +74,11 @@
       <section class="more" aria-labelledby="embed-title">
         <h2 id="embed-title" data-say="embedTitle"></h2>
         <p data-say="embedText"></p>
-        <pre><code>&lt;script type="module" src="https://unpkg.com/@johnmorrisdotca/kyuubu/dist/cuboid/element-define.js"&gt;&lt;/script&gt;
+        <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll long embed code. -->
+        <pre tabindex="0"><code>&lt;script type="module" src="https://unpkg.com/@johnmorrisdotca/kyuubu/dist/cuboid/element-define.js"&gt;&lt;/script&gt;
 &lt;kyuubu-cuboid dims="3x3x1" scramble="U2 R2 M2" moves="M2 R2 U2" controls&gt;&lt;/kyuubu-cuboid&gt;</code></pre>
-        <pre><code>import { randomCuboidScramble } from "@johnmorrisdotca/kyuubu/cuboid";
+        <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll long example code. -->
+        <pre tabindex="0"><code>import { randomCuboidScramble } from "@johnmorrisdotca/kyuubu/cuboid";
 import { CuboidView } from "@johnmorrisdotca/kyuubu/cuboid/draw";
 
 const view = new CuboidView(document.getElementById("puzzle"), { dims: [2, 3, 3] });

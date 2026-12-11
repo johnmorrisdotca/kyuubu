@@ -8,7 +8,7 @@ const open = async (page, address = "cubes.html?lang=en") => {
   page.on("pageerror", (error) => errors.push(String(error)));
   page.on("console", (message) => message.type() === "error" && errors.push(message.text()));
   await serve(page);
-  await page.goto(`http://kyuubu.test/${address}`);
+  await page.goto(`/${address}`);
   await expect(page.locator("html")).toHaveAttribute("data-ready", "true");
   return errors;
 };
@@ -79,7 +79,7 @@ test.describe("with motion allowed", () => {
       .poll(() => page.locator("[data-kyuubu]").getAttribute("data-state"), { timeout: 6000 })
       .not.toBe(first);
     expect(await page.locator("[data-kyuubu] [data-slot]").count()).toBe(24);
-    await page.goto("http://kyuubu.test/embed-scramble.html#paused=1&scale=small&size=2");
+    await page.goto("/embed-scramble.html#paused=1&scale=small&size=2");
     await expect(page.locator("[data-kyuubu]")).toBeVisible();
     const held = await page.locator("[data-kyuubu]").getAttribute("data-state");
     await page.waitForTimeout(1500);
