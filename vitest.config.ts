@@ -5,7 +5,8 @@ export default defineConfig({
     coverage: {
       include: ["src/**/*.{ts,tsx}"],
       exclude: ["src/**/*.data.ts", "src/**/*.d.ts"],
-      thresholds: { lines: 41, branches: 44, functions: 45, statements: 42 },
+      reporter: ["text-summary", "html"],
+      thresholds: { lines: 83, branches: 75, functions: 79, statements: 81 },
     },
   },
 });
