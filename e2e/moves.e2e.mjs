@@ -340,34 +340,37 @@ test("the element and the embed can leave the readout, the list and the scrub ou
 
 test.describe("Back turns the move the other way, as Forward turns it", () => {
   test.use({ reducedMotion: "no-preference" });
+  const watchMs = 700;
+  const frameMs = 16;
 
   /**
    * Watch the layer that turns for the next 700 ms, frame by frame: the distinct places the page drew it in (as many as
    * the machine had frames for, never fewer than the start and the end of a turn), and how long the cube said it was turning. The press is made inside the same task, so no frame is missed.
    */
-  const press = (page, selector, key) =>
-    page.evaluate(
-      ([target, keyName]) =>
-        new Promise((resolve) => {
+  const press = async (page, selector, key, { advanceClock = false } = {}) => {
+    const sample = await page.evaluateHandle(
+      ([target, keyName, watchMs]) => {
+        const result = new Promise((resolve) => {
           const cube = document.querySelector("[data-kyuubu-player] [data-kyuubu]");
           const turning = cube.firstElementChild.children[1];
           const seen = new Set();
           let lifted = 0;
           let began = null;
           let ended = null;
-          new MutationObserver(() => {
+          const readTiming = () => {
             if (cube.dataset.turning === "true" && began === null) began = performance.now();
             if (cube.dataset.turning === "false" && began !== null && ended === null) ended = performance.now();
-          }).observe(cube, { attributes: true, attributeFilter: ["data-turning"] });
+          };
           const started = performance.now();
           const tick = () => {
+            readTiming();
             // Every sticker of the turning layer that faces the eye, as drawn this frame: one that faces away is left as it was.
             const faces = [...turning.querySelectorAll("[data-slot]")].filter(
               (one) => one.style.visibility !== "hidden",
             );
             lifted = Math.max(lifted, turning.querySelectorAll("[data-slot]").length);
             if (faces.length > 0) seen.add(faces.map((one) => one.style.transform).join("|"));
-            if (performance.now() - started < 700) requestAnimationFrame(tick);
+            if (performance.now() - started < watchMs) requestAnimationFrame(tick);
             else
               resolve({
                 lifted,
@@ -382,10 +385,20 @@ test.describe("Back turns the move the other way, as Forward turns it", () => {
             element.focus();
             element.dispatchEvent(new KeyboardEvent("keydown", { key: keyName, bubbles: true, cancelable: true }));
           }
+          readTiming();
           requestAnimationFrame(tick);
-        }),
-      [selector, key],
+        });
+        return { result };
+      },
+      [selector, key, watchMs],
     );
+    try {
+      if (advanceClock) await page.clock.runFor(watchMs + frameMs);
+      return await sample.evaluate(({ result }) => result);
+    } finally {
+      await sample.dispose();
+    }
+  };
 
   /** A layer was lifted off the cube and turned, as for any turn: a jump never lifts one. Where frames come fast it was drawn in many places. */
   const expectTurned = (seen) => {
@@ -414,19 +427,23 @@ test.describe("Back turns the move the other way, as Forward turns it", () => {
   });
 
   test("pressing Forward still turns it, and takes as long as Back does", async ({ page }) => {
+    await page.clock.install();
     await open(page);
     await token(page, S + 5).click();
     await still(page);
-    const back = await press(page, '[data-act="back"]', null);
+    await page.clock.pauseAt((await page.evaluate(() => Date.now())) + 1000);
+    const back = await press(page, '[data-act="back"]', null, { advanceClock: true });
     await still(page);
-    const forward = await press(page, '[data-act="on"]', null);
-    expect(forward.began).toBe(true);
+    const forward = await press(page, '[data-act="on"]', null, { advanceClock: true });
+    expectTurned(back);
     expectTurned(forward);
     await still(page);
     expect(await stateOf(page)).toBe(plan.states[6]);
     await expect(code(page)).toHaveText(plan.steps[5].text);
-    // The same speed: the same length, give or take the frames a busy machine drops (the unit test holds them to the same call).
-    expect(Math.abs(back.ms - forward.ms)).toBeLessThan(250);
+    // The page clock delivers each frame so the durations agree to within one frame.
+    expect(back.ms).not.toBeNull();
+    expect(forward.ms).not.toBeNull();
+    expect(Math.abs(back.ms - forward.ms)).toBeLessThanOrEqual(frameMs);
   });
 
   test("the left arrow does what Back does, from a move of the list", async ({ page }) => {

@@ -22,6 +22,13 @@ for (const view of views) {
     await serve(page);
     await page.goto(view.path);
     await expect(page.locator(view.ready)).toBeVisible();
+    await page.evaluate(async () => {
+      await document.fonts.ready;
+      const finite = document
+        .getAnimations()
+        .filter((animation) => Number.isFinite(animation.effect?.getComputedTiming().endTime));
+      await Promise.allSettled(finite.map((animation) => animation.finished));
+    });
     const results = await new AxeBuilder({ page })
       .withTags(["wcag2a", "wcag2aa", "wcag21a", "wcag21aa", "wcag22a", "wcag22aa"])
       .analyze();
