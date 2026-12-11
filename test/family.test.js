@@ -26,7 +26,6 @@ const FILES = {
   "scripts/community/CODE_OF_CONDUCT.md": "34da1f56f004ce8f7f95d4449b64d2ecb5827dd9f0d4eea1da351a20713ebe70",
   "scripts/community/CONTRIBUTING.md": "2ba2a0ee6d5374413e42ed2fee92844e8d202cacc9fef9c5d4dfba79de13a24e",
   "CODE-STYLE.md": "28023371c89181b55cb4f65854584a3d866fd551be573c14d62f88a0d6419590",
-  "scripts/biome-family.json": "be7cb7689f23ee68fb11b678345cf4e0cb862ccc35f04b53d92293118f413c82",
   "scripts/check-size.mjs": "94e0b0ec2c8c335f03965fcee393610742c34b7cabcd1ddfc74c1bb8132581b5",
 };
 // Shared files only a package with a custom element has: both, or neither.
@@ -102,7 +101,7 @@ describe("the files every package shares", () => {
 
 describe("the code style", () => {
   it("is checked by Biome with the family's settings, and `pnpm check` runs the format and lint check and the size check", () => {
-    expect(JSON.parse(read("biome.jsonc").replace(/^\s*\/\/.*$/gm, "")).extends).toEqual(["./scripts/biome-family.json"]);
+    expect(JSON.parse(read("biome.jsonc").replace(/^\s*\/\/.*$/gm, "")).extends).toEqual(["@johnmorrisdotca/kazoku-ui/biome.json"]);
     expect(pkg.scripts.lint).toBe("biome check .");
     expect(pkg.scripts.format).toBe("biome check --write .");
     expect(pkg.scripts["check:size"]).toBe("node scripts/check-size.mjs");

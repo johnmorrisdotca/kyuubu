@@ -1,12 +1,93 @@
 {
   "$schema": "./node_modules/@biomejs/biome/configuration_schema.json",
-  "extends": ["./scripts/biome-family.json"],
-  "files": { "includes": ["!demo/downloads.js"] },
+  "extends": ["@johnmorrisdotca/kazoku-ui/biome.json"],
+  "files": {
+    "includes": [
+      "**",
+      "!**/*.md",
+      "!tsconfig*.json",
+      "!!**/*.data.ts",
+      "!!docs",
+      "!demo/downloads.js",
+      "!demo/family.css",
+      "!e2e/docs-site.demo.mjs",
+      "!scripts/api.mjs",
+      "!scripts/check-readme-examples.mjs",
+      "!scripts/docs-site.mjs",
+      "!scripts/docs.mjs",
+      "!scripts/family-readme.mjs",
+      "!scripts/family-template.mjs",
+      "!scripts/readme-lint.mjs",
+      "!scripts/readme-pictures-lib.mjs",
+      "!scripts/release-notes.mjs",
+      "!test/api.test.js",
+      "!test/docs-site.test.js",
+      "!test/family.test.js",
+      "!test/readme.test.js"
+    ]
+  },
+  "formatter": { "enabled": true, "lineWidth": 120 },
+  "assist": { "actions": { "source": { "organizeImports": "on" } } },
+  "linter": {
+    "domains": { "react": "recommended" },
+    "rules": {
+      "complexity": { "noImportantStyles": "off" },
+      "correctness": {
+        "noUnusedImports": "error",
+        "useExhaustiveDependencies": "error",
+        "useHookAtTopLevel": "error"
+      },
+      "nursery": {
+        "noFloatingPromises": "error",
+        "noMisusedPromises": "error",
+        "noUselessAssignment": "error",
+        "useExhaustiveSwitchCases": "error"
+      },
+      "performance": { "noDelete": "error" },
+      "style": {
+        "noDescendingSpecificity": "off",
+        "noNonNullAssertion": "off",
+        "noParameterAssign": "error",
+        "noUselessElse": "error",
+        "useConst": "error",
+        "useErrorCause": "error",
+        "useExportType": "error",
+        "useImportType": "error",
+        "useNodejsImportProtocol": "error",
+        "useSingleVarDeclarator": "error",
+        "useTemplate": "error"
+      },
+      "suspicious": { "noUnassignedVariables": "error" }
+    }
+  },
   "overrides": [
+    {
+      "includes": ["demo/**/*.js"],
+      "javascript": { "globals": ["familyLanguage"] }
+    },
+    {
+      // Browser tests check the translated content and named groups after the templates mount.
+      "includes": ["demo/*.html"],
+      "linter": {
+        "rules": {
+          "a11y": {
+            "noLabelWithoutControl": "off",
+            "useAnchorContent": "off",
+            "useHeadingContent": "off",
+            "useSemanticElements": "off"
+          }
+        }
+      }
+    },
     {
       // Off in tests only: they check the code the builder writes for other frameworks, whose strings hold a literal ${...}.
       "includes": ["test/**"],
       "linter": { "rules": { "suspicious": { "noTemplateCurlyInString": "off" } } }
+    },
+    {
+      // The replay fixture's after() returns cube stickers. It is not a test hook.
+      "includes": ["test/solve.replay.test.ts", "test/solve.replay-scrub.test.ts"],
+      "linter": { "rules": { "suspicious": { "noDuplicateTestHooks": "off" } } }
     }
   ]
 }

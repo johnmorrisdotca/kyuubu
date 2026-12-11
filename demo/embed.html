@@ -21,8 +21,9 @@
     <div id="solve"></div>
     <a class="credit" id="credit" href="https://johnmorrisdotca.github.io/kyuubu/famous.html" target="_blank" rel="noopener">Kyuubu</a>
     <script type="module">
-      import { mountPlayer } from "./dist/player.js";
       import { CUBE_THEMES } from "./dist/index.js";
+      import { mountPlayer } from "./dist/player.js";
+
       const read = () => new URLSearchParams((location.hash.length > 1 ? location.hash.slice(1) : location.search.slice(1)));
       let player = null;
       const draw = () => {

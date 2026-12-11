@@ -123,6 +123,7 @@ export function Kyuubu({
   const hinted = useRef(hint);
   const data = Object.fromEntries(Object.entries(rest).filter(([key]) => key.startsWith("data-")));
 
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Mutable options have their own effects. Colours and theme are compared by value.
   useEffect(() => {
     if (box.current === null) return;
     const made = new CubeView(box.current, {
@@ -153,8 +154,6 @@ export function Kyuubu({
       made.destroy();
       view.current = null;
     };
-    // Made again only for what cannot be changed on a cube already drawn.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [
     size,
     keyboard,
@@ -169,13 +168,11 @@ export function Kyuubu({
     JSON.stringify(theme ?? {}),
   ]);
 
-  // The hint is shown again only when it says something else: a parent that makes a new array of the same moves on every render changes nothing.
   const hintKey = JSON.stringify(hint);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Compare the hint's moves by value so an equal array keeps the current hint.
   useEffect(() => {
     hinted.current = hint;
     view.current?.showHint(hint);
-    // The moves themselves, compared by what they say.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [hintKey]);
 
   useEffect(() => {
@@ -261,14 +258,17 @@ export function KyuubuMoves({
   const box = useRef<HTMLDivElement>(null);
   const list = useRef<MoveListHandle | null>(null);
   const handlers = useRef({ onPick });
-  const first = useRef({ groups, current, locale, label });
   useEffect(() => {
     handlers.current = { onPick };
   }, [onPick]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Changing the label remounts the list. Mutable props have their own effects.
   useEffect(() => {
     if (box.current === null) return;
     const made = mountMoveList(box.current, {
-      ...first.current,
+      groups,
+      current,
+      locale,
+      label,
       onPick: (index, group, at) => handlers.current.onPick?.(index, group, at),
     });
     list.current = made;
@@ -278,10 +278,9 @@ export function KyuubuMoves({
     };
   }, [label]);
   const key = JSON.stringify(groups);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Groups are compared by value. The current move updates separately without redrawing groups.
   useEffect(() => {
     list.current?.setGroups(groups, current);
-    // The runs, compared by what they say.
-    // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [key]);
   useEffect(() => {
     list.current?.setCurrent(current);

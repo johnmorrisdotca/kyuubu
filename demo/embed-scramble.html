@@ -20,6 +20,7 @@
     <kyuubu-scramble id="cube"></kyuubu-scramble>
     <script type="module">
       import "./dist/element-define.js";
+
       const read = () => new URLSearchParams(location.hash.length > 1 ? location.hash.slice(1) : location.search.slice(1));
       const cube = document.getElementById("cube");
       const draw = () => {
