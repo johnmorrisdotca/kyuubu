@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.15.0] - 2026-12-15
+
 ### Added
 
 - French: everything the package says to a person (`WORDS.fr` in `src/words-fr.data.ts`, `STRINGS.fr`, `CUBOID_WORDS.fr`, the cuboids' names and lines, the Builder's option lines `CUBE_OPTIONS[].say.fr` and `CUBE_OPTION_GROUPS`, and the command line's help and messages), chosen by the `locale` option, `lang="fr"` on the elements, a page in any `fr-*` language, `--lang fr` or a French environment. `KyuubuLanguage` is now `"en" | "ja" | "fr"`, and `languageOf` reads `fr` tags. The Builder and the embed page (`lang=fr`) offer French. Every French string is listed beside its English in `docs/strings-fr.md`, made and held by a test like `docs/strings-ja.md`.
@@ -460,7 +462,8 @@ The first stable release, published as a tarball on GitHub Releases.
 - `Kyuubu`, a React component around `CubeView`.
 - A live demo on GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.14.1...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.15.0...HEAD
+[1.15.0]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.14.1...v1.15.0
 [1.14.1]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.14.0...v1.14.1
 [1.14.0]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.13.1...v1.14.0
 [1.13.0]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.12.0...v1.13.0
