@@ -4,6 +4,7 @@ import { moveName, parseSolve, planReplay, WORDS } from "../src/index.ts";
 
 const en = (code: string) => moveName(code);
 const ja = (code: string) => moveName(code, "ja");
+const fr = (code: string) => moveName(code, "fr");
 
 describe("what a move turns, in a few plain words", () => {
   it("names a face turned, the way round it goes", () => {
@@ -70,6 +71,16 @@ describe("what a move turns, in a few plain words", () => {
     expect(ja("M")).toBe("中の層（左右の間）、左の時計回りと同じ向き");
     expect(ja("S2")).toBe("中の層（前後の間）、2回");
     expect(ja("x2")).toBe("キューブ全体をx軸で、2回");
+    expect(fr("R'")).toBe("Face droite, dans le sens antihoraire");
+    expect(fr("U2")).toBe("Face du haut, deux fois");
+    expect(fr("Rw")).toBe("Les deux couches de la face droite, dans le sens horaire");
+    expect(fr("3Fw'")).toBe("Les trois couches de la face avant, dans le sens antihoraire");
+    expect(fr("2L")).toBe("Couche 2 en partant de la face gauche, dans le sens horaire");
+    expect(fr("M")).toBe(
+      "Tranche du milieu (entre la gauche et la droite), comme la face gauche tournée dans le sens horaire",
+    );
+    expect(fr("S2")).toBe("Tranche du milieu (entre l'avant et l'arrière), deux fois");
+    expect(fr("x2")).toBe("Tout le cube sur l'axe x, deux fois");
   });
 
   it("is nothing for what is not a move in standard form", () => {
@@ -77,13 +88,13 @@ describe("what a move turns, in a few plain words", () => {
       expect(moveName(text), text).toBeNull();
   });
 
-  it("names every step a solve is written down with, in both languages, with no brace left over", () => {
+  it("names every step a solve is written down with, in every language, with no brace left over", () => {
     const text =
       "x2 R' D2 R' D L' U L D R' U' R D L U' L' U' R U R' y' U R' U' R Rw' U' R U' R' U2 Rw U M' E S2 3Uw 2R F B' z'";
     const read = parseSolve(text, 5);
     expect(read.ok).toBe(true);
     for (const step of read.steps) {
-      for (const language of ["en", "ja"] as const) {
+      for (const language of ["en", "ja", "fr"] as const) {
         const said = moveName(step.text, language);
         expect(said, step.text).toEqual(expect.any(String));
         expect(said, step.text).not.toMatch(/[{}]/);
@@ -99,8 +110,8 @@ describe("what a move turns, in a few plain words", () => {
     ]);
   });
 
-  it("has every word it needs in both languages", () => {
-    for (const language of ["en", "ja"] as const)
+  it("has every word it needs in every language", () => {
+    for (const language of ["en", "ja", "fr"] as const)
       for (const key of Object.keys(WORDS[language]).filter((one) => one.startsWith("move")))
         expect(WORDS[language][key as keyof typeof WORDS.en], key).not.toBe("");
   });

@@ -206,7 +206,7 @@ export function runCli(args: readonly string[], surroundings: CliSurroundings = 
   }
 
   const asked = given.get("--lang");
-  if (asked === "en" || asked === "ja") language = asked;
+  if (asked === "en" || asked === "ja" || asked === "fr") language = asked;
   else if (asked !== undefined) wrong.push({ key: "cliBadLang", values: { value: asked } });
   const say = (key: keyof KyuubuStrings, values: Record<string, string | number> = {}) =>
     fill(STRINGS[language][key], values);

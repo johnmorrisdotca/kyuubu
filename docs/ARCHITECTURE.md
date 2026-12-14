@@ -34,7 +34,7 @@ src/
 ├── replay-types.ts      the pace, plan, source, status and options of a replay
 │   ├── slots.ts          the faces and the sticker slots of a cuboid of each size
 │   ├── scramble.ts       a state drawn uniformly where the puzzle is small, a random walk where it is not
-│   └── words.ts          the cuboid's own words, in English and Japanese
+│   └── words.ts          the cuboid's own words, in English, Japanese and French
 ├── element-define.ts    the "/element/define" entry: registers the custom elements by being imported
 ├── element.ts           the "/element" entry: the player as a <kyuubu-cube> custom element
 ├── famous.data.ts       the record solves, each with its published source, newest first
@@ -45,7 +45,7 @@ src/
 ├── options.data.ts      the choices a builder page draws, and the ones it leaves out
 ├── options.ts           every choice the package offers, as a list a builder page is drawn from
 ├── move-list.ts         the moves of a scramble or a solve as buttons, the one just made marked and scrolled into view
-├── move-name.ts         what a move turns, in a few plain words, in English and Japanese
+├── move-name.ts         what a move turns, in a few plain words, in English, Japanese and French
 ├── notation.ts          the standard notation, for reading a move out and for the keys that make one
 ├── player.data.ts       the player's stylesheet
 ├── player-types.ts      the player's options, what mounting it returns, and its speed names
@@ -64,10 +64,11 @@ src/
 ├── solve-cubies.ts      finding each cubie and its home on a cube of any size
 ├── solve-search.ts      the short searches that bring one piece home
 ├── solve-types.ts       the stages, parts, steps and algorithms of a solve
-├── strings.ts           every word the package says to a person, in English and Japanese
+├── strings.ts           every word the package says to a person, in English, Japanese and French
 ├── types.ts             the vocabulary of a turning cube of any size
 ├── version.ts           the package's version, as in package.json
-├── words.ts             the words the cube itself says, in English and Japanese
+├── words-fr.data.ts     the cube's words in French
+├── words.ts             the words the cube itself says, in English, Japanese and French
 └── view/  the cube drawn on the screen in plain DOM and CSS
     ├── geometry.ts  the screen's geometry: from the cube's model to CSS
     ├── gestures.ts  from a hand to a turn: which layer a drag or a wheel means

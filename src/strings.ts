@@ -1,7 +1,7 @@
 import { type CubeWords, type KyuubuLanguage, WORDS } from "./words.ts";
 
 /**
- * EVERY WORD THE PACKAGE SAYS TO A PERSON, in English and Japanese, in one
+ * EVERY WORD THE PACKAGE SAYS TO A PERSON, in English, Japanese and French, in one
  * table: the cube's own words (`words.ts`) and the command line's. `{n}` and
  * the other braces are filled in when a line is shown; a table in another
  * language must keep them.
@@ -83,7 +83,7 @@ Options:
       --state <state>   The cube to start from, as its 6 × n × n letters
       --stdin           Read the turns from standard input
   -j, --json            Print JSON
-      --lang <en|ja>    English or Japanese
+      --lang <en|ja|fr> English, Japanese or French
       --no-color        No colour
   -h, --help            This help
   -v, --version         The version
@@ -117,10 +117,44 @@ const USAGE_JA = `使い方: kyuubu [オプション] [回転記号]
       --state <状態>    はじめのキューブの状態（6 × n × n 文字）
       --stdin           回転を標準入力から読みます
   -j, --json            JSONで表示します
-      --lang <en|ja>    英語または日本語
+      --lang <en|ja|fr> 英語、日本語、フランス語
       --no-color        色を付けません
   -h, --help            このヘルプ
   -v, --version         バージョン
+`;
+
+const USAGE_FR = `Utilisation\u00a0: kyuubu [options] [mouvements]
+
+Un cube à tourner en ligne de commande\u00a0: mélanges, mouvements, vérification et résolution.
+Les mouvements s'écrivent dans la notation des cubeurs. Mettez-les entre guillemets, car le shell lit lui-même le '.
+
+  kyuubu                                   un mélange pour le 3×3
+  kyuubu -n 4 -c 5                         cinq mélanges pour le 4×4
+  kyuubu --seed "club night"               le même mélange pour tous ceux qui ont la même graine
+  kyuubu --apply "R U R' U'"               le cube après ces mouvements
+  kyuubu --verify --from "R U" "U' R'"     si ces mouvements résolvent le mélange
+  kyuubu --solve "R U2 F' L"               la résolution couche par couche de ce mélange
+
+Actions\u00a0:
+      --scramble            Affiche un mélange. C'est ce qui se passe quand rien d'autre n'est demandé
+      --apply               Fait les mouvements et montre le cube
+      --verify              Dit si les mouvements résolvent le cube\u00a0: code de sortie 0 si oui, 1 sinon
+      --solve               Montre la résolution couche par couche, étape par étape (2×2 et 3×3)
+
+Options\u00a0:
+  -n, --size <n>            Le côté du cube, de 2 à 7. 3 si omis
+  -l, --length <n>          Le nombre de mouvements d'un mélange. La longueur habituelle pour la taille si omis
+  -c, --count <n>           Le nombre de mélanges, de 1 à 100
+  -s, --seed <graine>       La même graine donne les mêmes mélanges, partout
+      --faces               Mélange avec les faces extérieures seulement\u00a0: aucune couche intérieure
+  -f, --from <mouvements>   Le mélange dont le cube part
+      --state <état>        Le cube de départ, donné par ses 6 × n × n lettres
+      --stdin               Lit les mouvements depuis l'entrée standard
+  -j, --json                Affiche du JSON
+      --lang <en|ja|fr>     Anglais, japonais ou français
+      --no-color            Sans couleur
+  -h, --help                Cette aide
+  -v, --version             La version
 `;
 
 const CLI: Readonly<Record<KyuubuLanguage, CliWords>> = {
@@ -132,7 +166,7 @@ const CLI: Readonly<Record<KyuubuLanguage, CliWords>> = {
     cliBadSize: "“{value}”: a cube is 2 to 7 on a side",
     cliBadLength: "“{value}”: a scramble is 1 to 1000 turns",
     cliBadCount: "“{value}”: 1 to 100 scrambles at a time",
-    cliBadLang: "“{value}”: the languages are en and ja",
+    cliBadLang: "“{value}”: the languages are en, ja and fr",
     cliBadMoves: "“{part}” is not a turn a {n}×{n} cube can make",
     cliBadState: "that is not a {n}×{n} cube: it takes {count} letters, {each} each of U, R, F, D, L and B",
     cliNoMethod: "the step-by-step solve is for the 2×2 and the 3×3",
@@ -152,7 +186,7 @@ const CLI: Readonly<Record<KyuubuLanguage, CliWords>> = {
     cliBadSize: "「{value}」: キューブの大きさは2〜7です",
     cliBadLength: "「{value}」: スクランブルは1〜1000手です",
     cliBadCount: "「{value}」: 一度に作れるスクランブルは1〜100個です",
-    cliBadLang: "「{value}」: 言語は en か ja です",
+    cliBadLang: "「{value}」: 言語は en、ja、fr のどれかです",
     cliBadMoves: "「{part}」は{n}×{n}のキューブでは回せません",
     cliBadState:
       "{n}×{n}のキューブの状態ではありません。U・R・F・D・L・B を{each}個ずつ、合わせて{count}文字が必要です",
@@ -165,6 +199,27 @@ const CLI: Readonly<Record<KyuubuLanguage, CliWords>> = {
     cliSteps: "ステップ数: {steps}、手数: {count}",
     cliState: "状態",
   },
+  fr: {
+    cliUsage: USAGE_FR,
+    cliBadOption: "option inconnue {option}",
+    cliNeedsValue: "{option} attend une valeur",
+    cliOneMode: "choisissez une seule option parmi --scramble, --apply, --verify et --solve",
+    cliBadSize: "«\u00a0{value}\u00a0»\u00a0: un cube mesure de 2 à 7 de côté",
+    cliBadLength: "«\u00a0{value}\u00a0»\u00a0: un mélange compte de 1 à 1000 mouvements",
+    cliBadCount: "«\u00a0{value}\u00a0»\u00a0: de 1 à 100 mélanges à la fois",
+    cliBadLang: "«\u00a0{value}\u00a0»\u00a0: les langues sont en, ja et fr",
+    cliBadMoves: "«\u00a0{part}\u00a0» n'est pas un mouvement qu'un cube {n}×{n} peut faire",
+    cliBadState:
+      "ce n'est pas un cube {n}×{n}\u00a0: il faut {count} lettres, soit {each} de chacune de U, R, F, D, L et B",
+    cliNoMethod: "la résolution étape par étape existe pour le 2×2 et le 3×3",
+    cliImpossible: "ce cube ne peut pas être résolu en le tournant\u00a0: une pièce a été tordue ou échangée",
+    cliNeedsStart: '--verify a besoin du cube de départ\u00a0: --from "<mélange>" ou --state <état>',
+    cliSolvedIn: "Résolu. Mouvements\u00a0: {count}",
+    cliNotSolvedAfter: "Non résolu. Mouvements\u00a0: {count}",
+    cliAlreadySolved: "Déjà résolu",
+    cliSteps: "Étapes\u00a0: {steps}. Mouvements\u00a0: {count}",
+    cliState: "état",
+  },
 };
 
 // Marked pure, so that a bundler drops the whole table, the help above with it, from a page that never asks for it.
@@ -172,7 +227,7 @@ function both(language: KyuubuLanguage): KyuubuStrings {
   return { ...WORDS[language], ...CLI[language] };
 }
 
-/** The package's words in both languages. A page in a third language passes its own table where one is taken: `{ ...STRINGS.en, solved: "Resuelto" }`.
+/** The package's words in every language. A page in another language passes its own table where one is taken: `{ ...STRINGS.en, solved: "Resuelto" }`.
  *
  * @example
  * ```ts
@@ -184,4 +239,5 @@ function both(language: KyuubuLanguage): KyuubuStrings {
 export const STRINGS: Readonly<Record<KyuubuLanguage, KyuubuStrings>> = {
   en: /* @__PURE__ */ both("en"),
   ja: /* @__PURE__ */ both("ja"),
+  fr: /* @__PURE__ */ both("fr"),
 };

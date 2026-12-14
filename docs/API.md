@@ -139,7 +139,7 @@ Types: `GuideSource` (`{ moves }` or `{ method: true }`), `GuideStep`,
 
 | Export | Does |
 | --- | --- |
-| `WORDS` | The cube's own words in English and Japanese: its label, the steps, the algorithms |
+| `WORDS` | The cube's own words in English, Japanese and French: its label, the steps, the algorithms |
 | `STRINGS` | `WORDS` and the command line's words together: every word the package says |
 | `fill` | `fill("A {n}×{n} cube", { n: 3 })` is `"A 3×3 cube"` |
 | `languageOf` | The language a tag such as `ja-JP` names: `"ja"` or `"en"` |

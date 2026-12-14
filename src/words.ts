@@ -1,7 +1,8 @@
 import type { SolveAlgorithm, SolveStage } from "./solve.ts";
+import { FR } from "./words-fr.data.ts";
 
 /**
- * THE WORDS THE CUBE ITSELF SAYS, in English and Japanese: what a screen
+ * THE WORDS THE CUBE ITSELF SAYS, in English, Japanese and French: what a screen
  * reader calls it, whether it is solved, the names of the steps of a solve
  * and what each is for, and the names of the method's algorithms. They are
  * kept apart from the command line's words (`strings.ts`), so that a page
@@ -132,7 +133,7 @@ export type CubeWords = {
   moveCount6: string;
 };
 
-/** The two languages the package speaks.
+/** The three languages the package speaks.
  *
  * @example
  * ```ts
@@ -143,9 +144,9 @@ export type CubeWords = {
  * console.log(value);
  * ```
  */
-export type KyuubuLanguage = "en" | "ja";
+export type KyuubuLanguage = "en" | "ja" | "fr";
 
-/** The cube's words in both languages. `STRINGS` in `strings.ts` is these and the command line's together.
+/** The cube's words in every language. `STRINGS` in `strings.ts` is these and the command line's together.
  *
  * @example
  * ```ts
@@ -383,6 +384,7 @@ export const WORDS: Readonly<Record<KyuubuLanguage, CubeWords>> = {
     moveCount5: "5",
     moveCount6: "6",
   },
+  fr: FR,
 };
 
 /** A line of a table with its braces filled in: `fill("A {n}×{n} cube", { n: 3 })` is "A 3×3 cube". A brace with nothing to fill it is left as it is.
@@ -407,7 +409,7 @@ const upper = (text: string) => text[0].toUpperCase() + text.slice(1);
 /** The name of a step of the solve, as a person would say it: "White cross", 「白のクロス」.
  *
  * @param stage - The stage of the layer-by-layer solving method.
- * @param language - English or Japanese for the displayed words.
+ * @param language - English, Japanese or French for the displayed words.
  * @returns The name of a step of the solve, as a person would say it: "White cross", 「白のクロス」.
  *
  * @example
@@ -424,7 +426,7 @@ export function stageName(stage: SolveStage, language: KyuubuLanguage = "en"): s
 /** What a step of the solve is for, in a sentence: "Make a yellow cross on the top."
  *
  * @param stage - The stage of the layer-by-layer solving method.
- * @param language - English or Japanese for the displayed words.
+ * @param language - English, Japanese or French for the displayed words.
  * @returns What a step of the solve is for, in a sentence: "Make a yellow cross on the top."
  *
  * @example
@@ -441,7 +443,7 @@ export function stageSays(stage: SolveStage, language: KyuubuLanguage = "en"): s
 /** The name of one of the method's algorithms, as a person would say it: "Three corners round", 「コーナーの三点交換」.
  *
  * @param algorithm - The named solving algorithm.
- * @param language - English or Japanese for the displayed words.
+ * @param language - English, Japanese or French for the displayed words.
  * @returns The name of one of the method's algorithms, as a person would say it: "Three corners round", 「コーナーの三点交換」.
  *
  * @example
@@ -455,10 +457,10 @@ export function algorithmName(algorithm: SolveAlgorithm, language: KyuubuLanguag
   return WORDS[language][`alg${upper(algorithm)}` as keyof CubeWords];
 }
 
-/** The language a tag names, as far as the package speaks it: anything beginning "ja" is Japanese, and the rest is English.
+/** The language a tag names, as far as the package speaks it: anything beginning "ja" is Japanese, anything beginning "fr" is French, and the rest is English.
  *
  * @param tag - The language tag to read.
- * @returns The language a tag names, as far as the package speaks it: anything beginning "ja" is Japanese, and the rest is English.
+ * @returns The language a tag names, as far as the package speaks it: anything beginning "ja" is Japanese, anything beginning "fr" is French, and the rest is English.
  *
  * @example
  * ```ts
@@ -468,9 +470,6 @@ export function algorithmName(algorithm: SolveAlgorithm, language: KyuubuLanguag
  * ```
  */
 export function languageOf(tag: string | null | undefined): KyuubuLanguage {
-  return String(tag ?? "")
-    .toLowerCase()
-    .startsWith("ja")
-    ? "ja"
-    : "en";
+  const lower = String(tag ?? "").toLowerCase();
+  return lower.startsWith("ja") ? "ja" : lower.startsWith("fr") ? "fr" : "en";
 }

@@ -126,7 +126,7 @@ export type CubeViewOptions = {
   theme?: CubeTheme;
   /** Whether the cube's corners are rounded, like the plastic of a real one: true when left out. The theme's `cornerRadius` says how round. */
   rounded?: boolean;
-  /** The language of the cube's accessible name: English or Japanese. Left out, it follows the page's `lang`. */
+  /** The language of the cube's accessible name: English, Japanese or French. Left out, it follows the page's `lang`. */
   locale?: KyuubuLanguage;
   /** How big it is drawn: `small` (72 pixels, for a list or a picker), `medium` (160) or `large` (300). The host is given that width and kept square. Left out, the cube fills the box it is in. `width` wins over it. A `small` cube is look-only unless `interactive` says otherwise. */
   scale?: CubeScale;

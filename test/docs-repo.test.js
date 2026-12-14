@@ -68,26 +68,29 @@ describe("the README's accessibility", () => {
   });
 });
 
-describe("the list of Japanese strings", () => {
+describe.each([
+  ["ja", "Japanese"],
+  ["fr", "French"],
+])("the list of %s strings", (code, name) => {
   const line = (text) => text.replace(/\|/g, "\\|").replace(/\n/g, "<br>");
   const lines = [
-    "# Kyuubu's words, in English and Japanese",
+    `# Kyuubu's words, in English and ${name}`,
     "",
     "Made from `src/words.ts` and `src/strings.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
     "",
-    "**The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please",
+    `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
     "open a *Fix a translation* issue with the string's name. `{n}` and the other braces are filled in when shown.",
     "",
-    "| Name | English | Japanese |",
+    `| Name | English | ${name} |`,
     "| --- | --- | --- |",
-    ...Object.keys(STRINGS.en).map((key) => `| \`${key}\` | ${line(STRINGS.en[key])} | ${line(STRINGS.ja[key])} |`),
+    ...Object.keys(STRINGS.en).map((key) => `| \`${key}\` | ${line(STRINGS.en[key])} | ${line(STRINGS[code][key])} |`),
     "",
   ];
   const made = lines.join("\n");
 
   it("is what the source makes: run `pnpm docs:make` after changing a string", () => {
-    if (process.env.UPDATE_DOCS === "1") writeFileSync("docs/strings-ja.md", made);
-    expect(read("docs/strings-ja.md")).toBe(made);
+    if (process.env.UPDATE_DOCS === "1") writeFileSync(`docs/strings-${code}.md`, made);
+    expect(read(`docs/strings-${code}.md`)).toBe(made);
   });
 });
 

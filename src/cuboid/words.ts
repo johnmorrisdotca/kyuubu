@@ -4,7 +4,7 @@ import { fill, type KyuubuLanguage } from "../words.ts";
 import type { CuboidFault } from "./notation.ts";
 
 /**
- * THE CUBOID'S OWN WORDS, in English and Japanese: what a screen reader calls
+ * THE CUBOID'S OWN WORDS, in English, Japanese and French: what a screen reader calls
  * it and what is said when a move cannot be made. The player's controls say
  * what the cube's do (`WORDS` in `words.ts`). `{braces}` are filled in when a
  * line is shown; a table in another language keeps them.
@@ -35,7 +35,7 @@ export type CuboidWords = {
   faultLength: string;
 };
 
-/** The cuboid's words in both languages.
+/** The cuboid's words in every language.
  *
  * @example
  * ```ts
@@ -65,13 +65,24 @@ export const CUBOID_WORDS: Readonly<Record<KyuubuLanguage, CuboidWords>> = {
     faultDims: "直方体ではありません。各辺は1から7までの整数です。",
     faultLength: "長すぎて再生できません。",
   },
+  fr: {
+    cuboidLabel: "Un cuboïde {dims}",
+    faultUnknown: "«\u00a0{token}\u00a0» n'est pas un mouvement.",
+    faultNoSuchLayer: "«\u00a0{token}\u00a0» tourne une couche que ce cuboïde n'a pas.",
+    faultHalfTurnOnly:
+      "«\u00a0{token}\u00a0» serait un quart de tour, mais cette couche n'est pas carrée\u00a0: elle ne fait que des demi-tours. Écrivez «\u00a0{half}\u00a0».",
+    faultWholePuzzle:
+      "«\u00a0{token}\u00a0» est un côté d'une seule pièce d'épaisseur, soit tout le casse-tête\u00a0: le tourner ne déplace rien.",
+    faultDims: "Ce n'est pas un cuboïde\u00a0: chaque côté est un nombre entier de 1 à 7.",
+    faultLength: "C'est trop long pour être lu.",
+  },
 };
 
 /** The line that says why a piece of notation is not a move on a cuboid.
  *
  * @param fault - The reason the cuboid notation was refused.
  * @param token - The notation token being read or described.
- * @param language - English or Japanese for the displayed words.
+ * @param language - English, Japanese or French for the displayed words.
  * @returns The line that says why a piece of notation is not a move on a cuboid.
  *
  * @example
@@ -93,15 +104,15 @@ export function faultSays(fault: CuboidFault, token: string, language: KyuubuLan
 }
 
 /**
- * What a move of a cuboid turns, in a few plain words, in English or Japanese:
+ * What a move of a cuboid turns, in a few plain words, in English, Japanese or French:
  * `R2` is "Right face, twice", `2U2` "Up layer 2, twice", `M2` "Middle slice,
  * twice". It reads what `cuboidMoveNotation` writes (a face, a digit and a
  * face, M, E or S, then nothing, `'` or `2`); null for anything else, and for
  * the cube's wide turns and rotations, which a cuboid has none of.
  *
  * @param code - The encoded moves or standard notation to read.
- * @param language - English or Japanese for the displayed words.
- * @returns What a move of a cuboid turns, in a few plain words, in English or Japanese: `R2` is "Right face, twice", `2U2` "Up layer 2, twice", `M2` "Middle slice, twice". It reads what `cuboidMoveNotation` writes (a face, a digit and a face, M, E or S, then nothing, `'` or `2`); null for anything else, and for the cube's wide turns and rotations, which a cuboid has none of.
+ * @param language - English, Japanese or French for the displayed words.
+ * @returns What a move of a cuboid turns, in a few plain words, in English, Japanese or French: `R2` is "Right face, twice", `2U2` "Up layer 2, twice", `M2` "Middle slice, twice". It reads what `cuboidMoveNotation` writes (a face, a digit and a face, M, E or S, then nothing, `'` or `2`); null for anything else, and for the cube's wide turns and rotations, which a cuboid has none of.
  *
  * @example
  * ```ts

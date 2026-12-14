@@ -59,8 +59,10 @@ describe("which cuboids there are", () => {
       expect(isCuboidDims(preset.dims)).toBe(true);
       expect(preset.label).toBe(cuboidName([...preset.dims].sort((a, b) => a - b) as unknown as CuboidDims));
       expect(preset.name.ja).not.toBe("");
+      expect(preset.name.fr).not.toBe("");
       expect(preset.says.en.length).toBeGreaterThan(20);
       expect(preset.says.ja.length).toBeGreaterThan(10);
+      expect(preset.says.fr.length).toBeGreaterThan(20);
     }
     expect(new Set(CUBOID_PRESETS.map((preset) => preset.label)).size).toBe(CUBOID_PRESETS.length);
     expect(CUBOID_PRESETS.map((preset) => preset.label)).toEqual([

@@ -29,7 +29,7 @@ import { type CubeWords, fill, type KyuubuLanguage, languageOf, stageName, stage
  * ```
  */
 export type GuidePanelOptions = GuideSource & {
-  /** English or Japanese; the page's `lang` when left out. */
+  /** English, Japanese or French; the page's `lang` when left out. */
   locale?: KyuubuLanguage;
   /** Called whenever what it shows changes: after every turn it hears (with what it made of it), and when it takes a turn back or makes one. */
   onChange?: (guide: Guide, heard: GuideHeard | null) => void;

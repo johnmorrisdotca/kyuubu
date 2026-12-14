@@ -171,17 +171,18 @@ describe("a solve played back", () => {
 });
 
 describe("the words for a cuboid's moves", () => {
-  it("names each move a cuboid writes, in both languages, and the half turn of a layer that is not square", () => {
+  it("names each move a cuboid writes, in every language, and the half turn of a layer that is not square", () => {
     expect(cuboidMoveName("R2")).toBe("Right face, twice");
     expect(cuboidMoveName("U'")).toBe("Top face, anticlockwise");
     expect(cuboidMoveName("2R")).toBe("Right layer 2, clockwise");
     expect(cuboidMoveName("M2")).toBe("Middle slice, twice");
     expect(cuboidMoveName("R2", "ja")).toBe("右の面、2回");
+    expect(cuboidMoveName("R2", "fr")).toBe("Face droite, deux fois");
     for (const dims of NAMED) {
       const scramble = randomCuboidScramble(dims, 30, seededRandom("words"));
       for (const move of scramble) {
         const code = cuboidMoveNotation(move, dims);
-        for (const language of ["en", "ja"] as const) {
+        for (const language of ["en", "ja", "fr"] as const) {
           const said = cuboidMoveName(code, language);
           expect(said, `${dims.join("x")} ${code}`).toEqual(expect.any(String));
           expect(said, code).not.toMatch(/[{}]/);

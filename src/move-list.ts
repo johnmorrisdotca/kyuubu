@@ -66,7 +66,7 @@ export type MoveListOptions = {
   groups: readonly MoveListGroup[];
   /** The move just made, counted across every run from 0, or null for none. */
   current?: number | null;
-  /** English or Japanese: for the words of each move when none is given, and for the list's own name. The page's `lang` when left out. */
+  /** English, Japanese or French: for the words of each move when none is given, and for the list's own name. The page's `lang` when left out. */
   locale?: KyuubuLanguage;
   /** Called when a move is chosen, by a press or a key: its place counted across every run from 0, its run and its place in the run. */
   onPick?: (index: number, group: number, at: number) => void;

@@ -34,15 +34,16 @@ const COUNTS: Record<number, keyof CubeWords> = {
 const FACE = /^([2-7]?)([RLUDFB])(w?)(2|')?$/;
 const OTHER = /^([MESxyz])(2|')?$/;
 
-const capital = (text: string) => text.charAt(0).toUpperCase() + text.slice(1);
+const capital = (text: string, language: KyuubuLanguage) =>
+  language === "fr" ? text : text.charAt(0).toUpperCase() + text.slice(1);
 
 /**
- * What a move turns, in a few plain words, in English or Japanese; null for
+ * What a move turns, in a few plain words, in English, Japanese or French; null for
  * anything that is not a move in standard form.
  *
  * @param code - The encoded moves or standard notation to read.
- * @param language - English or Japanese for the displayed words.
- * @returns What a move turns, in a few plain words, in English or Japanese; null for anything that is not a move in standard form.
+ * @param language - English, Japanese or French for the displayed words.
+ * @returns What a move turns, in a few plain words, in English, Japanese or French; null for anything that is not a move in standard form.
  *
  * @example
  * ```ts
@@ -61,7 +62,7 @@ export function moveName(code: string, language: KyuubuLanguage = "en"): string 
   const join = (what: string) => fill(words.moveSays, { what, amount });
   if (face !== null) {
     const [, depth, letter, wide] = face;
-    const side = capital(words[SIDES[letter]]);
+    const side = capital(words[SIDES[letter]], language);
     if (wide === "w") {
       const count = depth === "" ? 2 : Number(depth);
       return COUNTS[count] === undefined ? null : join(fill(words.moveLayers, { side, count: words[COUNTS[count]] }));
@@ -75,7 +76,7 @@ export function moveName(code: string, language: KyuubuLanguage = "en"): string 
     const name = words[slice.name];
     // A half turn has no way round; a quarter turn goes the way the face beside it does.
     if (suffix === "2") return join(name);
-    return fill(words.moveSliceWay, { slice: name, side: capital(words[SIDES[slice.like]]), amount });
+    return fill(words.moveSliceWay, { slice: name, side: capital(words[SIDES[slice.like]], language), amount });
   }
   return join(fill(words.moveWhole, { axis: letter }));
 }

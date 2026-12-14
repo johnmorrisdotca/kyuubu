@@ -11,7 +11,7 @@
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/kyuubu/docs/api/main/index.html"><img alt="38.7 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-38.7%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/kyuubu/docs/api/main/index.html"><img alt="43.5 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-43.5%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/kyuubu#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -86,8 +86,8 @@ Or with nothing to install, [turn a cube in the demo](https://johnmorrisdotca.gi
   read and written in notation (`R U R' U'`), and a check that a solve solves
   its scramble, in the browser, on a server or in a terminal.
 - **Teaching.** The beginner's layer-by-layer method for any 2×2 or 3×3, as
-  steps with names, reasons and the algorithm each one uses, in English and
-  Japanese.
+  steps with names, reasons and the algorithm each one uses, in English,
+  Japanese and French.
 - **Anybody who wants one on a page.** Give an element a size, and there is a
   cube in it.
 
@@ -137,7 +137,7 @@ endorsed by them; it is a turning cube of its own, worked out from geometry.
   `a × b × c` from 1 to 7: turned by drag with the rule that a layer turns a
   quarter only where its slice is square, written in the same notation, and
   scrambled to a state chosen fairly. [Its own section](#cuboids).
-- **English and Japanese**, for everything the package says to a person.
+- **English, Japanese and French**, for everything the package says to a person.
 - **Accessible.** The cube is a labelled `application`, takes the keyboard,
   and every turn can be made without a pointer.
 
@@ -387,7 +387,7 @@ the package's own list of its choices: each has a kebab-case `id`, a `group`, a
 its choices or range, what each way of making a cube calls it (`names.view` for
 `CubeView`, `names.player` for `mountPlayer`, `names.cube` for the attributes of
 `<kyuubu-cube>` and the embed's address, `names.turning` for those of
-`<kyuubu-scramble>`), and one plain line in English and Japanese. `CUBE_OPTION_GROUPS`
+`<kyuubu-scramble>`), and one plain line in English, Japanese and French. `CUBE_OPTION_GROUPS`
 names the groups, and `CUBE_OPTIONS_LEFT_OUT` says why each option that is
 not a choice (a function the page gives, a list only a program has) is not in it.
 A test reads the options of the view, the player and both elements out of the
@@ -732,7 +732,7 @@ Steps: 4. Moves: 7
 | `--state <state>` | The cube to start from, as its `6 × n × n` letters |
 | `--stdin` | Read the turns from standard input. Windows line endings are fine |
 | `-j`, `--json` | Print JSON, with a `format` number |
-| `--lang <en\|ja>` | English or Japanese. Otherwise `LC_ALL`, `LC_MESSAGES` or `LANG` decides, and where none is set (Windows), the system's language |
+| `--lang <en\|ja\|fr>` | English, Japanese or French. Otherwise `LC_ALL`, `LC_MESSAGES` or `LANG` decides, and where none is set (Windows), the system's language |
 | `--no-color` | No colour. `NO_COLOR` is honoured too, and output that is piped is never coloured |
 | `-h`, `--help`, `-v`, `--version` | |
 
@@ -972,16 +972,19 @@ engine, at phone size with touch.
 
 ## Languages
 
-English and Japanese, for everything the package says: the cube's accessible
-name, the steps of a solve and what each is for, the algorithms' names, and
-the command line. The view follows its `locale` option, or the page's `lang`;
-the command line follows `--lang` or the environment. The demo has a chooser
-of its own, follows the browser's language on a first visit, and takes
-`?lang=ja` or `?lang=en` in the address.
+English, Japanese and French, for everything the package says: the cube's
+accessible name, the steps of a solve and what each is for, the algorithms'
+names, the words for each move, and the command line. The view follows its
+`locale` option, or the page's `lang`; the command line follows `--lang` or
+the environment. The demo has a chooser of its own for English and Japanese,
+follows the browser's language on a first visit, and takes `?lang=ja` or
+`?lang=en` in the address; the Builder and the embed page (`lang=fr`) also
+offer French.
 
-**Japanese: included; not yet reviewed by a native reader. Corrections
-welcome.** Every Japanese string is listed beside its English in
-[docs/strings-ja.md](./docs/strings-ja.md), and there is an issue template
+**Japanese and French: included; not yet reviewed by a native reader.
+Corrections welcome.** Every string is listed beside its English in
+[docs/strings-ja.md](./docs/strings-ja.md) and
+[docs/strings-fr.md](./docs/strings-fr.md), and there is an issue template
 for fixing one.
 
 ## Roadmap

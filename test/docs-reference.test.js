@@ -142,6 +142,6 @@ describe("the README's reference", () => {
     expect(block).toContain("**This package is Kyuubu.**");
     expect(family.length).toBeGreaterThanOrEqual(19);
     expect(readme.match(/is a trademark of its owner/g)).toHaveLength(1);
-    expect(readme).toContain("**Japanese: included; not yet reviewed by a native reader.");
+    expect(readme).toContain("**Japanese and French: included; not yet reviewed by a native reader.");
   });
 });

@@ -84,7 +84,7 @@ mountGuide(guideElement, view, { moves: "R U R' U' Rw x" }); // or any moves, as
 - **A turn it did not ask for** is said to be one ("You turned U, not R."),
   with a button to take it back, and an arrow on the cube for turning it
   back by hand.
-- **Words**, in English and Japanese: "Turn the right face towards you."
+- **Words**, in English, Japanese and French: "Turn the right face towards you."
   (`R'`), 「右の面を手前に回します。」. The line is announced to a screen reader
   once for each move, and on a device that asks for reduced motion nothing on
   the arrow moves.
@@ -134,7 +134,7 @@ buttons; on unless `controls` is `false`, or unless said otherwise), `animateScr
 
 Beside "Move 12 of 33" the player says which move that is: its code in large
 type (`R'`, `Rw`, `x2`, `3Uw'`, `M`), and what it turns in a few plain words,
-in English or Japanese ("Right face, anticlockwise", "Right two layers,
+in English, Japanese or French ("Right face, anticlockwise", "Right two layers,
 clockwise", "Whole cube on x, twice", "Middle slice, same way as Left
 clockwise"). Under the cube the moves are drawn as buttons, the scramble and
 then the solution, the one just made marked and scrolled into view inside the

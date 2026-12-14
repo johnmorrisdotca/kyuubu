@@ -303,7 +303,7 @@ const WHOLE: Record<CubeAxis, Record<CubeTurns, keyof CubeWords>> = {
  *
  * @param moves - The turns, in their execution order.
  * @param n - The cube’s side length.
- * @param language - English or Japanese for the displayed words.
+ * @param language - English, Japanese or French for the displayed words.
  * @returns A movement in plain words, for a cube held with its front towards you: "Turn the right face away from you.", 「右の面を奥に回します。」. For a turn of the whole cube, where its faces go. null for turns that are not one movement (different axes, or different amounts).
  *
  * @example

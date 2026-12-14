@@ -29,7 +29,7 @@
       const draw = () => {
         const q = read();
         const on = (name, otherwise) => (q.has(name) ? q.get(name) !== "0" && q.get(name) !== "false" : otherwise);
-        const lang = q.get("lang") === "ja" ? "ja" : q.get("lang") === "en" ? "en" : undefined;
+        const lang = ["en", "ja", "fr"].includes(q.get("lang")) ? q.get("lang") : undefined;
         if (lang !== undefined) document.documentElement.lang = lang;
         const time = Number(q.get("time"));
         const speed = Number(q.get("speed"));

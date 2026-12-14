@@ -51,7 +51,7 @@ export type PlayerOptions = ReplaySource & {
   moveList?: boolean;
   /** Whether moving the slider, or choosing a move, turns the cube between where it was and where it goes: forwards going on, each turn undone going back, a long jump catching up at once. True unless said otherwise. */
   animateScrub?: boolean;
-  /** English or Japanese; the page's `lang` when left out. */
+  /** English, Japanese or French; the page's `lang` when left out. */
   locale?: KyuubuLanguage;
   /** Called after every step, and whenever it starts, stops or is moved. */
   onChange?: (status: ReplayStatus) => void;

@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- French: everything the package says to a person (`WORDS.fr` in `src/words-fr.data.ts`, `STRINGS.fr`, `CUBOID_WORDS.fr`, the cuboids' names and lines, the Builder's option lines `CUBE_OPTIONS[].say.fr` and `CUBE_OPTION_GROUPS`, and the command line's help and messages), chosen by the `locale` option, `lang="fr"` on the elements, a page in any `fr-*` language, `--lang fr` or a French environment. `KyuubuLanguage` is now `"en" | "ja" | "fr"`, and `languageOf` reads `fr` tags. The Builder and the embed page (`lang=fr`) offer French. Every French string is listed beside its English in `docs/strings-fr.md`, made and held by a test like `docs/strings-ja.md`.
+
 ## [1.14.1] - 2026-11-03
 
 ### Changed

@@ -225,7 +225,7 @@ describe("the command line itself", () => {
       out: "",
       err: "kyuubu: choose one of --scramble, --apply, --verify and --solve\n",
     });
-    expect(run(["--lang", "fr"]).err).toBe("kyuubu: “fr”: the languages are en and ja\n");
+    expect(run(["--lang", "de"]).err).toBe("kyuubu: “de”: the languages are en, ja and fr\n");
   });
 
   it("speaks Japanese by flag, by LC_ALL, LC_MESSAGES or LANG in that order, and by the system's language where none is set", () => {
@@ -241,9 +241,22 @@ describe("the command line itself", () => {
     );
   });
 
-  it("names every option in its help, in both languages", () => {
+  it("speaks French by flag, by the environment and by the system's language", () => {
+    expect(run(["--help", "--lang", "fr"]).out).toBe(STRINGS.fr.cliUsage);
+    expect(run(["--help"], { env: { LANG: "fr_CA.UTF-8" } }).out.startsWith("Utilisation\u00a0: kyuubu")).toBe(true);
+    expect(run(["--help"], { locale: "fr-CA" }).out.startsWith("Utilisation")).toBe(true);
+    expect(run(["--apply", "Q", "--lang", "fr"]).err).toBe(
+      "kyuubu: «\u00a0Q\u00a0» n'est pas un mouvement qu'un cube 3×3 peut faire\n",
+    );
+    expect(run(["--lang", "de"], { env: { LANG: "fr_CA" } }).err).toBe(
+      "kyuubu: «\u00a0de\u00a0»\u00a0: les langues sont en, ja et fr\n",
+    );
+  });
+
+  it("names every option in its help, in every language", () => {
     const flags = (text: string) => [...text.matchAll(/--[a-z-]+/g)].map((found) => found[0]).sort();
     expect(new Set(flags(STRINGS.ja.cliUsage))).toEqual(new Set(flags(STRINGS.en.cliUsage)));
+    expect(new Set(flags(STRINGS.fr.cliUsage))).toEqual(new Set(flags(STRINGS.en.cliUsage)));
     for (const flag of [
       "--scramble",
       "--apply",

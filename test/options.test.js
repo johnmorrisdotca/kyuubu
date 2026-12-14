@@ -96,13 +96,14 @@ describe("the choices the package offers", () => {
       expect(option.id, option.id).toMatch(/^[a-z]+(-[a-z]+)*$/);
       expect(CUBE_OPTION_GROUPS[option.group].en, option.id).toEqual(expect.any(String));
       expect(CUBE_OPTION_GROUPS[option.group].ja, option.id).toEqual(expect.any(String));
+      expect(CUBE_OPTION_GROUPS[option.group].fr, option.id).toEqual(expect.any(String));
       expect(Object.keys(option.names).length, option.id).toBeGreaterThan(0);
     }
   });
 
-  it("says each in both languages, a label and one plain line, with nothing left to fill in", () => {
+  it("says each in every language, a label and one plain line, with nothing left to fill in", () => {
     for (const option of CUBE_OPTIONS) {
-      for (const language of ["en", "ja"]) {
+      for (const language of ["en", "ja", "fr"]) {
         const { label, help } = option.say[language];
         expect(label.trim(), `${option.id} ${language}`).not.toBe("");
         expect(help.trim().length, `${option.id} ${language}`).toBeGreaterThan(5);

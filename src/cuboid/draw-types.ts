@@ -31,7 +31,7 @@ export type CuboidViewOptions = {
   theme?: CubeTheme;
   /** Whether the puzzle's corners are rounded, like the plastic of a real one: true when left out. */
   rounded?: boolean;
-  /** The language of the puzzle's accessible name: English or Japanese. Left out, it follows the page's `lang`. */
+  /** The language of the puzzle's accessible name: English, Japanese or French. Left out, it follows the page's `lang`. */
   locale?: KyuubuLanguage;
   /** Whether a person can turn it. A look-only puzzle still turns when asked (`turn`). True when left out. */
   interactive?: boolean;

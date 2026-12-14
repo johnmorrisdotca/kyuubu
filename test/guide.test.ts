@@ -143,7 +143,8 @@ describe("a guide through the method", () => {
 });
 
 describe("a movement in words", () => {
-  const says = (text: string, n = 3, language: "en" | "ja" = "en") => movementSays(parseMoves(text, n)!, n, language);
+  const says = (text: string, n = 3, language: "en" | "ja" | "fr" = "en") =>
+    movementSays(parseMoves(text, n)!, n, language);
 
   it("names the layer and the way it goes, as the cube is held", () => {
     expect(says("R")).toBe("Turn the right face away from you.");
@@ -162,6 +163,11 @@ describe("a movement in words", () => {
     expect(says("x")).toBe("Turn the whole cube so that the front goes to the top.");
     expect(says("R'", 3, "ja")).toBe("右の面を手前に回します。");
     expect(says("U2", 3, "ja")).toBe("上の面を半回転させます。");
+    expect(says("R", 3, "fr")).toBe("Tournez la face droite en l'éloignant de vous.");
+    expect(says("F", 3, "fr")).toBe("Tournez la face avant dans le sens horaire, en regardant la face avant.");
+    expect(says("2R", 4, "fr")).toBe("Tournez la couche 2 en partant de la face droite en l'éloignant de vous.");
+    expect(says("U2", 3, "fr")).toBe("Tournez la face du haut d'un demi-tour.");
+    expect(says("x", 3, "fr")).toBe("Tournez tout le cube pour que l'avant passe en haut.");
     expect(movementSays([m("R"), m("U")], 3)).toBeNull();
   });
 
