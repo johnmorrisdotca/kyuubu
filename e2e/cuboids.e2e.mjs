@@ -81,6 +81,22 @@ test("opens on a floppy, solved, and the other pages link to it", async ({ page 
   }
 });
 
+test("the cuboid picker finds shapes by tag without changing the puzzle in play", async ({ page }) => {
+  const errors = await open(page);
+  const search = page.getByRole("searchbox", { name: "Find named shapes" });
+  const shapes = page.getByTestId("picker").getByRole("button");
+  await search.fill("half-turn-only cuboid");
+  await expect(shapes).toHaveCount(3);
+  await expect(page.locator(id("name"))).toHaveText("3×3×1");
+  await search.fill("薄型立方体パズル");
+  await expect(shapes).toHaveCount(3);
+  await tap(page, id("pick-domino"));
+  await expect(page.locator(id("name"))).toHaveText("3×2×3");
+  await search.clear();
+  await expect(shapes).toHaveCount(CUBOID_PRESETS.length);
+  await sound(page, errors);
+});
+
 test("every named shape is a tap away, with its own stickers and its own line", async ({ page }) => {
   const errors = await open(page);
   for (const one of CUBOID_PRESETS) {

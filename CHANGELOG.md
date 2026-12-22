@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Search famous solves, named cuboids and the beginner's algorithms by kind with English, Japanese and French tags. The famous solves and cuboids pages use the same search.
+
 ## [1.15.0] - 2026-12-15
 
 ### Added

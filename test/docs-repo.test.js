@@ -2,6 +2,7 @@ import { createHash } from "node:crypto";
 import { readdirSync, writeFileSync } from "node:fs";
 import process from "node:process";
 import { describe, expect, it } from "vitest";
+import { TAGS } from "../src/tags.ts";
 import { pkg, read, readme, STRINGS, VERSION } from "./docs.fixture.js";
 
 describe("the community files", () => {
@@ -76,7 +77,7 @@ describe.each([
   const lines = [
     `# Kyuubu's words, in English and ${name}`,
     "",
-    "Made from `src/words.ts` and `src/strings.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.",
+    "Made from `src/words.ts`, `src/strings.ts` and `src/tags.ts` by `pnpm docs:make`. A test compares this list with its sources.",
     "",
     `**The ${name} has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please`,
     "open a *Fix a translation* issue with the string's name. `{n}` and the other braces are filled in when shown.",
@@ -84,6 +85,15 @@ describe.each([
     `| Name | English | ${name} |`,
     "| --- | --- | --- |",
     ...Object.keys(STRINGS.en).map((key) => `| \`${key}\` | ${line(STRINGS.en[key])} | ${line(STRINGS[code][key])} |`),
+    "",
+    "## Catalogue tags",
+    "",
+    `| Tag | English | ${name}${code === "ja" ? " (reading)" : ""} | English search words | ${name} search words |`,
+    "| --- | --- | --- | --- | --- |",
+    ...TAGS.map((tag) => {
+      const label = code === "ja" ? `${tag.ja} (${tag.reading})` : tag.fr;
+      return `| \`${tag.id}\` | ${line(tag.en)} | ${line(label)} | ${line(tag.search.en.join(", "))} | ${line(tag.search[code].join(", "))} |`;
+    }),
     "",
   ];
   const made = lines.join("\n");

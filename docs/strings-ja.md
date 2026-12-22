@@ -1,6 +1,6 @@
 # Kyuubu's words, in English and Japanese
 
-Made from `src/words.ts` and `src/strings.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.
+Made from `src/words.ts`, `src/strings.ts` and `src/tags.ts` by `pnpm docs:make`. A test compares this list with its sources.
 
 **The Japanese has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
 open a *Fix a translation* issue with the string's name. `{n}` and the other braces are filled in when shown.
@@ -135,3 +135,19 @@ open a *Fix a translation* issue with the string's name. `{n}` and the other bra
 | `cliAlreadySolved` | Already solved | すでに完成しています |
 | `cliSteps` | Steps: {steps}. Moves: {count} | ステップ数: {steps}、手数: {count} |
 | `cliState` | state | 状態 |
+
+## Catalogue tags
+
+| Tag | English | Japanese (reading) | English search words | Japanese search words |
+| --- | --- | --- | --- | --- |
+| `replay` | Replay | リプレイ (りぷれい) | replays, playback | 再生, さいせい |
+| `competition-solve` | Competition solve | 大会でのソルブ (たいかいでのそるぶ) | competition solves, official solve | 大会記録, たいかいきろく |
+| `world-record` | World record | 世界記録 (せかいきろく) | world records, wr | 世界記録タイ, せかいきろくたい |
+| `speed-solve` | Speed solve | スピードソルブ (すぴーどそるぶ) | speed solves, speedcubing | 早解き, はやとき |
+| `algorithm` | Algorithm | 手順 (てじゅん) | algorithms, move sequence | 回し方, まわしかた |
+| `cube` | Cube | キューブ (きゅーぶ) | cubes, cubic puzzle | 立方体, りっぽうたい, kyuubu |
+| `cuboid` | Cuboid | 直方体パズル (ちょくほうたいぱずる) | cuboids, box-shaped puzzle | 直方体, ちょくほうたい |
+| `flat-cuboid` | Flat cuboid | 平たい直方体パズル (ひらたいちょくほうたいぱずる) | flat cuboids, thin cuboid | 薄型立方体パズル, うすがたりっぽうたいぱずる, 薄いパズル |
+| `tower` | Tower | タワー型 (たわーがた) | towers, tall cuboid | 細長いパズル, ほそながいぱずる |
+| `half-turn-only` | Half turns only | 半回転だけ (はんかいてんだけ) | half turn only, half-turn-only, 180 degree turns only | 半回転のみ, はんかいてんのみ |
+| `rectangular` | Rectangular cuboid | 正方形の面がない直方体 (せいほうけいのめんがないちょくほうたい) | rectangular cuboids, no square faces | 三辺の長さが違う |

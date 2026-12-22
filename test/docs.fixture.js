@@ -49,12 +49,19 @@ export const readme = [
   "docs/DISPLAY.md",
   "docs/CUBOIDS-USE.md",
   "docs/API.md",
+  "docs/guides/more-examples.md",
+  "docs/guides/options-and-types.md",
+  "docs/guides/notation-and-model.md",
+  "docs/guides/command-line-and-export.md",
+  "docs/guides/theming.md",
+  "docs/guides/features-and-api.md",
+  "docs/guides/accessibility.md",
   "README.md",
 ]
   .map(read)
   .join("\n");
 export const pkg = JSON.parse(read("package.json"));
-export const cell = (text) => text.replace(/\\\|/g, "|").trim();
+export const cell = (text) => text.replace(/\\\|/g, "|").split("<br>")[0].trim();
 
 /** The rows of the table under a heading: each row's cells. */
 export function table(heading, nth = 0) {

@@ -9,7 +9,7 @@ import { serve } from "./page.mjs";
  * The measure is the longest task the page's main thread runs while six animated turns and a dragged layer go by: a frame
  * is 16.7 milliseconds, and the bound is far looser than that, since a loaded runner is slower than a laptop. What it
  * fails on is a change that makes a frame cost several times what it does: the 7×7 measured 21 milliseconds at worst on
- * 2026-10-05 (the 3×3, 9), and README's "Limits" says so.
+ * 2026-10-05 (the 3×3, 9), and docs/guides/features-and-api.md says so.
  */
 test.use({ reducedMotion: "no-preference" });
 

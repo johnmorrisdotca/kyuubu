@@ -1,4 +1,8 @@
+import { expandTags, findTagged, type TagFilter } from "./catalogue.ts";
 import { FAMOUS_SOLVE_DATA } from "./famous.data.ts";
+import type { KyuubuTag } from "./tags.ts";
+
+export { type KyuubuTag, TAGS, tagCounts } from "./tags.ts";
 
 /**
  * FAMOUS SOLVES: record-setting solves of the 3×3 that were filmed, written
@@ -59,6 +63,8 @@ export type FamousSolve = {
   source: string;
   /** The day the source was last read, as year-month-day. */
   checked: string;
+  /** The kind of solve and puzzle, including broader tags. */
+  readonly tags: readonly KyuubuTag["id"][];
 };
 
 /** The famous solves, the newest record first.
@@ -70,7 +76,11 @@ export type FamousSolve = {
  * console.log(FAMOUS_SOLVES.slice(0, 3).map((solve) => solve.id));
  * ```
  */
-export const FAMOUS_SOLVES: readonly FamousSolve[] = FAMOUS_SOLVE_DATA;
+export const FAMOUS_SOLVES: readonly FamousSolve[] = FAMOUS_SOLVE_DATA.map((solve) => ({
+  ...solve,
+  // Every entry is a timed competition single that set or tied the record for its cube event.
+  tags: expandTags(["cube", "speed-solve", "world-record"]),
+}));
 
 /** One famous solve by its id, or undefined.
  *
@@ -86,4 +96,31 @@ export const FAMOUS_SOLVES: readonly FamousSolve[] = FAMOUS_SOLVE_DATA;
  */
 export function famousSolve(id: string): FamousSolve | undefined {
   return FAMOUS_SOLVES.find((solve) => solve.id === id);
+}
+
+/** Finds famous solves by solver, competition, country, time, cube size or tag.
+ *
+ * @param text - Search words in any supported language. An empty string matches all solves.
+ * @param tag - One tag id or a list of ids, any of which may match.
+ * @returns Matching solves, with exact names and codes first and newer records first among ties.
+ *
+ * @example
+ * ```ts
+ * import { findFamousSolves } from "@johnmorrisdotca/kyuubu/famous";
+ *
+ * console.log(findFamousSolves("world-record replay").map(({ id }) => id));
+ * ```
+ */
+export function findFamousSolves(text = "", tag?: TagFilter): FamousSolve[] {
+  return findTagged(FAMOUS_SOLVES, text, tag, (solve) => ({
+    exact: [solve.id, solve.solver, solve.competition, solve.competitionId],
+    other: [
+      solve.country,
+      `${solve.size}×${solve.size}`,
+      (solve.timeMs / 1000).toFixed(2),
+      solve.from,
+      solve.to,
+      solve.record,
+    ],
+  }));
 }

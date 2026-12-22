@@ -36,6 +36,8 @@ player.seek(1);
 
 `timeMs` spreads the recorded solve time across its moves; `stepMs` supplies per-step timing. `speed` changes playback without rewriting the plan. [Famous solves](entry:famous) is a separate data entry; import it only when needed. The longer walkthrough remains in [Replay](../REPLAY.md).
 
+[findFamousSolves](api:findFamousSolves) searches by solver, competition or tag. Try `world-record replay` for replays of world records.
+
 ## Save a solve
 
 A `SolveRecord` stores size, scramble moves, solve moves and optional timing, date and seed. `toJSON`/`fromJSON` and `toText`/`fromText` provide round trips; CSV, Markdown and SQL downloads are described in [List downloads](../list-downloads.md).
