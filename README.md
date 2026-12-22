@@ -660,6 +660,30 @@ Box-shaped turning puzzles from 1×1×2 to 7×7×7, in their own entry points (`
 
 The options, the examples and the tables are in [docs/CUBOIDS-USE.md](docs/CUBOIDS-USE.md#cuboids).
 
+## Find a solve, shape or algorithm by kind
+
+The famous solves and cuboids pages have search fields. In code, use the same
+finders to search by name or kind in English, Japanese or French. The named
+steps of the beginner's method also have a catalogue, `SOLVE_ALGORITHM_CATALOGUE`.
+
+```ts
+import { findSolveAlgorithms, tagCounts, TAGS } from "@johnmorrisdotca/kyuubu";
+import { findCuboidPresets } from "@johnmorrisdotca/kyuubu/cuboid";
+import { findFamousSolves } from "@johnmorrisdotca/kyuubu/famous";
+
+const replays = findFamousSolves("world-record replay");
+const flat = findCuboidPresets("薄型立方体パズル");
+const halfTurns = findCuboidPresets("half-turn-only cuboid");
+const sune = findSolveAlgorithms("algorithm sune");
+console.log(replays.length, flat.length, halfTurns.length, sune.length);
+console.log(TAGS.find(({ id }) => id === "cuboid")?.en, tagCounts(flat).get("cuboid"));
+```
+
+Each entry's `tags` lists its tag IDs, including broader tags. Use `TAGS` for
+the labels and readings. The optional second finder argument accepts a tag ID
+or a list of IDs that matches any of them. Use `""` to browse by tags alone,
+and pass the results to `tagCounts` to count each kind in the results.
+
 ## Scrambles and seeds
 
 ```ts no-check

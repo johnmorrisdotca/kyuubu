@@ -26,6 +26,21 @@ test("a famous solve plays from its scramble to a solved cube, at its own pace",
   await expect(page).toHaveURL(/#solve=park-3\.13$/);
 });
 
+test("the famous solves list finds records by tag and solver", async ({ page }) => {
+  await open(page, "famous.html?lang=en");
+  const search = page.getByRole("searchbox", { name: "Find solves" });
+  const solves = page.getByTestId("solve");
+  const total = await solves.count();
+  await search.fill("world-record replay park");
+  await expect(solves).toHaveCount(1);
+  await expect(solves.first()).toContainText("Max Park");
+  await search.fill("quazblorpt");
+  await expect(solves).toHaveCount(0);
+  await expect(page.locator("#list-matches")).toHaveText("Matching solves: 0");
+  await search.clear();
+  await expect(solves).toHaveCount(total);
+});
+
 test("pause, a step either way, restart, the scrubber, the speed and repeat", async ({ page }) => {
   await open(page, "famous.html#solve=pons-11.75");
   const act = (name) => player(page).locator(`[data-act="${name}"]`);

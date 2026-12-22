@@ -36,6 +36,8 @@ player.seek(1);
 
 `timeMs`はソルブ全体の時間を各手に配り、`stepMs`は各手の時間を指定します。`speed`はプランを書き換えずに再生速度を変えます。[有名なソルブ](entry:famous)は別のデータエントリーなので、必要な場合だけ読み込みます。詳しい説明は[Replay](../../REPLAY.md)にあります。
 
+[findFamousSolves](api:findFamousSolves)では、選手名、大会名、タグでソルブを探せます。世界記録の再生を探すには、`世界記録 リプレイ`と入力します。
+
 ## ソルブを保存する
 
 `SolveRecord`にはサイズ、スクランブル、ソルブの各手と、任意の時間、日時、シードを入れます。JSONとテキストは書き出して読み戻せます。CSV、Markdown、SQLのダウンロードは[List downloads](../../list-downloads.md)を参照してください。
