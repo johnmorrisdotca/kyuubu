@@ -44,7 +44,7 @@ const phrases = [...tagTerms].filter((term) => term.includes(" ")).sort((a, b) =
 function queryTerms(text: string): string[] {
   const terms: string[] = [];
   for (let rest = text; rest !== ""; ) {
-    // Keep tag phrases together so that, for example, half turns on some faces do not match "half-turn-only".
+    // Keep multiword tags such as "half-turn-only" together in compound queries.
     const term = phrases.find((phrase) => rest === phrase || rest.startsWith(`${phrase} `)) ?? rest.split(" ", 1)[0];
     terms.push(term);
     rest = rest.slice(term.length + 1);
@@ -53,9 +53,7 @@ function queryTerms(text: string): string[] {
 }
 
 function contains(field: string, term: string): boolean {
-  return /[\p{Script=Hiragana}\p{Script=Han}]/u.test(term)
-    ? field.includes(term)
-    : ` ${field} `.includes(` ${term} `);
+  return /[\p{Script=Hiragana}\p{Script=Han}]/u.test(term) ? field.includes(term) : ` ${field} `.includes(` ${term} `);
 }
 
 /** Keeps catalogue order within a rank, with exact names and codes first. */
@@ -88,7 +86,9 @@ export function findTagged<T extends { tags: readonly TagId[] }>(
     else if (terms.every(matchesText)) ranked[1].push(record);
     else {
       const tags = record.tags.flatMap((id) => tagFields.get(id) ?? []);
-      if (terms.every((term) => matchesText(term) || tags.some((field) => contains(field, term)))) ranked[2].push(record);
+      if (terms.every((term) => matchesText(term) || tags.some((field) => contains(field, term)))) {
+        ranked[2].push(record);
+      }
     }
   }
   return ranked.flat();

@@ -147,6 +147,7 @@ const page = familyLanguage({
   onChange: (lang) => {
     view.setLocale(lang);
     draw();
+    showMatchCount();
   },
 });
 const say = (key, values) => {
@@ -178,7 +179,6 @@ function draw() {
     button.setAttribute("aria-pressed", String(known?.key === one.key));
     button.querySelector(".cuboid-pick-name").textContent = one.name[page.lang];
   }
-  showMatchCount();
   for (const [axis, select] of [0, 1, 2].map((axis) => [axis, $(`side-${axis}`)])) select.value = String(dims[axis]);
   $("axes").replaceChildren(
     ...[0, 1, 2].map((axis) => {

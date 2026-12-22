@@ -11,7 +11,7 @@
   <a href="./LICENSE"><img alt="MIT licence" src="https://img.shields.io/badge/licence-MIT-2f5d4a"></a>
   <img alt="No dependencies" src="https://img.shields.io/badge/dependencies-0-2f5d4a">
   <img alt="TypeScript" src="https://img.shields.io/badge/types-TypeScript-3178c6">
-  <a href="https://johnmorrisdotca.github.io/kyuubu/docs/api/main/index.html"><img alt="43.5 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-43.5%20kB-2f5d4a"></a>
+  <a href="https://johnmorrisdotca.github.io/kyuubu/docs/api/main/index.html"><img alt="45.5 kB minified and gzipped" src="https://img.shields.io/badge/min%2Bgzip-45.5%20kB-2f5d4a"></a>
   <a href="https://www.npmjs.com/package/@johnmorrisdotca/kyuubu#provenance"><img alt="Published with npm provenance" src="https://img.shields.io/badge/npm-provenance-2f5d4a"></a>
 </p>
 
@@ -663,8 +663,8 @@ The options, the examples and the tables are in [docs/CUBOIDS-USE.md](docs/CUBOI
 ## Find a solve, shape or algorithm by kind
 
 The famous solves and cuboids pages have search fields. In code, use the same
-finders to search by name or kind in English, Japanese or French. The named
-steps of the beginner's method also have a catalogue, `SOLVE_ALGORITHM_CATALOGUE`.
+finders to search by name or kind in English, Japanese or French. The beginner's
+method lists its named algorithms in `SOLVE_ALGORITHM_CATALOGUE`.
 
 ```ts
 import { findSolveAlgorithms, tagCounts, TAGS } from "@johnmorrisdotca/kyuubu";

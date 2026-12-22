@@ -127,7 +127,14 @@ let player = null;
 /** What is showing: a famous solve by its id, or a pasted one. */
 let showing = null;
 
-const page = familyLanguage({ id: "kyuubu", words: WORDS, onChange: () => draw() });
+const page = familyLanguage({
+  id: "kyuubu",
+  words: WORDS,
+  onChange: () => {
+    draw();
+    showMatchCount();
+  },
+});
 const say = (key, values) => fill(page.word(key), values);
 const secs = (ms) => (ms / 1000).toFixed(2);
 
@@ -163,9 +170,9 @@ function draw() {
     player.load(source);
   }
 
-  for (const item of solveItems.values())
+  for (const item of solveItems.values()) {
     item.firstChild.setAttribute("aria-pressed", String(item.dataset.id === solve.id));
-  showMatchCount();
+  }
 
   const facts = $("facts");
   facts.replaceChildren();

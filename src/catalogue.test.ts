@@ -1,7 +1,14 @@
 import { describe, expect, it } from "vitest";
 import { CUBOID_PRESETS, cuboidPreset, findCuboidPresets, TAGS as CUBOID_TAGS } from "./cuboid/index.ts";
 import { FAMOUS_SOLVES, famousSolve, findFamousSolves, TAGS as FAMOUS_TAGS } from "./famous.ts";
-import { findSolveAlgorithms, type KyuubuTag, SOLVE_ALGORITHM_CATALOGUE, SOLVE_ALGORITHMS, tagCounts, TAGS } from "./index.ts";
+import {
+  findSolveAlgorithms,
+  type KyuubuTag,
+  SOLVE_ALGORITHM_CATALOGUE,
+  SOLVE_ALGORITHMS,
+  tagCounts,
+  TAGS,
+} from "./index.ts";
 
 const records = [...FAMOUS_SOLVES, ...CUBOID_PRESETS, ...SOLVE_ALGORITHM_CATALOGUE];
 const byId = new Map(TAGS.map((tag) => [tag.id, tag]));

@@ -111,7 +111,11 @@ const definitions = [
     fr: "Cuboïde sans face carrée",
     reading: "せいほうけいのめんがないちょくほうたい",
     parent: "cuboid",
-    search: { en: ["rectangular cuboids", "no square faces"], ja: ["三辺の長さが違う"], fr: ["trois côtés de longueurs différentes"] },
+    search: {
+      en: ["rectangular cuboids", "no square faces"],
+      ja: ["三辺の長さが違う"],
+      fr: ["trois côtés de longueurs différentes"],
+    },
   },
 ] as const satisfies readonly TagDefinition[];
 
@@ -141,7 +145,7 @@ export type KyuubuTag = TagDefinition & {
  */
 export const TAGS: readonly KyuubuTag[] = definitions;
 
-/** Counts the records with each tag, including their broader tags. Missing tags have no count.
+/** Counts the records with each tag they carry, including broader tags.
  *
  * @param records - The catalogue records to count, such as the results of a finder.
  * @returns A map of tag ids to matching record counts.
@@ -154,7 +158,9 @@ export const TAGS: readonly KyuubuTag[] = definitions;
  * console.log(tagCounts(findCuboidPresets("half-turn-only")).get("cuboid"));
  * ```
  */
-export function tagCounts(records: readonly { tags: readonly KyuubuTag["id"][] }[]): ReadonlyMap<KyuubuTag["id"], number> {
+export function tagCounts(
+  records: readonly { tags: readonly KyuubuTag["id"][] }[],
+): ReadonlyMap<KyuubuTag["id"], number> {
   const counts = new Map<KyuubuTag["id"], number>();
   for (const { tags } of records) {
     for (const id of new Set(tags)) counts.set(id, (counts.get(id) ?? 0) + 1);

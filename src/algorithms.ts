@@ -40,7 +40,7 @@ export const SOLVE_ALGORITHM_CATALOGUE: readonly SolveAlgorithmEntry[] = (
 
 /** Finds the beginner's named cube algorithms by name, notation or tag.
  *
- * @param text - Search words in any supported language, or a sequence in move notation. An empty string matches all entries.
+ * @param text - Search words in any supported language, or move notation. An empty string matches all entries.
  * @param tag - One tag id or a list of ids, any of which may match.
  * @returns Matching algorithms, with exact names and notation first and table order among ties.
  *

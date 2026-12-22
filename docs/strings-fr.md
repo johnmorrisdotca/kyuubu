@@ -1,6 +1,6 @@
 # Kyuubu's words, in English and French
 
-Made from `src/words.ts` and `src/strings.ts` by `pnpm docs:make`; a test fails if the two differ, so this list is never out of date.
+Made from `src/words.ts`, `src/strings.ts` and `src/tags.ts` by `pnpm docs:make`. A test compares this list with its sources.
 
 **The French has not yet been reviewed by a native reader.** If a line reads wrongly or unnaturally, please
 open a *Fix a translation* issue with the string's name. `{n}` and the other braces are filled in when shown.
@@ -135,3 +135,19 @@ open a *Fix a translation* issue with the string's name. `{n}` and the other bra
 | `cliAlreadySolved` | Already solved | Déjà résolu |
 | `cliSteps` | Steps: {steps}. Moves: {count} | Étapes : {steps}. Mouvements : {count} |
 | `cliState` | state | état |
+
+## Catalogue tags
+
+| Tag | English | French | English search words | French search words |
+| --- | --- | --- | --- | --- |
+| `replay` | Replay | Relecture | replays, playback | relectures, rejouer |
+| `competition-solve` | Competition solve | Résolution en compétition | competition solves, official solve | résolution officielle |
+| `world-record` | World record | Record du monde | world records, wr | records du monde, record mondial |
+| `speed-solve` | Speed solve | Résolution de vitesse | speed solves, speedcubing | résolution rapide, speedcubing |
+| `algorithm` | Algorithm | Algorithme | algorithms, move sequence | algorithmes, suite de mouvements |
+| `cube` | Cube | Cube | cubes, cubic puzzle | cubes, puzzle cubique |
+| `cuboid` | Cuboid | Cuboïde | cuboids, box-shaped puzzle | cuboïdes, pavé droit |
+| `flat-cuboid` | Flat cuboid | Cuboïde plat | flat cuboids, thin cuboid | cuboïdes plats, cuboïde mince |
+| `tower` | Tower | Tour | towers, tall cuboid | tours, cuboïde allongé |
+| `half-turn-only` | Half turns only | Demi-tours seulement | half turn only, half-turn-only, 180 degree turns only | demi-tour uniquement, demi-tours uniquement |
+| `rectangular` | Rectangular cuboid | Cuboïde sans face carrée | rectangular cuboids, no square faces | trois côtés de longueurs différentes |

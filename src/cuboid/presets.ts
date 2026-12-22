@@ -122,7 +122,7 @@ function presetTags(dims: CuboidDims): readonly KyuubuTag["id"][] {
   if (short === 1 || (short < middle && middle === long)) tags.push("flat-cuboid");
   if (short === middle && middle < long) tags.push("tower");
   if (short < middle && middle < long) tags.push("rectangular");
-  // A one-cubie-deep axis has no legal layers, even if the face across it is square.
+  // The model treats a one-cubie-deep axis as the whole puzzle, even when the face across it is square.
   if (([0, 1, 2] as const).every((axis) => !legalTurns(dims, axis, 0).includes(1))) tags.push("half-turn-only");
   return expandTags(tags);
 }
@@ -160,7 +160,7 @@ export function cuboidPreset(key: string): CuboidPreset | undefined {
 
 /** Finds named cuboids by name, dimensions, description or tag.
  *
- * @param text - Search words in any supported language, or three dimensions in any order. An empty string matches all presets.
+ * @param text - Search words or three dimensions in any order. An empty string matches all presets.
  * @param tag - One tag id or a list of ids, any of which may match.
  * @returns Matching presets, with exact names and dimensions first and smaller presets first among ties.
  *
