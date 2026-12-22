@@ -1,13 +1,13 @@
 import { describe, expect, it } from "vitest";
-import { CUBOID_PRESETS, cuboidPreset, findCuboidPresets, TAGS as CUBOID_TAGS } from "./cuboid/index.ts";
-import { FAMOUS_SOLVES, famousSolve, findFamousSolves, TAGS as FAMOUS_TAGS } from "./famous.ts";
+import { CUBOID_PRESETS, TAGS as CUBOID_TAGS, cuboidPreset, findCuboidPresets } from "./cuboid/index.ts";
+import { FAMOUS_SOLVES, TAGS as FAMOUS_TAGS, famousSolve, findFamousSolves } from "./famous.ts";
 import {
   findSolveAlgorithms,
   type KyuubuTag,
   SOLVE_ALGORITHM_CATALOGUE,
   SOLVE_ALGORITHMS,
-  tagCounts,
   TAGS,
+  tagCounts,
 } from "./index.ts";
 
 const records = [...FAMOUS_SOLVES, ...CUBOID_PRESETS, ...SOLVE_ALGORITHM_CATALOGUE];
@@ -20,7 +20,7 @@ describe("the tag catalogue", () => {
     expect(byId.size).toBe(TAGS.length);
     for (const tag of TAGS) {
       expect(tag.id).toMatch(/^[a-z]+(?:-[a-z]+)*$/);
-      expect(tag.reading).toMatch(/^\p{Script=Hiragana}+$/u);
+      expect(tag.reading).toMatch(/^[\p{Script=Hiragana}ー]+$/u);
       for (const language of ["en", "ja", "fr"] as const) {
         expect(tag[language].trim()).not.toBe("");
         expect(tag.search[language].length).toBeGreaterThan(0);
@@ -55,7 +55,10 @@ describe("the tag catalogue", () => {
     for (const { id, en, ja, fr, reading, search } of TAGS) {
       for (const term of [id, en, ja, fr, reading, ...search.en, ...search.ja, ...search.fr]) {
         const found = [...findFamousSolves(term), ...findCuboidPresets(term), ...findSolveAlgorithms(term)];
-        expect(found.some(({ tags }) => tags.includes(id)), term).toBe(true);
+        expect(
+          found.some(({ tags }) => tags.includes(id)),
+          term,
+        ).toBe(true);
       }
     }
   });

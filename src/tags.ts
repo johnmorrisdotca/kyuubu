@@ -25,7 +25,11 @@ const definitions = [
     fr: "Résolution en compétition",
     reading: "たいかいでのそるぶ",
     parent: "replay",
-    search: { en: ["competition solves", "official solve"], ja: ["大会記録", "たいかいきろく"], fr: ["résolution officielle"] },
+    search: {
+      en: ["competition solves", "official solve"],
+      ja: ["大会記録", "たいかいきろく"],
+      fr: ["résolution officielle"],
+    },
   },
   {
     id: "world-record",
@@ -34,16 +38,24 @@ const definitions = [
     fr: "Record du monde",
     reading: "せかいきろく",
     parent: "competition-solve",
-    search: { en: ["world records", "wr"], ja: ["世界記録タイ", "せかいきろくたい"], fr: ["records du monde", "record mondial"] },
+    search: {
+      en: ["world records", "wr"],
+      ja: ["世界記録タイ", "せかいきろくたい"],
+      fr: ["records du monde", "record mondial"],
+    },
   },
   {
     id: "speed-solve",
     en: "Speed solve",
     ja: "スピードソルブ",
     fr: "Résolution de vitesse",
-    reading: "すぴいどそるぶ",
+    reading: "すぴーどそるぶ",
     parent: "replay",
-    search: { en: ["speed solves", "speedcubing"], ja: ["早解き", "はやとき"], fr: ["résolution rapide", "speedcubing"] },
+    search: {
+      en: ["speed solves", "speedcubing"],
+      ja: ["早解き", "はやとき"],
+      fr: ["résolution rapide", "speedcubing"],
+    },
   },
   {
     id: "algorithm",
@@ -51,15 +63,23 @@ const definitions = [
     ja: "手順",
     fr: "Algorithme",
     reading: "てじゅん",
-    search: { en: ["algorithms", "move sequence"], ja: ["回し方", "まわしかた"], fr: ["algorithmes", "suite de mouvements"] },
+    search: {
+      en: ["algorithms", "move sequence"],
+      ja: ["回し方", "まわしかた"],
+      fr: ["algorithmes", "suite de mouvements"],
+    },
   },
   {
     id: "cube",
     en: "Cube",
     ja: "キューブ",
     fr: "Cube",
-    reading: "きゅうぶ",
-    search: { en: ["cubes", "cubic puzzle"], ja: ["立方体", "りっぽうたい", "kyuubu"], fr: ["cubes", "puzzle cubique"] },
+    reading: "きゅーぶ",
+    search: {
+      en: ["cubes", "cubic puzzle"],
+      ja: ["立方体", "りっぽうたい", "kyuubu"],
+      fr: ["cubes", "puzzle cubique"],
+    },
   },
   {
     id: "cuboid",
@@ -87,9 +107,13 @@ const definitions = [
     en: "Tower",
     ja: "タワー型",
     fr: "Tour",
-    reading: "たわあがた",
+    reading: "たわーがた",
     parent: "cuboid",
-    search: { en: ["towers", "tall cuboid"], ja: ["細長いパズル", "ほそながいぱずる"], fr: ["tours", "cuboïde allongé"] },
+    search: {
+      en: ["towers", "tall cuboid"],
+      ja: ["細長いパズル", "ほそながいぱずる"],
+      fr: ["tours", "cuboïde allongé"],
+    },
   },
   {
     id: "half-turn-only",
