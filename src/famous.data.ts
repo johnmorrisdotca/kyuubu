@@ -1,7 +1,7 @@
 import type { FamousSolve } from "./famous.ts";
 
 /** The solves, newest record first. Made once from the published sources named in each entry; `test/famous.test.ts` plays every one. */
-export const FAMOUS_SOLVE_DATA: readonly FamousSolve[] = [
+export const FAMOUS_SOLVE_DATA: readonly Omit<FamousSolve, "tags">[] = [
   {
     id: "zajder-2.76",
     size: 3,

@@ -1,3 +1,4 @@
+export { type KyuubuTag, tagCounts, TAGS } from "../tags.ts";
 export {
   type CuboidDragPick,
   type CuboidKeyReading,
@@ -50,7 +51,7 @@ export {
   readCuboidMove,
   readCuboidMoves,
 } from "./notation.ts";
-export { CUBOID_PRESETS, type CuboidPreset, cuboidPreset } from "./presets.ts";
+export { CUBOID_PRESETS, type CuboidPreset, cuboidPreset, findCuboidPresets } from "./presets.ts";
 export { type CuboidReplayFault, type CuboidReplayPlan, type CuboidReplaySource, planCuboidReplay } from "./replay.ts";
 export {
   CUBOID_RANDOM_STATE_MAX,

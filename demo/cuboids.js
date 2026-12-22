@@ -9,6 +9,7 @@ import {
   cuboidName,
   cuboidSolved,
   faultSays,
+  findCuboidPresets,
   halfTurnOnly,
   isCuboidDims,
   legalTurns,
@@ -46,6 +47,8 @@ const WORDS = {
     itsSolved: "Solved",
     notSolved: "Not solved",
     pickerTitle: "The named shapes",
+    pickerSearch: "Find named shapes",
+    pickerMatches: "Matching shapes: {count}",
     customTitle: "Any shape you like",
     sideX: "Width",
     sideY: "Height",
@@ -96,6 +99,8 @@ const WORDS = {
     itsSolved: "そろっています",
     notSolved: "そろっていません",
     pickerTitle: "名前のある形",
+    pickerSearch: "形を探す",
+    pickerMatches: "見つかった形：{count}件",
     customTitle: "好きな形を作る",
     sideX: "横",
     sideY: "高さ",
@@ -168,12 +173,12 @@ function draw() {
   const known = preset();
   $("says-name").textContent = known === undefined ? cuboidName(dims) : `${known.name[page.lang]} · ${known.label}`;
   $("says").textContent = known === undefined ? say("layersText") : known.says[page.lang];
-  for (const button of $("picker").querySelectorAll("button")) {
-    button.setAttribute("aria-pressed", String(known !== undefined && button.dataset.key === known.key));
-    button.querySelector(".cuboid-pick-name").textContent = CUBOID_PRESETS.find(
-      (one) => one.key === button.dataset.key,
-    ).name[page.lang];
+  for (const one of CUBOID_PRESETS) {
+    const button = presetButtons.get(one.key);
+    button.setAttribute("aria-pressed", String(known?.key === one.key));
+    button.querySelector(".cuboid-pick-name").textContent = one.name[page.lang];
   }
+  showMatchCount();
   for (const [axis, select] of [0, 1, 2].map((axis) => [axis, $(`side-${axis}`)])) select.value = String(dims[axis]);
   $("axes").replaceChildren(
     ...[0, 1, 2].map((axis) => {
@@ -231,6 +236,8 @@ function use(next) {
   return true;
 }
 
+const picker = $("picker");
+const presetButtons = new Map();
 for (const one of CUBOID_PRESETS) {
   const button = document.createElement("button");
   button.type = "button";
@@ -245,13 +252,24 @@ for (const one of CUBOID_PRESETS) {
   const name = document.createElement("small");
   name.className = "cuboid-pick-name";
   button.append(box, label, name);
-  $("picker").append(button);
+  presetButtons.set(one.key, button);
+  picker.append(button);
   new CuboidView(box, { dims: one.dims, theme: CUBE_THEMES.paper, keyboard: "none", interactive: false });
   button.addEventListener("click", () => {
     $("custom-error").textContent = "";
     use(one.dims);
   });
 }
+
+const pickerSearch = $("picker-search");
+function showMatchCount() {
+  $("picker-matches").textContent =
+    pickerSearch.value.trim() === "" ? "" : say("pickerMatches", { count: picker.children.length });
+}
+pickerSearch.addEventListener("input", () => {
+  picker.replaceChildren(...findCuboidPresets(pickerSearch.value).map(({ key }) => presetButtons.get(key)));
+  showMatchCount();
+});
 
 for (let axis = 0; axis < 3; axis += 1) {
   const select = $(`side-${axis}`);

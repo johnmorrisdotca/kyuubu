@@ -1,6 +1,6 @@
 // The famous solves page: a record solve played at the pace it was made, any solve pasted in, and the code to show either on another site.
 /* global familyLanguage */
-import { FAMOUS_SOLVES } from "./dist/famous.js";
+import { FAMOUS_SOLVES, findFamousSolves } from "./dist/famous.js";
 import { fill, readSolveLink } from "./dist/index.js";
 import { mountPlayer } from "./dist/player.js";
 
@@ -23,6 +23,8 @@ const WORDS = {
     tabEmbed: "Embed",
     listIntro:
       "World records with a published scramble and reconstruction. Each one is played by a test, and is here only because the cube ends solved.",
+    listSearch: "Find solves",
+    listMatches: "Matching solves: {count}",
     listMore: "The list has gaps: a record with no published reconstruction is left out.",
     listAdd: "Add a solve",
     listHistory: "Every record there has been, and the current ones in every event:",
@@ -78,6 +80,8 @@ const WORDS = {
     tabEmbed: "埋め込み",
     listIntro:
       "スクランブルと手順が公開されている世界記録です。どれもテストで再生し、キューブがそろうことを確かめたものだけを載せています。",
+    listSearch: "ソルブを探す",
+    listMatches: "見つかったソルブ：{count}件",
     listMore: "手順が公開されていない記録は載せていないため、抜けがあります。",
     listAdd: "ソルブを追加する",
     listHistory: "歴代の記録と、全種目の現在の記録はこちら:",
@@ -159,8 +163,9 @@ function draw() {
     player.load(source);
   }
 
-  for (const item of $("list").children)
+  for (const item of solveItems.values())
     item.firstChild.setAttribute("aria-pressed", String(item.dataset.id === solve.id));
+  showMatchCount();
 
   const facts = $("facts");
   facts.replaceChildren();
@@ -201,6 +206,7 @@ function draw() {
 }
 
 const list = $("list");
+const solveItems = new Map();
 for (const solve of FAMOUS_SOLVES) {
   const item = document.createElement("li");
   item.dataset.id = solve.id;
@@ -223,8 +229,19 @@ for (const solve of FAMOUS_SOLVES) {
     player.play();
   });
   item.append(button);
+  solveItems.set(solve.id, item);
   list.append(item);
 }
+
+const listSearch = $("list-search");
+function showMatchCount() {
+  $("list-matches").textContent =
+    listSearch.value.trim() === "" ? "" : say("listMatches", { count: list.children.length });
+}
+listSearch.addEventListener("input", () => {
+  list.replaceChildren(...findFamousSolves(listSearch.value).map(({ id }) => solveItems.get(id)));
+  showMatchCount();
+});
 
 for (let n = 2; n <= 7; n += 1) {
   const option = document.createElement("option");

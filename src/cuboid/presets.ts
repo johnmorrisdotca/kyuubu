@@ -1,6 +1,7 @@
+import { expandTags, findTagged, type TagFilter } from "../catalogue.ts";
+import type { KyuubuTag } from "../tags.ts";
 import type { KyuubuLanguage } from "../words.ts";
-
-import type { CuboidDims } from "./model.ts";
+import { type CuboidDims, cuboidName, legalTurns, parseCuboidDims } from "./model.ts";
 
 /**
  * THE NAMED CUBOIDS: the shapes people know, each with a name, the way it is
@@ -31,18 +32,11 @@ export type CuboidPreset = {
   /** Its name, and what is special about it, in each language. */
   name: Readonly<Record<KyuubuLanguage, string>>;
   says: Readonly<Record<KyuubuLanguage, string>>;
+  /** The shape and its turn restrictions, including broader tags. */
+  readonly tags: readonly KyuubuTag["id"][];
 };
 
-/** The named cuboids, smallest first.
- *
- * @example
- * ```ts
- * import { CUBOID_PRESETS } from "@johnmorrisdotca/kyuubu/cuboid";
- *
- * console.log(CUBOID_PRESETS.map((preset) => preset.key));
- * ```
- */
-export const CUBOID_PRESETS: readonly CuboidPreset[] = [
+const presets: readonly Omit<CuboidPreset, "tags">[] = [
   {
     key: "brick",
     label: "1×2×3",
@@ -122,6 +116,31 @@ export const CUBOID_PRESETS: readonly CuboidPreset[] = [
   },
 ];
 
+function presetTags(dims: CuboidDims): readonly KyuubuTag["id"][] {
+  const [short, middle, long] = [...dims].sort((a, b) => a - b);
+  const tags: KyuubuTag["id"][] = ["cuboid"];
+  if (short === 1 || (short < middle && middle === long)) tags.push("flat-cuboid");
+  if (short === middle && middle < long) tags.push("tower");
+  if (short < middle && middle < long) tags.push("rectangular");
+  // A one-cubie-deep axis has no legal layers, even if the face across it is square.
+  if (([0, 1, 2] as const).every((axis) => !legalTurns(dims, axis, 0).includes(1))) tags.push("half-turn-only");
+  return expandTags(tags);
+}
+
+/** The named cuboids, smallest first.
+ *
+ * @example
+ * ```ts
+ * import { CUBOID_PRESETS } from "@johnmorrisdotca/kyuubu/cuboid";
+ *
+ * console.log(CUBOID_PRESETS.map((preset) => preset.key));
+ * ```
+ */
+export const CUBOID_PRESETS: readonly CuboidPreset[] = presets.map((preset) => ({
+  ...preset,
+  tags: presetTags(preset.dims),
+}));
+
 /** The named cuboid with this key, or undefined.
  *
  * @param key - The pressed key, or the cuboid preset key for a lookup.
@@ -137,4 +156,26 @@ export const CUBOID_PRESETS: readonly CuboidPreset[] = [
  */
 export function cuboidPreset(key: string): CuboidPreset | undefined {
   return CUBOID_PRESETS.find((preset) => preset.key === key);
+}
+
+/** Finds named cuboids by name, dimensions, description or tag.
+ *
+ * @param text - Search words in any supported language, or three dimensions in any order. An empty string matches all presets.
+ * @param tag - One tag id or a list of ids, any of which may match.
+ * @returns Matching presets, with exact names and dimensions first and smaller presets first among ties.
+ *
+ * @example
+ * ```ts
+ * import { findCuboidPresets } from "@johnmorrisdotca/kyuubu/cuboid";
+ *
+ * console.log(findCuboidPresets("half-turn-only cuboid").map(({ key }) => key));
+ * ```
+ */
+export function findCuboidPresets(text = "", tag?: TagFilter): CuboidPreset[] {
+  const dims = parseCuboidDims(text.normalize("NFKC"));
+  const query = dims === null ? text : [...dims].sort((a, b) => a - b).join("×");
+  return findTagged(CUBOID_PRESETS, query, tag, (preset) => ({
+    exact: [preset.key, preset.label, cuboidName(preset.dims), ...Object.values(preset.name)],
+    other: Object.values(preset.says),
+  }));
 }
