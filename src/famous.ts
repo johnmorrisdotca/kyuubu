@@ -2,7 +2,7 @@ import { expandTags, findTagged, type TagFilter } from "./catalogue.ts";
 import { FAMOUS_SOLVE_DATA } from "./famous.data.ts";
 import type { KyuubuTag } from "./tags.ts";
 
-export { type KyuubuTag, tagCounts, TAGS } from "./tags.ts";
+export { type KyuubuTag, TAGS, tagCounts } from "./tags.ts";
 
 /**
  * FAMOUS SOLVES: record-setting solves of the 3×3 that were filmed, written

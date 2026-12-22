@@ -145,7 +145,7 @@ export {
   solveSteps,
 } from "./solve.ts";
 export { type CliWords, type KyuubuStrings, STRINGS } from "./strings.ts";
-export { type KyuubuTag, tagCounts, TAGS } from "./tags.ts";
+export { type KyuubuTag, TAGS, tagCounts } from "./tags.ts";
 export type { CubeAxis, CubeMove, CubeTurns, StickerSlot, Vec3 } from "./types.ts";
 export { VERSION } from "./version.ts";
 export { type Mat3, viewMatrix } from "./view/geometry.ts";

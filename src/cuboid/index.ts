@@ -1,4 +1,4 @@
-export { type KyuubuTag, tagCounts, TAGS } from "../tags.ts";
+export { type KyuubuTag, TAGS, tagCounts } from "../tags.ts";
 export {
   type CuboidDragPick,
   type CuboidKeyReading,
