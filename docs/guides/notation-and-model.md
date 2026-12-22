@@ -93,7 +93,9 @@ device, and a scramble made from it is pinned by a test: the seed
 
 The famous solves and cuboids pages have search fields. In code, use the same
 finders to search by name or kind in English, Japanese or French. The beginner's
-method lists its named algorithms in `SOLVE_ALGORITHM_CATALOGUE`.
+method lists its named algorithms in `SOLVE_ALGORITHM_CATALOGUE`, and
+`findSolveAlgorithms` searches that list by name, notation or tag:
+`findSolveAlgorithms("sune")` includes the sequence named Sune.
 
 ```ts
 import { findSolveAlgorithms, tagCounts, TAGS } from "@johnmorrisdotca/kyuubu";
@@ -108,7 +110,8 @@ console.log(replays.length, flat.length, halfTurns.length, sune.length);
 console.log(TAGS.find(({ id }) => id === "cuboid")?.en, tagCounts(flat).get("cuboid"));
 ```
 
-Each entry's `tags` lists its tag IDs, including broader tags. Use `TAGS` for
-the labels and readings. The optional second finder argument accepts a tag ID
+Each entry's `tags` lists its tag IDs, including broader tags. An algorithm's
+entry is a `SolveAlgorithmEntry`. Use `TAGS` for the labels and readings: each
+one is a `KyuubuTag`. The optional second finder argument accepts a tag ID
 or a list of IDs that matches any of them. Use `""` to browse by tags alone,
 and pass the results to `tagCounts` to count each kind in the results.

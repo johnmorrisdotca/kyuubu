@@ -79,7 +79,9 @@ describe("the README on cuboids", () => {
     expect(limits).toContain("| Cuboid sides<br>直方体の辺 | 1 to 7 each, and not 1×1×1 |");
     expect(CUBOID_MAX_SIDE).toBe(7);
     expect(CUBOID_RANDOM_STATE_MAX.toLocaleString("en")).toBe("20,000");
-    expect(limits).toContain("| Cuboid states a scramble is drawn uniformly from<br>偏りなく選ぶ直方体の状態数 | 20,000 |");
+    expect(limits).toContain(
+      "| Cuboid states a scramble is drawn uniformly from<br>偏りなく選ぶ直方体の状態数 | 20,000 |",
+    );
   });
 
   it("leaves the cube's entry as it was: nothing of the cuboid's is exported from it", async () => {

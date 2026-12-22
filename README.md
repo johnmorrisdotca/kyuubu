@@ -753,9 +753,9 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 [CHANGELOG.md](./CHANGELOG.md)をご覧ください。
 
-The latest release, 1.15.0, adds French.
+The latest release, 1.16.0, adds search by tag.
 
-最新の1.15.0では、フランス語を追加しました。
+最新の1.16.0では、タグ検索を追加しました。
 
 ## Licence / ライセンス
 

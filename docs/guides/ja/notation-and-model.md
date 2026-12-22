@@ -75,7 +75,7 @@ FULL_SCRAMBLE_LENGTHS[4];                               // 40: the usual length 
 
 ## 種類から解答、形、手順を探す
 
-有名な解答と直方体のページには検索欄があります。コードでは、同じ検索関数で、英語、日本語、フランス語の名前や種類から探せます。初心者向けの解き方の手順は`SOLVE_ALGORITHM_CATALOGUE`にあります。
+有名な解答と直方体のページには検索欄があります。コードでは、同じ検索関数で、英語、日本語、フランス語の名前や種類から探せます。初心者向けの解き方の手順は`SOLVE_ALGORITHM_CATALOGUE`にあります。`findSolveAlgorithms`は、その一覧を名前、記号の並び、タグで探します。`findSolveAlgorithms("sune")`の結果には、Suneという名前の手順が入ります。
 
 ```ts
 import { findSolveAlgorithms, tagCounts, TAGS } from "@johnmorrisdotca/kyuubu";
@@ -90,4 +90,4 @@ console.log(replays.length, flat.length, halfTurns.length, sune.length);
 console.log(TAGS.find(({ id }) => id === "cuboid")?.en, tagCounts(flat).get("cuboid"));
 ```
 
-各項目の`tags`は、上位のタグも含むタグのIDを並べます。表示名と読み方は`TAGS`を使います。検索関数の2番目の引数は任意で、タグのIDか、どれか1つに合うIDの一覧を渡せます。タグだけで見るには`""`を渡し、結果を`tagCounts`に渡すと種類ごとの数が分かります。
+各項目の`tags`は、上位のタグも含むタグのIDを並べます。手順の1件は`SolveAlgorithmEntry`型です。表示名と読み方は`TAGS`を使います。1件は`KyuubuTag`型です。検索関数の2番目の引数は任意で、タグのIDか、どれか1つに合うIDの一覧を渡せます。タグだけで見るには`""`を渡し、結果を`tagCounts`に渡すと種類ごとの数が分かります。

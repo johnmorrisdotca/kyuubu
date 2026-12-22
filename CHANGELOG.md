@@ -4,9 +4,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.16.0] - 2026-12-22
+
 ### Added
 
 - Search famous solves, named cuboids and the beginner's algorithms by kind with English, Japanese and French tags. The famous solves and cuboids pages use the same search.
+
+### Changed
+
+- The README is in English and Japanese in one file, with its longer parts moved into guides that have Japanese copies, and the keywords are cut to 40.
 
 ## [1.15.0] - 2026-12-15
 
@@ -466,7 +472,8 @@ The first stable release, published as a tarball on GitHub Releases.
 - `Kyuubu`, a React component around `CubeView`.
 - A live demo on GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.15.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.0...HEAD
+[1.16.0]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.15.0...v1.16.0
 [1.15.0]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.14.1...v1.15.0
 [1.14.1]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.14.0...v1.14.1
 [1.14.0]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.13.1...v1.14.0
