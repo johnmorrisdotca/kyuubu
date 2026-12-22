@@ -5,8 +5,8 @@ Box-shaped turning puzzles from 1×1×2 to 7×7×7. The notation, scrambles and 
 ## Cuboids
 
 <p align="center">
-  <img src="docs/cuboids.jpg" alt="The cuboids page on green felt: a scrambled 2×3×3 Domino drawn like the cube, a row of the seven named shapes (Brick, Floppy, Tower, Domino, Block, Pillar, Tall pillar) each drawn small, and the chooser for any width, height and depth from 1 to 7" width="720">
-  <img src="docs/cuboids-phone.jpg" alt="The same page on a phone in dark mode, in Japanese: a scrambled 3×4×3 pillar on the felt under its shape and move count" width="220">
+  <img src="cuboids.jpg" alt="The cuboids page on green felt: a scrambled 2×3×3 Domino drawn like the cube, a row of the seven named shapes (Brick, Floppy, Tower, Domino, Block, Pillar, Tall pillar) each drawn small, and the chooser for any width, height and depth from 1 to 7" width="720">
+  <img src="cuboids-phone.jpg" alt="The same page on a phone in dark mode, in Japanese: a scrambled 3×4×3 pillar on the felt under its shape and move count" width="220">
 </p>
 
 A cuboid is a turning puzzle shaped like a box, `a × b × c` cubies with each
@@ -94,6 +94,6 @@ One tag plays a solve on any cuboid:
 
 The notation (`R2` for a half turn, and why `R` is refused where only half
 turns are), how a scramble is drawn, how a drag and a key turn a layer that
-only half turns, and the tag's attributes are in [docs/cuboids.md](docs/cuboids.md), which is on GitHub and
+only half turns, and the tag's attributes are in [cuboids.md](cuboids.md), which is on GitHub and
 not in the package. The [cuboids page](https://johnmorrisdotca.github.io/kyuubu/cuboids.html)
 has them all to try.

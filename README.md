@@ -6,7 +6,7 @@
 2×2 to 7×7, drawn in plain CSS 3D. Turn it by drag, touch, wheel, keys or cubers' notation; scramble it from a seed; and watch the layer-by-layer method solve it one named step at a time.</p>
 
 <p align="center"><strong>ブラウザーで回せるキューブと、たどれる解き方。</strong><br>
-2×2から7×7まで、CSS 3Dだけで描きます。ドラッグ、タッチ、ホイール、キー、愛好者の記法で回し、シードからスクランブルし、層ごとの解き方を名前の付いた手順で1つずつ見られます。</p>
+2×2から7×7まで、CSS 3Dだけで描きます。ドラッグ、タッチ、ホイール、キー、愛好家の記法で回し、シードからスクランブルし、層ごとの解き方を名前の付いた手順で1つずつ見られます。</p>
 
 <p align="center">
   <a href="https://github.com/johnmorrisdotca/kyuubu/actions/workflows/ci.yml"><img alt="CI" src="https://github.com/johnmorrisdotca/kyuubu/actions/workflows/ci.yml/badge.svg"></a>
@@ -25,16 +25,16 @@
 <td align="center" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kyuubu/main/docs/images/hero-desk-dark.webp">
-<img src="https://raw.githubusercontent.com/johnmorrisdotca/kyuubu/main/docs/images/hero-desk-light.webp" alt="A scrambled 3×3 on green felt, three steps into its solve, under the demo's header with its language chooser, page links including Docs and API reference, cloth swatches and Help switch: the Solve tab naming the White cross step with its reason, the timer and the move count above the cube, and the 2×2 to 7×7 sizes and the scramble and undo buttons under it." width="720">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/kyuubu/main/docs/images/hero-desk-light.webp" alt="A scrambled 3×3 on green felt, three steps into its solve, under the demo's header: the Solve tab naming the White cross step with its reason, the timer and the move count above the cube, and the 2×2 to 7×7 sizes and the scramble and undo buttons under it." width="720">
 </picture>
-<br><em>A scrambled 3×3, three steps into its solve, on a desk.</em><br><em>机の画面で、スクランブルした3×3を3手順まで解いた所。</em>
+<br><em>A scrambled 3×3, three steps into its solve, on a desk.</em><br><em>パソコンの画面。スクランブルした3×3を、解き方の3手順目まで進めたところです。</em>
 </td>
 <td align="center" valign="top">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kyuubu/main/docs/images/hero-phone-dark.webp">
-<img src="https://raw.githubusercontent.com/johnmorrisdotca/kyuubu/main/docs/images/hero-phone-light.webp" alt="The same cube on a phone, in Japanese: the timer and move count above it, the 2×2 to 7×7 sizes under it, the scramble, undo, reset and face-front buttons, and the tabs for the solve, the notation and the colours." width="220">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/kyuubu/main/docs/images/hero-phone-light.webp" alt="The same cube on a phone, in Japanese: the timer and move count above it, the 2×2 to 7×7 sizes under it, the buttons, and the tabs for the solve, the notation and the colours." width="220">
 </picture>
-<br><em>The cube on a phone, in Japanese, in the device's light or dark.</em><br><em>スマートフォンで日本語のキューブ。端末の明るい表示と暗い表示に合わせます。</em>
+<br><em>The cube on a phone, in Japanese, in the device's light or dark.</em><br><em>スマートフォンで見る、日本語表示のキューブ。端末の明るい表示と暗い表示に合わせます。</em>
 </td>
 </tr>
 </table>
@@ -48,8 +48,9 @@ solver for the twisty puzzle everybody knows, from the 2×2 to the 7×7.
   WebGL, so it is sharp at any size and a screen reader is told what it is.
   Under it is a plain model: a cube is a string, a turn is a pure function.
   And the solve it shows is the one a person learns, step by named step.
-  **違う点。** キャンバスもWebGLも使わずCSS 3Dで描くため、どの大きさでもくっきりと表示され、読み上げソフトにも何かが伝わります。下にあるのは簡単な仕組みで、キューブは文字列、回転は副作用のない関数です。表示する解き方は、人が覚える、名前の付いた手順の解き方です。
+  **ほかと違うところ。** キャンバスもWebGLも使わずCSS 3Dで描くため、どの大きさでもくっきりと表示され、読み上げソフトにもそれが何かが伝わります。その下にあるのはシンプルな仕組みで、キューブは文字列、回転は副作用のない関数です。解き方は、人が実際に覚える方法を、名前の付いた手順で1つずつ見せます。
 - **What it costs a project.** Nothing: no dependencies, and one import.
+  **プロジェクトの負担。** ありません。依存パッケージはなく、importは1つです。
 
 ## A cube in 30 seconds / 30秒で使う
 
@@ -124,11 +125,11 @@ endorsed by them; it is a turning cube of its own, worked out from geometry.
   **CSSだけで本当の3D。** シールは1枚ずつ要素で、キューブが計算した1つの`matrix3d`で画面上の位置を決めます。3Dの入れ子がないので、平らに描かれるブラウザーはありません。層を回している間は内側がプラスチックとして見え、穴にはなりません。
 - **Every way of turning it.** Drag a sticker; roll the wheel over one; use a
   finger; press the keys cubers write with; or hand it notation from code.
-  **どんな回し方も。** シールをドラッグする、ホイールを回す、指を使う、愛好者の書くキーを押す、コードから記法を渡すことができます。
+  **どんな回し方も。** シールをドラッグする、ホイールを回す、指を使う、キューブ愛好家が記法に使う文字のキーを押す、コードから記法を渡すことができます。
 - **The layer follows your hand.** A dragged layer turns with the pointer,
   forwards and back, and is a move only once it is let go past a point of no
   return. Start a turn, think better of it, and take it back.
-  **層が手についてきます。** ドラッグした層はポインターと一緒に前後に回り、戻れる点を越えて離した時だけ1手になります。回し始めて、やめて戻すこともできます。
+  **層が手についてきます。** ドラッグした層はポインターと一緒に前後に回り、一定の角度を越えて離した時だけ1手になります。回し始めて、やめて戻すこともできます。
 - **A plain model under the view.** A cube is a string of `6 × n × n` letters
   and a turn is a pure function, so a cube is easy to store, send, snapshot
   in a test, or check again on a server.
@@ -147,7 +148,7 @@ endorsed by them; it is a turning cube of its own, worked out from geometry.
   the cube itself: the layer lit, an arrow the way to drag it, the move in
   notation and in plain words. It waits for your hand, moves on when you
   make the move, and says so, with a way back, when you make another.
-  **キューブ上で表示。** 次の手をキューブに示します。回す層を光らせ、ドラッグする向きの矢印、記法と言葉の説明を出します。手を待ち、回すと次に進みます。違う手を回すと知らせて、戻し方を示します。
+  **キューブ上で表示。** 次の手をキューブに示します。回す層を光らせ、ドラッグする向きの矢印、記法と言葉の説明を出します。操作を待ち、その手を回すと次に進みます。違う手を回すと知らせて、戻し方を示します。
 - **Replay a record.** A scramble and its solve played on the cube at the
   pace it was made, with play, pause, step, speed and repeat; famous record
   solves included, each checked to end solved; and any solve pasted in, as
@@ -187,14 +188,14 @@ Each picture is a page of [the demo](https://johnmorrisdotca.github.io/kyuubu/),
 <td align="center" valign="top" width="50%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kyuubu/main/docs/images/the-cube-desk-dark.webp">
-<img src="https://raw.githubusercontent.com/johnmorrisdotca/kyuubu/main/docs/images/the-cube-desk-light.webp" alt="A scrambled 3×3 cube drawn in CSS 3D on green felt, seen at a corner with the top, front and right faces showing, each sticker a rounded square of red, orange, yellow, green, blue or white." width="300">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/kyuubu/main/docs/images/the-cube-desk-light.webp" alt="A scrambled 3×3 cube drawn in CSS 3D on green felt, seen at a corner with the top, front and right faces showing, with rounded stickers in six colours." width="300">
 </picture>
 <br><em><strong>The cube</strong>: drawn in plain CSS 3D, no canvas and no WebGL.</em><br><em><strong>キューブ</strong>はCSS 3Dだけで描きます。キャンバスもWebGLも使いません。</em>
 </td>
 <td align="center" valign="top" width="50%">
 <picture>
 <source media="(prefers-color-scheme: dark)" srcset="https://raw.githubusercontent.com/johnmorrisdotca/kyuubu/main/docs/images/cubes-of-every-size-desk-dark.webp">
-<img src="https://raw.githubusercontent.com/johnmorrisdotca/kyuubu/main/docs/images/cubes-of-every-size-desk-light.webp" alt="The page of cubes of every size: a 2×2 to a 7×7 drawn one after another, and the same cube drawn large, medium and small for a list, with the tag that puts it on a page." width="400">
+<img src="https://raw.githubusercontent.com/johnmorrisdotca/kyuubu/main/docs/images/cubes-of-every-size-desk-light.webp" alt="The page of cubes of every size: a 2×2 to a 7×7 drawn one after another, and the same cube drawn large, medium and small for a list." width="400">
 </picture>
 <br><em><strong>Every size</strong>, from the 2×2 to the 7×7, large, medium or small.</em><br><em>2×2から7×7まで<strong>すべての大きさ</strong>を、大・中・小で。</em>
 </td>
@@ -449,7 +450,7 @@ More are in [More examples](docs/guides/more-examples.md).
 
 The same words give the same scramble for everyone, on every machine, so a club can share one by sharing a phrase. A cube is a string of 54 letters, and a turn is a pure function:
 
-同じ言葉は、どのコンピューターでも誰にでも同じスクランブルになるので、クラブは言葉を共有するだけで済みます。キューブは54文字の文字列で、回転は副作用のない関数です。
+同じ言葉からは、誰がどのコンピューターで作っても同じスクランブルができます。クラブでは、言葉を伝えるだけで同じ問題を共有できます。キューブは54文字の文字列で、回転は副作用のない関数です。
 
 ```ts
 import { movesNotation, randomScramble, seededRandom, solvedCube, turnAll } from "@johnmorrisdotca/kyuubu";
@@ -464,7 +465,7 @@ console.log(cube.length);                                                    // 
 
 `parseMoves` reads cubers' notation, and gives back `null` where any of it is not a turn. A turn undone is the turn the other way, in the opposite order:
 
-`parseMoves`は愛好者の記法を読み、手ではないものが含まれると`null`を返します。手を戻すには、逆向きの手を逆の順で回します。
+`parseMoves`は愛好家の記法を読み、記法として読めないものが含まれると`null`を返します。手を戻すには、逆向きの手を逆の順で回します。
 
 ```ts
 import { cubeSolved, movesNotation, parseMoves, solvedCube, turnAll, undoAll } from "@johnmorrisdotca/kyuubu";
@@ -515,7 +516,7 @@ The scramble is the same for the same seed on every machine. `--solve`, `--verif
 
 The [documentation](https://johnmorrisdotca.github.io/kyuubu/docs/) includes bilingual guides, local search and a page for every public export, with its signature, parameters, return values and checked examples. `pnpm docs:site` builds it from the source. The [API index](https://johnmorrisdotca.github.io/kyuubu/api.html) retains the existing export anchors.
 
-[ドキュメント](https://johnmorrisdotca.github.io/kyuubu/docs/)には、2つの言語のガイド、サイト内検索、公開しているすべてのエクスポートのページ（型、引数、戻り値、確認済みの例）があります。`pnpm docs:site`でソースから作ります。[APIの索引](https://johnmorrisdotca.github.io/kyuubu/api.html)は、以前のリンクを残しています。
+[ドキュメント](https://johnmorrisdotca.github.io/kyuubu/docs/)には、2つの言語のガイド、サイト内検索、公開しているすべてのエクスポートのページ（型、引数、戻り値、確認済みの例）があります。`pnpm docs:site`でソースから作ります。[APIの索引](https://johnmorrisdotca.github.io/kyuubu/api.html)は、以前のリンク先を残しています。
 
 Entry points and the first calls are in [Features and entry points](docs/guides/features-and-api.md), and every export is in [docs/API.md](docs/API.md).
 
@@ -602,7 +603,7 @@ CSS with no canvas, and the player, the custom elements and the React
 component are thin wrappers over it, each its own entry point, so a page loads
 only what it uses.
 
-キューブ、記法、解き方、有名な解答は、DOMを使わず文字列を扱う普通の関数です。状態はシール1枚につき1文字で、回転は新しい文字列を返します。描画は`view/`の別の層で、キャンバスを使わず普通のDOMとCSSです。プレーヤー、カスタム要素、Reactコンポーネントはその上の薄い包みで、それぞれ別のエントリーポイントなので、ページは使うものだけを読み込みます。
+キューブ、記法、解き方、有名な解答は、DOMを使わず文字列を扱う普通の関数です。状態はシール1枚につき1文字で、回転は新しい文字列を返します。描画は`view/`の別の層で、キャンバスを使わず普通のDOMとCSSです。プレーヤー、カスタム要素、Reactコンポーネントはその上の薄いラッパーで、それぞれ別のエントリーポイントなので、ページは使うものだけを読み込みます。
 
 The file-by-file tree, with a line on each source file, is in [docs/ARCHITECTURE.md](docs/ARCHITECTURE.md): the model and the notation, the scrambler and the solver, the view, the player and the elements, the cuboids (`cuboid/`), and the command line. Tests live in `test/`, apart from the code, and `test/docs.test.js` runs the
 README's examples. `bin/` is the few lines that hand the command line the real
@@ -621,7 +622,7 @@ only the vowel held longer, which is what the mark ー shows. Written more
 formally in the Latin alphabet it is *kyūbu*; the package spells the long
 vowel out, so that the name needs no accent to type.
 
-*Kyuubu*（キューブ）は、英語の「cube」を日本語で書いた言葉です。ほかの言語から来た言葉に使うカタカナで書きます。kyu-u-buの3拍で、中の拍は母音を伸ばすだけで、長音符「ー」で表します。ローマ字で正式に書くと*kyūbu*ですが、記号なしで入力できるよう、長い母音はつづりで表しています。
+*Kyuubu*（キューブ）は、英語の「cube」を日本語で書いた言葉です。ほかの言語から来た言葉に使うカタカナで書きます。kyu-u-buの3拍で、中の拍は母音を伸ばすだけで、長音符「ー」で表します。ローマ字で正式に書くと*kyūbu*ですが、パッケージ名は記号なしで入力できるように、長い母音をuの字を重ねて書いています。
 
 ## Where it comes from, and where it is used / 由来と使われている場所
 
@@ -728,21 +729,23 @@ pnpm screenshots:readme  # retake the README's pictures into docs/images (builds
 
 Vitest enforces line, branch, function and statement coverage floors. Playwright uses port 8751 for its routed test URL. Set `KYUUBU_TEST_PORT` for an assigned worktree port. The visual tests use desktop Chromium on x64 Linux. To refresh the baselines there, run `pnpm test:site e2e/quality.e2e.mjs --project=chromium-desk --update-snapshots`.
 
-`pnpm check` で Biome、型、ビルド、Vitest のカバレッジ下限、パッケージを確認できます。`pnpm test:site` では Playwright で操作を確認し、スクリーンショットの比較と axe のアクセシビリティ検査を行います。
+Vitestは、行、分岐、関数、文のカバレッジの下限を守らせます。Playwrightは、テスト用のURLにポート8751を使います。作業ツリーに割り当てたポートは`KYUUBU_TEST_PORT`で指定します。画面を比較するテストは、x64のLinuxのデスクトップ版Chromiumを使います。そこで基準の画像を更新するには、`pnpm test:site e2e/quality.e2e.mjs --project=chromium-desk --update-snapshots`を実行します。
 
 The pictures are taken on the maintainer's Mac and are retaken only when the look changes; they are in `docs/images` and are not in the package that npm installs.
+
+画像は管理者のMacで撮り、見た目が変わったときだけ撮り直します。画像は`docs/images`にあり、npmでインストールするパッケージには入りません。
 
 ## Contributing / 貢献
 
 See [CONTRIBUTING.md](./CONTRIBUTING.md). In short: run `pnpm check` before you push (see [Development](#development--開発)).
 
-[CONTRIBUTING.md](./CONTRIBUTING.md)をご覧ください。push の前に`pnpm check`を実行してください（[開発](#development--開発)をご覧ください）。
+[CONTRIBUTING.md](./CONTRIBUTING.md)をご覧ください。pushする前に`pnpm check`を実行してください（[開発](#development--開発)をご覧ください）。
 
 Please follow the [code of conduct](./CODE_OF_CONDUCT.md). A way to make the
 solver or a parser run for very long, or text that gets out of the cube into
 the page, is for the [security policy](./SECURITY.md), not a public issue.
 
-[行動規範](./CODE_OF_CONDUCT.md)を守ってください。解き方や解析を非常に長く走らせる方法や、キューブからページに文字列が漏れる問題は、公開のissueではなく[セキュリティの方針](./SECURITY.md)に従ってください。
+[行動規範](./CODE_OF_CONDUCT.md)を守ってください。解き方や解析を非常に長く走らせる方法や、キューブに渡した文字列がページに漏れ出す問題は、公開のissueではなく[セキュリティの方針](./SECURITY.md)に従ってください。
 
 ## Changes / 変更履歴
 
@@ -756,6 +759,6 @@ The latest release, 1.15.0, adds French.
 
 ## Licence / ライセンス
 
-[MIT](./LICENSE) © John Morris The cube is drawn in code: no picture, font or sound of anyone else's ships.
+[MIT](./LICENSE) © John Morris. The cube is drawn in code: no picture, font or sound of anyone else's ships.
 
 [MIT](./LICENSE)ライセンスです。キューブはコードで描いています。ほかの人の画像、フォント、音は含まれません。
