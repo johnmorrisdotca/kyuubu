@@ -1,6 +1,6 @@
 # Cuboids
 
-The reference for the cuboid entry points: its notation, scrambles, drag, the tag and what each entry holds. [Back to the README](../README.md#cuboids), which has the rule and the named shapes.
+The reference for the cuboid entry points: its notation, scrambles, drag, the tag and what each entry holds. [Back to the README](CUBOIDS-USE.md#cuboids), which has the rule and the named shapes.
 
 ## Notation
 

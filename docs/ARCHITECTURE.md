@@ -1,6 +1,6 @@
 # Architecture: the source tree
 
-The file-by-file tree of Kyuubu's source, from [the README's Architecture section](../README.md#architecture). A test holds this tree to the files under `src/`, so it cannot fall behind the code.
+The file-by-file tree of Kyuubu's source, from [the README's Architecture section](../README.md#architecture--構成). A test holds this tree to the files under `src/`, so it cannot fall behind the code.
 
 The cube, its notation, the solver and the famous solves are plain functions
 over a string, with no DOM: the state is one letter a sticker, and every turn
