@@ -119,6 +119,7 @@ describe("the famous solves", () => {
               "reconstructedBy",
               "source",
               "checked",
+              "tags",
             ].includes(key),
         ),
       ).toEqual([]);
