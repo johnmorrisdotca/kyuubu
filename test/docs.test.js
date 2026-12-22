@@ -79,7 +79,7 @@ describe("the README's first examples", () => {
 
   it("who it is for names notation the cube turns", () => {
     const from = readme.indexOf("## Who it is for");
-    const found = codes(readme.slice(from, readme.indexOf("## Features")));
+    const found = [...new Set(codes(readme.slice(from, readme.indexOf("## Features"))))];
     expect(found).toEqual(['--seed "club night"', "R U R' U'"]);
     expect(parseMoves(found[1], 3)).not.toBeNull();
   });

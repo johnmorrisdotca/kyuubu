@@ -2,48 +2,48 @@
   "measured": "esbuild 0.28.2, bundled, minified, ES2020, gzip level 9",
   "entries": {
     ".": {
-      "minified": 130621,
-      "gzip": 43483
+      "minified": 136147,
+      "gzip": 45480
     },
     "./react": {
       "minified": 98114,
-      "gzip": 30990
+      "gzip": 31166
     },
     "./famous": {
-      "minified": 5970,
-      "gzip": 1840
+      "minified": 11449,
+      "gzip": 3997
     },
     "./player": {
       "minified": 91966,
-      "gzip": 30323
+      "gzip": 30488
     },
     "./element": {
       "minified": 98316,
-      "gzip": 32406
+      "gzip": 32567
     },
     "./element/define": {
       "minified": 98186,
-      "gzip": 32343
+      "gzip": 32507
     },
     "./cuboid": {
-      "minified": 36853,
-      "gzip": 11489
+      "minified": 42609,
+      "gzip": 13556
     },
     "./cuboid/draw": {
       "minified": 24602,
-      "gzip": 9069
+      "gzip": 9139
     },
     "./cuboid/play": {
       "minified": 66243,
-      "gzip": 21508
+      "gzip": 21635
     },
     "./cuboid/element": {
       "minified": 69151,
-      "gzip": 22148
+      "gzip": 22275
     },
     "./cuboid/element/define": {
       "minified": 69098,
-      "gzip": 22109
+      "gzip": 22239
     }
   }
 }

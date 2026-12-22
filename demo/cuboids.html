@@ -32,6 +32,11 @@
         <div class="cube-side">
           <section class="fam-panel cube-panel" aria-labelledby="picker-title">
             <h2 id="picker-title" data-say="pickerTitle"></h2>
+            <label class="cube-catalogue-search">
+              <span class="fam-label" data-say="pickerSearch"></span>
+              <input class="fam-field" type="search" id="picker-search" aria-controls="picker" autocomplete="off" />
+            </label>
+            <div class="fam-fine" id="picker-matches" role="status"></div>
             <div class="cuboid-picker" id="picker" role="group" aria-labelledby="picker-title" data-testid="picker" data-help-en="Tap a named shape to put it on the felt. Choosing one starts a new, solved puzzle." data-help-ja="名前のある形をタップすると、そろった新しいパズルがフェルトに置かれます。"></div>
             <div class="cuboid-says" aria-live="polite">
               <b id="says-name" data-testid="says-name"></b>

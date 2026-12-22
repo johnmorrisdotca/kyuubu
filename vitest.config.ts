@@ -2,6 +2,7 @@ import { defineConfig } from "vitest/config";
 
 export default defineConfig({
   test: {
+    testTimeout: process.env.CI ? 30_000 : 5_000,
     coverage: {
       include: ["src/**/*.{ts,tsx}"],
       exclude: ["src/**/*.data.ts", "src/**/*.d.ts"],

@@ -1,6 +1,6 @@
 # Architecture: the source tree
 
-The file-by-file tree of Kyuubu's source, from [the README's Architecture section](../README.md#architecture). A test holds this tree to the files under `src/`, so it cannot fall behind the code.
+The file-by-file tree of Kyuubu's source, from [the README's Architecture section](../README.md#architecture--構成). A test holds this tree to the files under `src/`, so it cannot fall behind the code.
 
 The cube, its notation, the solver and the famous solves are plain functions
 over a string, with no DOM: the state is one letter a sticker, and every turn
@@ -11,6 +11,8 @@ only what it uses.
 
 ```text
 src/
+├── algorithms.ts        the beginner's named algorithms, each with its names and tags, and the search over them
+├── catalogue.ts         the tag search every finder shares: broader tags, folded text and ranking
 ├── cli.ts               the command line as a pure function: arguments in, text and an exit code out
 ├── cloth.ts             the five cloths a player's stage may be laid in
 ├── cube.ts              the turning cube as pure functions over a string, one letter a sticker
@@ -65,6 +67,7 @@ src/
 ├── solve-search.ts      the short searches that bring one piece home
 ├── solve-types.ts       the stages, parts, steps and algorithms of a solve
 ├── strings.ts           every word the package says to a person, in English, Japanese and French
+├── tags.ts              the tags: their English, Japanese and French names, readings and search words
 ├── types.ts             the vocabulary of a turning cube of any size
 ├── version.ts           the package's version, as in package.json
 ├── words-fr.data.ts     the cube's words in French

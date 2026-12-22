@@ -494,3 +494,7 @@
   padding: 0 12px;
   white-space: nowrap;
 }
+.cube-catalogue-search {
+  display: grid;
+  gap: 4px;
+}

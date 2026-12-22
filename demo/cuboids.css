@@ -6,6 +6,7 @@
 }
 .cuboid-picker .cube-pick {
   min-width: 96px;
+  overflow: hidden;
 }
 .cuboid-picker .cube-pick[aria-pressed="true"] {
   border-color: var(--ink);

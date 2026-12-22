@@ -1,3 +1,4 @@
+export { findSolveAlgorithms, SOLVE_ALGORITHM_CATALOGUE, type SolveAlgorithmEntry } from "./algorithms.ts";
 export { type CliResult, type CliSurroundings, cubeNet, MAX_CLI_COUNT, MAX_CLI_LENGTH, runCli } from "./cli.ts";
 export { type Cloth, clothVars, isCloth, KYUUBU_CLOTHS } from "./cloth.ts";
 export {
@@ -144,6 +145,7 @@ export {
   solveSteps,
 } from "./solve.ts";
 export { type CliWords, type KyuubuStrings, STRINGS } from "./strings.ts";
+export { type KyuubuTag, TAGS, tagCounts } from "./tags.ts";
 export type { CubeAxis, CubeMove, CubeTurns, StickerSlot, Vec3 } from "./types.ts";
 export { VERSION } from "./version.ts";
 export { type Mat3, viewMatrix } from "./view/geometry.ts";

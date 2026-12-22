@@ -29,6 +29,11 @@
 
           <section class="fam-panel" role="tabpanel" id="panel-list" aria-labelledby="tab-list">
             <p class="fam-muted" data-say="listIntro"></p>
+            <label class="cube-catalogue-search">
+              <span class="fam-label" data-say="listSearch"></span>
+              <input class="fam-field" type="search" id="list-search" aria-controls="list" autocomplete="off" />
+            </label>
+            <div class="fam-fine" id="list-matches" role="status"></div>
             <ol class="cube-solve-list" id="list" data-testid="list"></ol>
             <p class="fam-fine"><span data-say="listMore"></span> <a href="https://github.com/johnmorrisdotca/kyuubu/issues/new?template=add-a-solve.md" data-say="listAdd"></a></p>
             <p class="fam-fine"><span data-say="listHistory"></span> <a href="https://www.speedsolving.com/wiki/index.php?title=History_of_World_Records/3x3x3" data-say="listWiki"></a> · <a href="https://www.worldcubeassociation.org/results/records" data-say="listWca"></a></p>
