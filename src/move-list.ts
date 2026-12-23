@@ -122,6 +122,7 @@ export const MOVE_LIST_CSS = `
 .kyuubu-moves button[aria-current="step"]{opacity:1;background:${INK};border-color:${INK}}
 .kyuubu-moves button[aria-current="step"]>span{color:${PAPER}}
 .kyuubu-moves button:focus-visible{outline:2px solid var(--kyuubu-moves-focus,var(--kyuubu-player-focus,Highlight));outline-offset:2px}
+:where(.kyuubu-moves) :where(button,select,summary,label,input[type=range],input[type=checkbox],input[type=radio],[role=button],[role=tab]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 `;
 
 function addStyle(doc: Document): void {

@@ -86,6 +86,7 @@ export const GUIDE_CSS = `
 .kyuubu-guide button{touch-action:manipulation;font:inherit;color:inherit;min-height:44px;min-width:44px;padding:0 .9rem;border-radius:999px;border:1px solid var(--kyuubu-guide-rule,color-mix(in srgb,currentColor 28%,transparent));background:var(--kyuubu-guide-button,transparent);cursor:pointer}
 .kyuubu-guide button:focus-visible{outline:2px solid var(--kyuubu-guide-focus,Highlight);outline-offset:2px}
 .kyuubu-guide [hidden]{display:none!important}
+:where(.kyuubu-guide) :where(button,select,summary,label,input[type=range],input[type=checkbox],input[type=radio],[role=button],[role=tab]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 `;
 
 function addStyle(doc: Document): void {
