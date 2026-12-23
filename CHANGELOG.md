@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Fixed
+
+- A finger put on the middle of a sticker while its layer is still turning turns one layer, as it does on a cube at rest. It could be taken for a touch on the seam beside it and turn two.
+
 ## [1.16.1] - 2026-12-23
 
 ### Fixed

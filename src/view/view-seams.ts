@@ -5,7 +5,7 @@
 import { CUBE_FACE_ORDER, cubeSlots, FACE_FRAMES, layerOf } from "../cube.ts";
 import type { CubeAxis, CubeMove, StickerSlot, Vec3 } from "../types.ts";
 
-import { axisVector } from "./geometry.ts";
+import { axisVector, multiply, rotation } from "./geometry.ts";
 import { type Seam, seamsAt } from "./gestures.ts";
 import { CubeViewArrow } from "./view-arrow.ts";
 import { EDGE, HINT_COLOUR } from "./view-types.ts";
@@ -71,10 +71,12 @@ export abstract class CubeViewSeams extends CubeViewArrow {
       (clientY - (box.top + box.height / 2)) / zoom,
     ];
     const scale = (this.side * this.options.fill) / (EDGE * Math.sqrt(3));
+    // A sticker of a layer still turning is where it is drawn now, not where it will rest: read at rest, its middle can lie on a seam.
+    const spin = this.stickers[slot].parentElement === this.turning ? this.spin : null;
     return seamsAt(
       cubeSlots(this.n).slots[slot],
       this.n,
-      this.view(),
+      spin === null ? this.view() : multiply(this.view(), rotation(spin.axis, spin.radians)),
       pointer,
       (this.unit() / 2) * scale,
       Math.round(this.side * 3.2),
