@@ -4,6 +4,12 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.16.1] - 2026-12-23
+
+### Fixed
+
+- Buttons, tabs and other controls are no longer selected as text when they are pressed or dragged.
+
 ## [1.16.0] - 2026-12-22
 
 ### Added
@@ -472,7 +478,8 @@ The first stable release, published as a tarball on GitHub Releases.
 - `Kyuubu`, a React component around `CubeView`.
 - A live demo on GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.0...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.1...HEAD
+[1.16.1]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.0...v1.16.1
 [1.16.0]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.15.0...v1.16.0
 [1.15.0]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.14.1...v1.15.0
 [1.14.1]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.14.0...v1.14.1

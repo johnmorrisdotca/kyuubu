@@ -1,6 +1,6 @@
 {
   "name": "@johnmorrisdotca/kyuubu",
-  "version": "1.16.0",
+  "version": "1.16.1",
   "description": "Kyuubu キューブ — Twisty cube puzzle for the browser: CSS 3D cubes, seeded scrambles and step-by-step solves in React, Vue, Svelte, Angular or plain HTML. Zero dependencies.",
   "keywords": [
     "cube",
@@ -169,7 +169,7 @@
   "devDependencies": {
     "@axe-core/playwright": "^4.14.1",
     "@biomejs/biome": "2.6.10",
-    "@johnmorrisdotca/kazoku-ui": "1.10.1",
+    "@johnmorrisdotca/kazoku-ui": "1.10.2",
     "@playwright/test": "^1.63.0",
     "@testing-library/dom": "^10.4.2",
     "@testing-library/react": "^16.3.3",

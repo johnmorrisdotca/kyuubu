@@ -753,9 +753,9 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 [CHANGELOG.md](./CHANGELOG.md)をご覧ください。
 
-The latest release, 1.16.0, adds search by tag.
+The latest release, 1.16.1, stops buttons, tabs and other controls being selected as text when they are pressed or dragged.
 
-最新の1.16.0では、タグ検索を追加しました。
+最新の1.16.1では、ボタンやタブなどを押したりドラッグしたりしても、文字が選択されないようにしました。
 
 ## Licence / ライセンス
 
