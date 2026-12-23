@@ -86,7 +86,7 @@ JavaScriptではプロセスは不要です。`runCli(args, surroundings)`はコ
 ```ts no-check
 const solve = { size: 3, scramble: parseMoves("R U2 F'", 3)!, moves: parseMoves("F U2 R'", 3)!, ms: 12340, seed: "club night" };
 
-toJSON(solve);        // { "format": 1, "generator": "kyuubu 1.16.1", "solves": [ … ] }
+toJSON(solve);        // { "format": 1, "generator": "kyuubu 1.16.2", "solves": [ … ] }
 fromJSON(text);       // the solves back again, or null if it is not an export
 toText(solve);        // a few lines for a chat or a note
 fromText(text);       // the solve back again, or null
@@ -112,7 +112,7 @@ time,size,scramble,moves,count,solved,seconds,seed
 ```json
 {
   "format": 1,
-  "generator": "kyuubu 1.16.1",
+  "generator": "kyuubu 1.16.2",
   "solves": [
     {
       "size": 3,

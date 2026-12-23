@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.16.2] - 2026-12-23
+
 ### Fixed
 
 - A finger put on the middle of a sticker while its layer is still turning turns one layer, as it does on a cube at rest. It could be taken for a touch on the seam beside it and turn two.
@@ -482,7 +484,8 @@ The first stable release, published as a tarball on GitHub Releases.
 - `Kyuubu`, a React component around `CubeView`.
 - A live demo on GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.1...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.2...HEAD
+[1.16.2]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.1...v1.16.2
 [1.16.1]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.0...v1.16.1
 [1.16.0]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.15.0...v1.16.0
 [1.15.0]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.14.1...v1.15.0

@@ -753,9 +753,9 @@ See [CHANGELOG.md](./CHANGELOG.md).
 
 [CHANGELOG.md](./CHANGELOG.md)をご覧ください。
 
-The latest release, 1.16.1, stops buttons, tabs and other controls being selected as text when they are pressed or dragged.
+The latest release, 1.16.2, turns one layer, not two, when a finger is put on the middle of a sticker that is still turning.
 
-最新の1.16.1では、ボタンやタブなどを押したりドラッグしたりしても、文字が選択されないようにしました。
+最新の1.16.2では、回っている途中のシールの真ん中に指を置いても、2つの層が一緒に回らないようにしました。
 
 ## Licence / ライセンス
 
