@@ -26,4 +26,5 @@ export const PLAYER_CSS = `
 .kyuubu-player-says{display:grid;gap:.125rem;min-width:0;font-weight:600}
 .kyuubu-player-says small{min-height:1.25em;font-size:.8125rem;font-weight:400;opacity:.8}
 .kyuubu-player-live{position:absolute;width:1px;height:1px;margin:-1px;padding:0;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;border:0}
+:where(.kyuubu-player) :where(button,select,summary,label,input[type=range],input[type=checkbox],input[type=radio],[role=button],[role=tab]){-webkit-user-select:none;user-select:none;-webkit-touch-callout:none}
 `;
