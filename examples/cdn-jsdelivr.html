@@ -1,0 +1,16 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Kyuubu from jsDelivr</title>
+  </head>
+  <body>
+<div id="cube" style="width: 320px; height: 320px; position: relative"></div>
+<script type="module">
+  import { CUBE_THEMES, CubeView } from "https://cdn.jsdelivr.net/npm/@johnmorrisdotca/kyuubu@1/dist/index.js";
+
+  new CubeView(document.getElementById("cube"), { size: 3, theme: CUBE_THEMES.paper });
+</script>
+  </body>
+</html>
