@@ -129,4 +129,4 @@ void bootstrapApplication(CubeComponent, { providers: [provideZonelessChangeDete
 
 ## Next.js, Nuxt, SvelteKit
 
-このパッケージは、ページがないところで読み込んでもページには何も触れません。表示はコンポーネントをマウントしたあとに作るので、サーバーでもレンダリングできます。Next.js の App Router では、コンポーネントのファイルを `"use client"` で始めます。
+サーバーのようにページがない環境で読み込んでも、このパッケージは何も操作しません。表示はコンポーネントをマウントしたあとに作るので、サーバーでもレンダリングできます。Next.js の App Router では、コンポーネントのファイルを `"use client"` で始めます。

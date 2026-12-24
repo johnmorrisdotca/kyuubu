@@ -432,7 +432,7 @@ release names it. The examples above are the ones it builds.
 | [Vite and webpack / Viteとwebpack](docs/guides/bundlers.md) ([日本語](docs/guides/ja/bundlers.md)) | Install it and build it<br>インストールしてビルドします |
 | [Embed in an iframe / iframeで埋め込む](docs/guides/embed-in-an-iframe.md) ([日本語](docs/guides/ja/embed-in-an-iframe.md)) | One iframe of the embed page<br>埋め込みページの iframe 1つ |
 | [React, Vue, Svelte and Angular / React、Vue、Svelte、Angular](docs/guides/frameworks.md) ([日本語](docs/guides/ja/frameworks.md)) | A cube in each framework<br>各フレームワークでのキューブ |
-| [TypeScript and Node / TypeScriptとNode](docs/guides/typescript-and-node.md) ([日本語](docs/guides/ja/typescript-and-node.md)) | The types, and the rules on a server<br>型と、サーバーでのルール |
+| [TypeScript and Node / TypeScriptとNode](docs/guides/typescript-and-node.md) ([日本語](docs/guides/ja/typescript-and-node.md)) | The types, and the rules on a server<br>型の使い方と、サーバーでのルール判定 |
 | [More examples / そのほかの例](docs/guides/more-examples.md) ([日本語](docs/guides/ja/more-examples.md)) | A CDN page, named solves, server checks, saved solves, a cuboid and colours<br>CDNのページ、名前付きの解き方、サーバーでの確認、解答の保存、直方体、色 |
 | [Builder and types / ビルダーと型](docs/guides/options-and-types.md) ([日本語](docs/guides/ja/options-and-types.md)) | Every builder option, types, sizes and downloads<br>ビルダーの全オプション、型、サイズ、ダウンロード |
 | [Notation and model / 記法と仕組み](docs/guides/notation-and-model.md) ([日本語](docs/guides/ja/notation-and-model.md)) | Notation, controls, state, scrambles and search<br>記法、操作、状態、スクランブル、検索 |

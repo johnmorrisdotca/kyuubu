@@ -23,7 +23,7 @@ const WORDS = {
     title: "自分のページに入れる",
     text: "キューブか直方体を選ぶと、ページ用のコードをコピーできます。",
     theme: "テーマ",
-    themes: { paper: "紙", standard: "標準", stickerless: "ステッカーなし" },
+    themes: { paper: "ペーパー", standard: "標準", stickerless: "ステッカーレス" },
     own: "自分で選んだ色",
     cubes: "キューブ",
     cuboids: "直方体",

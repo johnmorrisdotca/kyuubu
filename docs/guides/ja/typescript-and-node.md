@@ -5,7 +5,7 @@ order: 22
 description: パッケージの型を使い、DOM のないサーバーでルールを動かします。
 ---
 
-TypeScript の型はパッケージに含まれています。モデル、回転記号、スクランブルは普通の関数なので、Node、Deno、Bun、ワーカー、ブラウザーのどこでも同じ結果になります。
+TypeScript の型はパッケージに含まれています。パズルの状態、回転記号、スクランブルの処理はただの関数なので、Node、Deno、Bun、ワーカー、ブラウザーのどこでも同じ結果になります。
 
 ```ts
 import {
@@ -31,7 +31,7 @@ console.log(typeof wrong);
 
 ## サーバーで使う
 
-サーバーに DOM は要りません。スクランブルはシードで持っておき、もう一度作って、送られてきた手順を確かめます。
+サーバーに DOM は要りません。スクランブルはシードだけ保存しておけば、同じものを作り直して、プレイヤーから送られた手順を確認できます。
 
 ```mjs
 // A server makes a scramble from a seed, turns a cube by it, and checks an answer. No DOM, no browser globals.

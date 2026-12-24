@@ -13,7 +13,7 @@ npm install @johnmorrisdotca/kyuubu
 
 ## Vite
 
-ページです。
+HTML ファイルです。
 
 ```html
 <!doctype html>
@@ -41,7 +41,7 @@ new CubeView(document.getElementById("cube"), { size: 3, theme: CUBE_THEMES.pape
 
 ## webpack
 
-エントリーファイルです。DOM で要素を作るので、HTML は要りません。
+エントリーファイルです。要素はスクリプトで作るので、HTML に書いておく必要はありません。
 
 ```js no-check
 import { CUBE_THEMES, CubeView } from "@johnmorrisdotca/kyuubu";
