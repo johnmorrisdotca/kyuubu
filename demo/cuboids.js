@@ -25,8 +25,7 @@ import "./dist/cuboid/element-define.js";
 // The page's own words, in the two languages the package speaks. Set as text, never as HTML.
 const WORDS = {
   en: {
-    pitch:
-      "Turning puzzles shaped like a box: a 2×3×3, a floppy 1×3×3, a tall pillar, or any a×b×c from 1 to 7 on a side.",
+    pitch: "Twisty cube and box puzzles to turn, scramble and solve in your browser.",
     name: "Kyuubu is how Japanese says “cube”.",
     nameLink: "About the name",
     toCube: "The cube",
@@ -78,7 +77,7 @@ const WORDS = {
     foot: "Nothing here is stored. Rubik's Cube is a trademark of its owner; Kyuubu is not affiliated with it.",
   },
   ja: {
-    pitch: "箱の形をした回すパズルです。2×3×3、平たい1×3×3、背の高いピラー、そして各辺1〜7の好きな a×b×c を遊べます。",
+    pitch: "キューブや直方体のパズルを、ブラウザーで回して、混ぜて、解けます。",
     name: "「キューブ」は、英語の cube を日本語で書いたものです。",
     nameLink: "名前について（英語）",
     toCube: "キューブ",
@@ -163,6 +162,7 @@ function draw() {
     .querySelector('[data-say="pageDocs"]')
     ?.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
   const solved = cuboidSolved(view.state, dims);
+  document.documentElement.dataset.chosen = JSON.stringify({ puzzle: dims.join("x"), theme: "paper" });
   $("name").textContent = cuboidName(dims);
   $("count").textContent = String(moves.length);
   $("log").textContent = moves.length === 0 ? say("none") : cuboidMovesNotation(moves.slice(-60), dims);

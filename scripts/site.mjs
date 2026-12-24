@@ -1,9 +1,11 @@
 // Builds the static demo for GitHub Pages into ./site: the page, its two stylesheets, its
-// script and the compiled library. The header, the footer and the language chooser come from
-// scripts/family-template.mjs, which every package in the family shares unchanged.
+// script and the compiled library. The header, the footer, the stylesheet and the language chooser come from Kazoku UI,
+// which every package in the family shares.
 import { cpSync, mkdirSync, readFileSync, rmSync, writeFileSync } from "node:fs";
 
-import { API_CSS, apiPage } from "./api.mjs";
+import process from "node:process";
+
+import { familyCssPath } from "@johnmorrisdotca/kazoku-ui/family-style";
 import {
   FAMILY_EMBED_BUILDER_WORDS,
   FAMILY_SCRIPT,
@@ -12,12 +14,37 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
-} from "./family-template.mjs";
+} from "@johnmorrisdotca/kazoku-ui/family-template";
+import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
+import { build } from "esbuild";
+
+import { API_CSS, apiPage } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "kyuubu";
 const ALT = "Kyuubu: a 2×2, a 3×3, a 4×4 and a 5×5 cube, each scrambled, drawn in CSS 3D.";
+/** The header line of a page: the package's name and what the page shows. */
+const headerOf = (what, whatJa) =>
+  pageHeaderHtml({
+    en: { name: "Kyuubu キューブ", what, description: `${what}: twisty puzzles to play in your browser.` },
+    ja: { name: "キューブ Kyuubu", what: whatJa, description: `「${whatJa}」：ブラウザーで遊べる回すパズルです。` },
+  });
+const credits = pageCreditsHtml(
+  {
+    en: ["The puzzles are drawn, scrambled and solved by the Kyuubu package itself (MIT)."],
+    ja: ["パズルの描画、スクランブル、解き方は、Kyuubu パッケージ（MIT）のものです。"],
+  },
+  { href: "https://github.com/johnmorrisdotca/kyuubu/blob/main/LICENSE" },
+);
+// The panel is written once, in the first page; the cuboids page carries the same section.
+const panel = /<section class="more" aria-labelledby="put-title">[\s\S]*?<\/section>/.exec(
+  readFileSync("demo/index.html", "utf8"),
+)[0];
+const scripts = `<script>${FAMILY_SCRIPT}</script>
+    <script type="module" src="kazoku-parts.js"></script>
+    <script type="module" src="page-frame.js"></script>`;
 const parts = {
+  put: panel,
   head: familyHead({
     id,
     title: "Kyuubu キューブ — Twisty cube puzzle for the browser",
@@ -115,16 +142,36 @@ const parts = {
   }),
   unreviewed: familyUnreviewed({ id }),
   footer: familyFooter({ id }),
-  script: `<script>${FAMILY_SCRIPT}</script>`,
+  script: scripts,
+  panelScript: `${scripts}
+    <script type="module" src="embed-panel.js"></script>`,
 };
 // The front page's link preview is the family's card (scripts/family-thumbnail.mjs).
 parts.head += `\n    ${thumbnailHead(JSON.parse(readFileSync("package.json", "utf8")), { alt: ALT })}`;
+const heads = {
+  index: parts.head,
+  famous: parts.famousHead,
+  cubes: parts.cubesHead,
+  cuboids: parts.cuboidsHead,
+  builder: parts.builderHead,
+};
+const headers = {
+  index: headerOf("3×3 cube", "3×3のキューブ"),
+  famous: headerOf("Famous solves", "有名なソルブ"),
+  cubes: headerOf("Turning cubes", "回り続けるキューブ"),
+  cuboids: headerOf("Cuboids", "直方体"),
+  builder: headerOf("Embed builder", "埋め込みの作成"),
+};
 
 const fillPage = (file) =>
-  readFileSync(`demo/${file}`, "utf8").replace(/<!-- family:(\w+) -->/g, (_whole, name) => {
-    if (!(name in parts)) throw new Error(`demo/${file} asks for family:${name}, which the template does not have`);
-    return parts[name];
-  });
+  readFileSync(`demo/${file}`, "utf8")
+    .replace(/<!-- family:(\w+) -->/g, (_whole, name) => {
+      if (!(name in parts)) throw new Error(`demo/${file} asks for family:${name}, which the template does not have`);
+      return parts[name];
+    })
+    .replace("<!--family:head-->", () => heads[file.replace(".html", "")])
+    .replace("<!--frame:header-->", () => headers[file.replace(".html", "")])
+    .replace("<!--frame:credits-->", () => credits);
 const page = fillPage("index.html");
 
 rmSync("site", { recursive: true, force: true });
@@ -134,9 +181,18 @@ writeFileSync("site/famous.html", fillPage("famous.html"));
 writeFileSync("site/cubes.html", fillPage("cubes.html"));
 writeFileSync("site/builder.html", fillPage("builder.html"));
 writeFileSync("site/cuboids.html", fillPage("cuboids.html"));
-// Keep the shared source intact. The demo and docs copy use AA contrast for muted text on light paper.
-const familyCss = readFileSync("demo/family.css", "utf8");
-writeFileSync("site/family.css", `${familyCss.slice(familyCss.indexOf("\n") + 1)}\n:root { --muted: #646862; }\n`);
+// The demo and docs copy use AA contrast for muted text on light paper.
+writeFileSync(
+  "site/family.css",
+  `${readFileSync(familyCssPath(), "utf8").trimEnd()}
+
+:root { --muted: #646862; }
+kazoku-page-header { margin-bottom: 12px; }
+.embed-options { display: grid; gap: 8px; }
+.embed-options .fam-row { gap: 8px 14px; }
+.embed-options fieldset { min-inline-size: 0; margin: 0; }
+`,
+);
 for (const file of [
   "downloads.js",
   "kyuubu.css",
@@ -156,10 +212,21 @@ for (const file of [
   "snippets.js",
   "builder.js",
   "builder-code.js",
-  "embed.html",
-  "embed-scramble.html",
 ])
   cpSync(`demo/${file}`, `site/${file}`);
+// The two pages made to sit in another site's iframe: each has the credit line in its small form.
+const embedCredits = pageCreditsHtml(
+  { en: ["A puzzle from the Kyuubu package (MIT)."], ja: ["Kyuubu パッケージ（MIT）のパズルです。"] },
+  { href: "https://johnmorrisdotca.github.io/kyuubu/", embed: true },
+);
+for (const [from, to] of [
+  ["embed.html", "embed.html"],
+  ["scramble-embed.html", "embed-scramble.html"],
+])
+  writeFileSync(
+    `site/${to}`,
+    readFileSync(`demo/${from}`, "utf8").replace("<!--frame:credits-->", () => embedCredits),
+  );
 cpSync("docs/cube.png", "site/cube.png");
 cpSync("docs/cuboids.jpg", "site/cuboids.jpg");
 cpSync("dist", "site/dist", { recursive: true });
@@ -169,7 +236,24 @@ publishThumbnails(".", "site");
 writeFileSync("site/api.css", API_CSS);
 writeFileSync(
   "site/api.html",
-  apiPage({ id, name: "Kyuubu", icon: /rel="icon" href="([^"]+)"/.exec(page)?.[1] ?? "" }),
+  apiPage({
+    id,
+    name: "Kyuubu",
+    icon: /rel="icon" href="([^"]+)"/.exec(page)?.[1] ?? "",
+    header: pageHeaderHtml({
+      en: {
+        name: "Kyuubu キューブ",
+        what: "API reference",
+        description: "Every export of the Kyuubu package, with its signature and its documentation.",
+      },
+      ja: {
+        name: "キューブ Kyuubu",
+        what: "API リファレンス",
+        description: "Kyuubu パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。",
+      },
+    }),
+    credits,
+  }),
 );
 console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
 
@@ -181,5 +265,13 @@ writeFileSync(
   "site/builder-code.js",
   readFileSync("demo/builder-code.js", "utf8")
     .replace('from "../dist/index.js"', 'from "./dist/index.js"')
-    .replace('from "../scripts/family-template.mjs"', 'from "./family-embed-builder.js"'),
+    .replace('from "@johnmorrisdotca/kazoku-ui/family-template"', 'from "./family-embed-builder.js"'),
 );
+
+const bundle = (options) => build({ bundle: true, format: "esm", minify: true, logLevel: "silent", ...options });
+await bundle({
+  stdin: { contents: 'import "@johnmorrisdotca/kazoku-ui/page-frame/define";\n', resolveDir: process.cwd() },
+  outfile: "site/page-frame.js",
+});
+// The demo's "Put it in your page": kazoku-ui's embed panel, filled with this package's choices and code.
+await bundle({ entryPoints: ["demo/embed-panel.js"], outfile: "site/embed-panel.js", external: ["./dist/*"] });

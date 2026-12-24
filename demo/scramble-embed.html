@@ -14,10 +14,15 @@
       html, body { margin: 0; }
       body { background: transparent; padding: 0; display: grid; place-items: center; min-height: 100vh; user-select: none; -webkit-user-select: none; }
       kyuubu-scramble { max-width: 100%; }
+      /* Laid over the corner, so the cube keeps the whole frame; a frame too small to read it in shows the cube alone. */
+      kazoku-page-credits { position: fixed; right: 4px; bottom: 2px; font-size: 12px; }
+      @media (max-width: 239px) { kazoku-page-credits { display: none; } }
     </style>
   </head>
   <body>
     <kyuubu-scramble id="cube"></kyuubu-scramble>
+    <!--frame:credits-->
+    <script type="module" src="page-frame.js"></script>
     <script type="module">
       import "./dist/element-define.js";
 

@@ -1,7 +1,6 @@
 // The demo page's controls: sizes, colours, themes, speeds, tabs and the buttons beside the cube.
 
 import { draw } from "./app-draw.js";
-import { say } from "./app-page.js";
 import { clear, make, unguide } from "./app-play.js";
 import { $, s } from "./app-state.js";
 import {
@@ -100,13 +99,5 @@ export function bindControls() {
     $("animate-scramble").setAttribute("aria-pressed", String(s.animateScramble));
     make(s.view.size, s.view.state);
     draw();
-  });
-  $("example-copy").addEventListener("click", async () => {
-    try {
-      await navigator.clipboard.writeText($("example-code").textContent);
-      $("example-copied").textContent = say("exampleCopied");
-    } catch {
-      $("example-copied").textContent = "";
-    }
   });
 }

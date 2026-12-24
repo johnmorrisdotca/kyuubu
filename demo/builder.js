@@ -8,8 +8,7 @@ import { builder } from "./builder-code.js";
 const WORDS = {
   en: {
     ...FAMILY_EMBED_BUILDER_WORDS.en,
-    pitch:
-      "Build a cube with every choice the package offers. Watch it change as you choose, and copy the code that makes exactly that cube.",
+    pitch: "Twisty cube and box puzzles to turn, scramble and solve in your browser.",
     name: "Kyuubu is how Japanese says “cube”.",
     nameLink: "About the name",
     toCube: "The cube",
@@ -34,8 +33,7 @@ const WORDS = {
   },
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
-    pitch:
-      "パッケージのすべての選択肢でキューブを作ります。選ぶと見た目がすぐに変わり、そのキューブを作るコードをコピーできます。",
+    pitch: "キューブや直方体のパズルを、ブラウザーで回して、混ぜて、解けます。",
     name: "「キューブ」は、英語の cube を日本語で書いたものです。",
     nameLink: "名前について（英語）",
     toCube: "キューブ",

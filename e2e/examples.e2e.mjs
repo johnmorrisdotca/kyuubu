@@ -2,8 +2,6 @@
 // change an option, and read the code and the cube; copy the code, and it is the code that was read.
 import { expect, test } from "@playwright/test";
 
-import { CUBE_THEMES } from "../dist/index.js";
-
 import { id, open, panel, serve, tap } from "./page.mjs";
 
 /** The demo is served without a secure address, where there is no clipboard: a stand-in that keeps what is written to it. */
@@ -18,18 +16,22 @@ const clipboard = (page) =>
       },
     });
   });
-const code = (page) => page.locator(id("example-code"));
-const preview = (page) => page.locator(`${id("example-preview")} [data-kyuubu]`);
+const panelOf = (page) => page.locator("#embed-panel");
+/** The code of the tab shown in "Put it in your page". */
+const code = (page) => panelOf(page).locator('[part="code"]');
+const preview = (page) => panelOf(page).locator('[part="preview"] :is([data-kyuubu], [data-kyuubu-cuboid])');
+/** Show the panel's tab for the ES module, which is the code that can be run as it is written. */
+const moduleTab = (page) => panelOf(page).getByRole("tab", { name: "ES module" }).click();
 
-test("the code under the cube follows the size, the theme, the colours, the turn speed and the scramble choice, and the cube beside it is that code's", async ({
+test("the panel's code follows the size, the theme, the colours, the turn speed and the scramble choice, and its cube is that code's", async ({
   page,
 }) => {
   await open(page);
-  await expect(code(page)).toHaveText(
-    /import \{ CubeView, CUBE_THEMES \} from "@johnmorrisdotca\/kyuubu";\n\nnew CubeView\(document.getElementById\("cube"\), \{ size: 3, theme: CUBE_THEMES.paper \}\);/,
-  );
+  await moduleTab(page);
+  await expect(code(page)).toContainText('import { CUBE_THEMES, CubeView } from "@johnmorrisdotca/kyuubu";');
+  await expect(code(page)).toContainText("{ size: 3, theme: CUBE_THEMES.paper });");
   await expect(preview(page).locator("[data-slot]")).toHaveCount(54);
-  // A size: the code says it, and the cube beside it has that many stickers.
+  // A size: the code says it, and the panel's cube has that many stickers.
   await tap(page, '#sizes button[data-n="5"]');
   await expect(code(page)).toContainText("size: 5");
   await expect(code(page)).not.toContainText("size: 3");
@@ -38,9 +40,6 @@ test("the code under the cube follows the size, the theme, the colours, the turn
   await panel(page, "look");
   await tap(page, '#themes button[data-theme-name="stickerless"]');
   await expect(code(page)).toContainText("theme: CUBE_THEMES.stickerless");
-  const plastic = CUBE_THEMES.stickerless.plastic;
-  await expect(preview(page).locator('[data-face="U"] > div').first()).toHaveCSS("background-color", /rgb/);
-  expect(plastic).toBeDefined();
   // Colours of the reader's own: the theme is dropped, and the code says every colour.
   await page.locator('#colours input[data-face="U"]').fill("#ff00aa");
   await expect(code(page)).not.toContainText("CUBE_THEMES");
@@ -69,8 +68,23 @@ test("the code under the cube follows the size, the theme, the colours, the turn
   expect(await code(page).textContent()).toBe(before);
 });
 
+test("the panel takes a cuboid from its list, and the header line names what the page is showing", async ({ page }) => {
+  await open(page);
+  await moduleTab(page);
+  await tap(page, '#embed-panel [part="item"][data-id="3x2x3"]');
+  await expect(code(page)).toContainText("new CuboidView(");
+  await expect(code(page)).toContainText("dims: [3, 2, 3]");
+  await expect(preview(page)).toHaveCount(1);
+  const header = page.locator("kazoku-page-header");
+  await expect(header).toContainText("3×3 cube");
+  await tap(page, '#sizes button[data-n="4"]');
+  await expect(header).toContainText("4×4 cube");
+  await expect(code(page)).toContainText("size: 4");
+});
+
 test("the code, run as written, makes the cube beside it", async ({ page }) => {
   await open(page);
+  await moduleTab(page);
   await tap(page, '#sizes button[data-n="4"]');
   await panel(page, "keys");
   await page.locator('#speeds button[data-ms="500"]').click();
@@ -98,18 +112,20 @@ test("the code, run as written, makes the cube beside it", async ({ page }) => {
 test("Copy gives the code that is shown", async ({ page }) => {
   await clipboard(page);
   await open(page);
+  await moduleTab(page);
   await tap(page, '#sizes button[data-n="6"]');
-  await tap(page, id("example-copy"));
-  await expect(page.getByTestId("example-copied")).toHaveText("Copied.");
+  await tap(page, '#embed-panel [part="copy"]');
+  await expect.poll(() => page.evaluate(() => window.__copied)).toContain("size: 6");
   expect(await page.evaluate(() => window.__copied)).toBe(await code(page).textContent());
-  expect(await page.evaluate(() => window.__copied)).toContain("size: 6");
 });
 
 test("the code is in Japanese's page too, and is the same code", async ({ page }) => {
   await open(page, "?lang=ja");
+  await moduleTab(page);
   await tap(page, '#sizes button[data-n="2"]');
   await expect(code(page)).toContainText("size: 2");
-  await expect(page.getByTestId("example-copy")).toHaveText("コピー");
+  await expect(panelOf(page).locator('[part="copy"]')).toHaveText("コピー");
+  await expect(page.locator("kazoku-page-header")).toContainText("2×2のキューブ");
 });
 
 test.describe("on the page of turning cubes", () => {

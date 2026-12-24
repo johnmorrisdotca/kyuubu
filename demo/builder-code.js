@@ -1,6 +1,7 @@
 // Package-specific view and player calls; the shared builder owns controls, attributes, tabs and URLs.
+
+import { familyEmbedBuilder } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { CUBE_OPTION_GROUPS, CUBE_OPTIONS, CUBE_OPTIONS_LEFT_OUT, VERSION } from "../dist/index.js";
-import { familyEmbedBuilder } from "../scripts/family-template.mjs";
 export const PACKAGE = "@johnmorrisdotca/kyuubu";
 export const SITE = "https://johnmorrisdotca.github.io/kyuubu/";
 export const MAKERS = {

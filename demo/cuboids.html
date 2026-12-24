@@ -2,7 +2,7 @@
 <!-- The cuboids page's source. `pnpm site` fills each "family:" line from scripts/family-template.mjs and writes site/cuboids.html. -->
 <html lang="en">
   <head>
-    <!-- family:cuboidsHead -->
+    <!--family:head-->
     <meta property="og:image" content="https://johnmorrisdotca.github.io/kyuubu/cuboids.jpg" />
     <link rel="stylesheet" href="family.css" />
     <link rel="stylesheet" href="kyuubu.css" />
@@ -11,6 +11,7 @@
   <body>
     <main class="cube-page">
       <!-- family:cuboidsHeader -->
+      <!--frame:header-->
       <div class="cube-layout">
         <div class="cube-side">
           <section class="fam-felt cube-felt" aria-labelledby="hint">
@@ -92,10 +93,12 @@ for (const move of randomCuboidScramble([2, 3, 3])) view.turn(move);</code></pre
           <kyuubu-cuboid id="embedded" dims="3x3x1" scramble="U2 R2 M2" moves="M2 R2 U2" theme="paper"></kyuubu-cuboid>
         </div>
       </section>
+      <!-- family:put -->
       <!-- family:unreviewed -->
+      <!--frame:credits-->
       <!-- family:footer -->
     </main>
-    <!-- family:script -->
+    <!-- family:panelScript -->
     <script type="module" src="cuboids.js"></script>
   </body>
 </html>

@@ -1,5 +1,6 @@
 <!doctype html>
-<!-- A solve and nothing else, for another site's iframe. Everything it shows comes from its own address:
+<!-- A solve, or a puzzle to turn, and nothing else, for another site's iframe. Everything it shows comes from its own address.
+     A puzzle to turn is named by its three sides: embed.html#puzzle=3x2x3&theme=paper&lang=ja. A solve is its scramble and moves:
      embed.html#scramble=R+U&moves=U'+R'&time=3.13&size=3&theme=paper&lang=ja&autoplay=1&loop=1&controls=0&readout=0&movelist=0&scrub=0
      (the same after a ? works too). It stores nothing, tracks nothing and loads nothing from anywhere else. -->
 <html lang="en">
@@ -8,24 +9,48 @@
     <meta name="viewport" content="width=device-width, initial-scale=1" />
     <meta name="robots" content="noindex" />
     <meta name="color-scheme" content="light dark" />
-    <title>Kyuubu · a solve</title>
+    <title>Kyuubu · a puzzle</title>
     <style>
       html, body { margin: 0; }
       html { touch-action: manipulation; }
       body { font: 15px/1.4 ui-rounded, "Hiragino Maru Gothic ProN", "Hiragino Sans", system-ui, -apple-system, "Segoe UI", sans-serif; color: CanvasText; background: Canvas; padding: 8px; }
       #solve { max-width: min(100%, 78vh); margin: 0 auto; }
-      .credit { display: block; text-align: right; font-size: 12px; opacity: .7; color: inherit; margin-top: 4px; min-height: 24px; }
+      #solve.turn { position: relative; width: min(100%, calc(100vh - 56px)); aspect-ratio: 1; }
+      kazoku-page-credits { display: block; text-align: right; margin-top: 4px; background: Canvas; }
     </style>
   </head>
   <body>
     <div id="solve"></div>
-    <a class="credit" id="credit" href="https://johnmorrisdotca.github.io/kyuubu/famous.html" target="_blank" rel="noopener">Kyuubu</a>
+    <!--frame:credits-->
+    <script type="module" src="page-frame.js"></script>
     <script type="module">
-      import { CUBE_THEMES } from "./dist/index.js";
+      import { CuboidView } from "./dist/cuboid/draw.js";
+      import { CUBE_THEMES, CubeView } from "./dist/index.js";
       import { mountPlayer } from "./dist/player.js";
+      import { isCube, sidesOf } from "./snippets.js";
 
       const read = () => new URLSearchParams((location.hash.length > 1 ? location.hash.slice(1) : location.search.slice(1)));
+      const credits = document.querySelector("kazoku-page-credits");
       let player = null;
+      /** A puzzle to turn by hand, from `puzzle=3x3x3` and the look the address names. */
+      const turnable = (q, lang) => {
+        const sides = sidesOf(q.get("puzzle"));
+        const colour = (name) => (/^[0-9a-f]{6}$/i.test(q.get(name) ?? "") ? `#${q.get(name)}` : undefined);
+        const own = Object.fromEntries(["U", "D", "F", "B", "R", "L"].map((face) => [face, colour(face.toLowerCase())]).filter(([, value]) => value !== undefined));
+        const turnMs = Number(q.get("turnms"));
+        const options = {
+          ...(q.get("theme") in CUBE_THEMES ? { theme: CUBE_THEMES[q.get("theme")] } : { colours: own, plastic: colour("plastic") }),
+          turnMs: turnMs > 0 ? turnMs : undefined,
+          locale: lang,
+        };
+        const box = document.getElementById("solve");
+        box.className = "turn";
+        const fits = sides.length === 3 && sides.every((side) => Number.isInteger(side) && side >= 1 && side <= 7) && sides.some((side) => side > 1);
+        if (!fits) return new CubeView(box, { ...options, size: 3 });
+        return isCube(sides.join("x"))
+          ? new CubeView(box, { ...options, size: sides[0], animateScramble: q.get("animate") !== "0" })
+          : new CuboidView(box, { ...options, dims: sides });
+      };
       const draw = () => {
         const q = read();
         const on = (name, otherwise) => (q.has(name) ? q.get(name) !== "0" && q.get(name) !== "false" : otherwise);
@@ -34,6 +59,11 @@
         const time = Number(q.get("time"));
         const speed = Number(q.get("speed"));
         player?.destroy();
+        document.getElementById("solve").className = "";
+        if (q.has("puzzle")) {
+          player = turnable(q, lang);
+          return;
+        }
         player = mountPlayer(document.getElementById("solve"), {
           size: q.has("size") ? Number(q.get("size")) : 3,
           scramble: q.get("scramble") ?? "",
@@ -55,7 +85,7 @@
         });
         const here = new URL("famous.html", location.href);
         here.hash = q.toString();
-        document.getElementById("credit").href = here.href;
+        credits.setAttribute("href", here.href);
       };
       addEventListener("hashchange", draw);
       draw();

@@ -62,7 +62,8 @@ test.describe("with motion allowed", () => {
     const read = parseSolve(await page.locator(id("scrambled")).textContent(), 5);
     expect(await stage(page).getAttribute("data-state")).toBe(applySolve(solvedCube(5), 5, read.steps));
     // And the page's code says so.
-    await expect(page.getByTestId("example-code")).toContainText("animateScramble: false");
+    await page.locator("#embed-panel").getByRole("tab", { name: "ES module" }).click();
+    await expect(page.locator('#embed-panel [part="code"]')).toContainText("animateScramble: false");
   });
 });
 

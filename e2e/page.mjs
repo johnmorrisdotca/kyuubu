@@ -72,7 +72,8 @@ export async function panel(page, name) {
 
 /**
  * What must hold after every flow: nothing is wider than the screen, nothing
- * to tap is smaller than 44px either way, and the page complained of nothing.
+ * to tap is smaller than 44px either way where the page is touched (the family's
+ * controls are 36px under a mouse), and the page complained of nothing.
  */
 export async function sound(page, errors) {
   const found = await page.evaluate(() => {
@@ -100,7 +101,7 @@ export async function sound(page, errors) {
   });
   expect(found.over, "the page scrolls sideways").toBeLessThanOrEqual(0);
   expect(found.wide, "something is wider than the screen").toEqual([]);
-  expect(found.small, "something to tap is under 44px").toEqual([]);
+  if (test.info().project.use.hasTouch === true) expect(found.small, "something to tap is under 44px").toEqual([]);
   expect(errors, "the page complained").toEqual([]);
 }
 

@@ -2,7 +2,7 @@
 <!-- The demo page's source. `pnpm site` fills each "family:" line from scripts/family-template.mjs, which every package in the family shares, and writes site/index.html. -->
 <html lang="en">
   <head>
-    <!-- family:head -->
+    <!--family:head-->
     <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect width='32' height='32' rx='6' fill='%231f2320'/%3E%3Crect x='4' y='4' width='7' height='7' rx='1.5' fill='%23b5452c'/%3E%3Crect x='12.5' y='4' width='7' height='7' rx='1.5' fill='%23fffdf7'/%3E%3Crect x='21' y='4' width='7' height='7' rx='1.5' fill='%232f7a4f'/%3E%3Crect x='4' y='12.5' width='7' height='7' rx='1.5' fill='%23e0b43b'/%3E%3Crect x='12.5' y='12.5' width='7' height='7' rx='1.5' fill='%232b5f8f'/%3E%3Crect x='21' y='12.5' width='7' height='7' rx='1.5' fill='%23d97a2b'/%3E%3Crect x='4' y='21' width='7' height='7' rx='1.5' fill='%232f7a4f'/%3E%3Crect x='12.5' y='21' width='7' height='7' rx='1.5' fill='%23b5452c'/%3E%3Crect x='21' y='21' width='7' height='7' rx='1.5' fill='%23fffdf7'/%3E%3C/svg%3E" />
     <link rel="stylesheet" href="family.css" />
     <link rel="stylesheet" href="kyuubu.css" />
@@ -10,6 +10,7 @@
   <body>
     <main class="cube-page">
       <!-- family:header -->
+      <!--frame:header-->
       <div class="cube-layout">
         <div class="cube-side">
           <section class="fam-felt cube-felt" aria-labelledby="hint">
@@ -126,24 +127,22 @@
         </div>
       </div>
       <!-- family:unreviewed -->
-      <section class="more" aria-labelledby="more-title">
-        <h2 id="more-title" data-say="moreTitle"></h2>
-        <p data-say="moreText"></p>
-        <pre><code>npm install @johnmorrisdotca/kyuubu</code></pre>
-        <div class="cube-example">
-          <div class="cube-example-code">
-            <!-- biome-ignore lint/a11y/noNoninteractiveTabindex: Keyboard users can scroll long example code. -->
-            <pre tabindex="0"><code id="example-code" data-testid="example-code"></code></pre>
-            <div class="fam-actions"><button class="fam-button" id="example-copy" type="button" data-say="copy" data-testid="example-copy"></button></div>
-            <p class="fam-fine" id="example-copied" aria-live="polite" data-testid="example-copied"></p>
+      <section class="more" aria-labelledby="put-title">
+        <h2 id="put-title">Put it in your page</h2>
+        <p id="put-text">Choose a cube or a cuboid, then take the code for your page.</p>
+        <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" sizes="240 320 480" size="320" open-href="embed.html" docs-href="docs/">
+          <div slot="options" class="embed-options">
+            <div class="fam-row">
+              <span class="fam-label" id="embed-theme-label">Theme</span>
+              <fieldset class="fam-seg" id="embed-theme" aria-labelledby="embed-theme-label" data-testid="embed-theme"></fieldset>
+            </div>
           </div>
-          <div class="cube-example-preview" id="example-preview" data-testid="example-preview"></div>
-        </div>
-        <p class="fam-fine" data-say="exampleLook"></p>
+        </kazoku-embed-panel>
       </section>
+      <!--frame:credits-->
       <!-- family:footer -->
     </main>
-    <!-- family:script -->
+    <!-- family:panelScript -->
     <script type="module" src="app.js"></script>
   </body>
 </html>

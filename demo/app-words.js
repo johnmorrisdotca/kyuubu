@@ -1,8 +1,7 @@
 // The demo page's own words, in the two languages the package speaks. Set as text, never as HTML.
 export const WORDS = {
   en: {
-    pitch:
-      "A turning cube for the browser, 2×2 to 7×7, drawn in CSS 3D. Drag a sticker to turn its layer, or type cubers' notation, and follow the layer-by-layer solve one step at a time.",
+    pitch: "Twisty cube and box puzzles to turn, scramble and solve in your browser.",
     name: "Kyuubu is how Japanese says “cube”.",
     nameLink: "About the name",
     toFamous: "Famous solves",
@@ -97,18 +96,11 @@ export const WORDS = {
     k7does: "The second layer in",
     k8: "Arrow keys",
     k8does: "Look round the cube",
-    exampleLook:
-      "This code makes the cube beside it: the size, theme, colours and turn speed chosen above. Copy it and you have it.",
-    exampleCopied: "Copied.",
     animateScramble: "Show the scramble turning",
-    moreTitle: "One on your page",
-    moreText:
-      "Install it, give an element a size, and make a cube in it. React, Vue, Svelte and Angular are in the README.",
     foot: "Your solves stay on this device. Turn it with a mouse, a finger, the wheel or the keys.",
   },
   ja: {
-    pitch:
-      "ブラウザで回せるキューブです（2×2〜7×7、CSS 3Dで描画）。ステッカーをドラッグして層を回すか、回転記号を入力します。一段ずつそろえる解き方を、1ステップずつ確認できます。",
+    pitch: "キューブや直方体のパズルを、ブラウザーで回して、混ぜて、解けます。",
     name: "「キューブ」は、英語の cube を日本語で書いたものです。",
     nameLink: "名前について（英語）",
     toFamous: "有名なソルブ",
@@ -203,13 +195,7 @@ export const WORDS = {
     k7does: "外から2番目の層",
     k8: "矢印キー",
     k8does: "見る向きが変わります",
-    exampleLook:
-      "このコードで、横のキューブができます。上で選んだ大きさ、テーマ、色、回す速さが入っています。コピーすれば、そのまま使えます。",
-    exampleCopied: "コピーしました。",
     animateScramble: "スクランブルを回して見せる",
-    moreTitle: "自分のページに置く",
-    moreText:
-      "インストールして、大きさを決めた要素の中にキューブを作ります。React、Vue、Svelte、Angular の例は README にあります。",
     foot: "ソルブの記録はこの端末にだけ保存されます。マウス、指、ホイール、キーボードで回せます。",
   },
 };

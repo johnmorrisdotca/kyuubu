@@ -4,8 +4,6 @@ import { page, say } from "./app-page.js";
 import { $, record, s } from "./app-state.js";
 import {
   algorithmName,
-  CUBE_THEMES,
-  CubeView,
   countsAsMove,
   cubeSolved,
   movesNotation,
@@ -16,7 +14,6 @@ import {
   summarize,
   toText,
 } from "./dist/index.js";
-import { viewCode, viewOptions } from "./snippets.js";
 
 /** Everything on the page that is made of the cube's state and the language, drawn again. */
 export function draw() {
@@ -36,7 +33,14 @@ export function draw() {
     $("text").value = s.scramble.length + s.moves.length === 0 ? "" : toText(record());
   $("saved").textContent = s.note === null ? "" : say(s.note);
 
-  drawExample();
+  const own = s.themeName === "";
+  document.documentElement.dataset.chosen = JSON.stringify({
+    puzzle: `${n}x${n}x${n}`,
+    theme: s.themeName,
+    ...(own ? { colours: s.theme.colours, plastic: s.theme.plastic } : {}),
+    turnMs: s.turnMs,
+    animateScramble: s.animateScramble,
+  });
   const can = SOLVABLE_SIZES.includes(n);
   // Always a way back: the method where there is one, and every turn taken back where there is not.
   const stuck = !can && s.scramble.length + s.moves.length === 0;
@@ -110,24 +114,4 @@ export function draw() {
     wrap.append(table);
     box.replaceChildren(wrap);
   }
-}
-
-/** The code under the page, and the cube beside it, both made from what is chosen above. */
-let example = { key: "", preview: null };
-function drawExample() {
-  const spec = {
-    size: s.view.size,
-    ...(s.themeName === "" ? { colours: s.theme.colours, plastic: s.theme.plastic } : { theme: s.themeName }),
-    turnMs: s.turnMs,
-    animateScramble: s.animateScramble,
-  };
-  const code = viewCode(spec);
-  $("example-code").textContent = code;
-  const key = JSON.stringify(spec);
-  if (key === example.key) return;
-  example.preview?.destroy();
-  example = {
-    key,
-    preview: new CubeView($("example-preview"), { ...viewOptions(spec, CUBE_THEMES), locale: page.lang }),
-  };
 }
