@@ -35,7 +35,7 @@ const WORDS = {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
     pitch: "キューブや直方体のパズルを、ブラウザーで回して、混ぜて、解けます。",
     name: "「キューブ」は、英語の cube を日本語で書いたものです。",
-    nameLink: "名前について（英語）",
+    nameLink: "名前について",
     toCube: "キューブ",
     toFamous: "有名なソルブ",
     toCubes: "回り続けるキューブ",
