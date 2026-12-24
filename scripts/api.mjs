@@ -100,7 +100,7 @@ export function apiBody(api = apiOf()) {
 /** The reference page's own words, in both languages, under the names the family's header and footer ask for. */
 export const API_WORDS = {
   en: { pitch: "Twisty cube and box puzzles to turn, scramble and solve in your browser.", name: "", nameLink: "About the name", foot: "Made from the package's own source.", pageBack: "Demo" },
-  ja: { pitch: "キューブや直方体のパズルを、ブラウザーで回して、混ぜて、解けます。", name: "", nameLink: "名前について（英語）", foot: "パッケージ自身のソースから作っています。", pageBack: "デモ" },
+  ja: { pitch: "キューブや直方体のパズルを、ブラウザーで回して、混ぜて、解けます。", name: "", nameLink: "名前について", foot: "パッケージ自身のソースから作っています。", pageBack: "デモ" },
 };
 
 /** The words the demo's own header link to this page needs, for the page that links to it: `pageApi`. */

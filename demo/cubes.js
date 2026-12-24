@@ -50,7 +50,7 @@ const WORDS = {
   ja: {
     pitch: "キューブや直方体のパズルを、ブラウザーで回して、混ぜて、解けます。",
     name: "「キューブ」は、英語の cube を日本語で書いたものです。",
-    nameLink: "名前について（英語）",
+    nameLink: "名前について",
     toCube: "キューブ",
     toCubes: "回り続けるキューブ",
     pageDocs: "ドキュメント",
