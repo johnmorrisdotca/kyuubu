@@ -55,7 +55,7 @@ const credits = pageCreditsHtml(
   { href: "https://github.com/johnmorrisdotca/kyuubu/blob/main/LICENSE" },
 );
 // The panel is written once, in the first page; the cuboids page carries the same section.
-const panel = /<section class="fam-panel card" aria-labelledby="put-title">[\s\S]*?<\/section>/.exec(
+const panel = /<section class="fam-panel cube-card" aria-labelledby="put-title">[\s\S]*?<\/section>/.exec(
   readFileSync("demo/index.html", "utf8"),
 )[0];
 const scripts = `<script>${FAMILY_SCRIPT}</script>
@@ -156,6 +156,10 @@ writeFileSync(
 
 :root { --muted: #646862; }
 kazoku-page-header { margin-bottom: 12px; }
+.cube-card { margin-top: 24px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
+.cube-card h2 { font-size: 1.05rem; }
+.cube-card p { color: var(--muted); font-size: 0.9rem; }
+.cube-card ~ kazoku-page-credits { display: block; margin-top: 24px; }
 .embed-options { display: grid; gap: 8px; }
 .embed-options .fam-row { gap: 8px 14px; }
 .embed-options fieldset { min-inline-size: 0; margin: 0; }
