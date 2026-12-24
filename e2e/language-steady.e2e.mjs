@@ -23,6 +23,7 @@ const places = (page) =>
         };
       };
       return {
+        header: box(globalThis.document.querySelector("header")).height,
         board: box(globalThis.document.querySelector(board)),
         controls: [...globalThis.document.querySelectorAll(controls)].map((element) => box(element).y),
       };
@@ -51,6 +52,7 @@ for (const width of [390, 828, 1280])
     ]) {
       for (const side of ["x", "y", "width", "height"])
         expect(Math.abs(one.board[side] - english.board[side]), `${name}: the board's ${side}`).toBeLessThanOrEqual(1);
+      expect(Math.abs(one.header - english.header), `${name}: the header's rows`).toBeLessThanOrEqual(1);
       expect(one.controls.length).toBe(english.controls.length);
       for (const [at, y] of one.controls.entries())
         expect(Math.abs(y - english.controls[at]), `${name}: control ${at}`).toBeLessThanOrEqual(1);

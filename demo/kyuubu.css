@@ -465,7 +465,8 @@
   accent-color: var(--ink);
 }
 .cube-bld-number input[type="number"] {
-  width: 6.5rem;
+  width: 104px;
+  flex: none;
 }
 .cube-bld-code pre {
   max-width: 100%;

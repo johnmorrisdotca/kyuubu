@@ -159,6 +159,7 @@ kazoku-page-header { margin-bottom: 12px; }
 .embed-options { display: grid; gap: 8px; }
 .embed-options .fam-row { gap: 8px 14px; }
 .embed-options fieldset { min-inline-size: 0; margin: 0; }
+@media (max-width: 999px) { header .intro { flex-basis: 100%; } }
 .cube-pages { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
 .cube-pages a { display: inline-flex; align-items: center; min-height: var(--control-height); padding: 0 12px; border: 1px solid var(--rule); border-radius: var(--control-radius); color: inherit; font-size: .9rem; font-weight: 600; text-decoration: none; }
 .cube-pages a[aria-current="page"] { background: var(--tray); }
@@ -219,7 +220,7 @@ writeFileSync(
       },
       ja: {
         name: "キューブ Kyuubu",
-        what: "API リファレンス",
+        what: "API リファレンス（英語）",
         description: "Kyuubu パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。",
       },
     }),
