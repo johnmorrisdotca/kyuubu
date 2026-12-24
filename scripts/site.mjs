@@ -27,12 +27,30 @@ const ALT = "Kyuubu: a 2×2, a 3×3, a 4×4 and a 5×5 cube, each scrambled, dra
 const headerOf = (what, whatJa) =>
   pageHeaderHtml({
     en: { name: "Kyuubu キューブ", what, description: `${what}: twisty puzzles to play in your browser.` },
-    ja: { name: "キューブ Kyuubu", what: whatJa, description: `「${whatJa}」：ブラウザーで遊べる回すパズルです。` },
+    ja: { name: "キューブ Kyuubu", what: whatJa, description: `${whatJa}。ブラウザーで回して遊べるパズルです。` },
   });
+const LINKS = [
+  { href: "docs/index.html", say: "pageDocs" },
+  { href: "api.html", say: "pageApi" },
+];
+/** The demo's own pages, as a row of links with the one being read marked. */
+const pagesRow = (current) =>
+  `<nav class="cube-pages">${[
+    ["index", "./", "toCube"],
+    ["cuboids", "cuboids.html", "toCuboids"],
+    ["famous", "famous.html", "toFamous"],
+    ["cubes", "cubes.html", "toCubes"],
+    ["builder", "builder.html", "toBuilder"],
+  ]
+    .map(
+      ([page, href, say]) =>
+        `<a href="${href}" data-say="${say}"${page === current ? ' aria-current="page"' : ""}></a>`,
+    )
+    .join("")}</nav>`;
 const credits = pageCreditsHtml(
   {
     en: ["The puzzles are drawn, scrambled and solved by the Kyuubu package itself (MIT)."],
-    ja: ["パズルの描画、スクランブル、解き方は、Kyuubu パッケージ（MIT）のものです。"],
+    ja: ["パズルの表示、スクランブル、解き方の計算は、Kyuubu パッケージ（MIT）で行っています。"],
   },
   { href: "https://github.com/johnmorrisdotca/kyuubu/blob/main/LICENSE" },
 );
@@ -53,17 +71,7 @@ const parts = {
     ogTitle: "Kyuubu キューブ",
     ogDescription: "A turning cube for the browser, in CSS 3D. 2×2 to 7×7, with a solve you can follow.",
   }),
-  header: familyHeader({
-    id,
-    links: [
-      { href: "famous.html", say: "toFamous" },
-      { href: "cubes.html", say: "toCubes" },
-      { href: "cuboids.html", say: "toCuboids" },
-      { href: "builder.html", say: "toBuilder" },
-      { href: "docs/index.html", say: "pageDocs" },
-      { href: "api.html", say: "toApi" },
-    ],
-  }),
+  header: familyHeader({ id, links: LINKS }),
   famousHead: familyHead({
     id,
     title: "Kyuubu キューブ — Twisty cube puzzle for the browser",
@@ -72,17 +80,7 @@ const parts = {
     ogTitle: "Kyuubu キューブ · famous solves",
     ogDescription: "Record solves of the 3×3, move for move, at the speed they were made.",
   }),
-  famousHeader: familyHeader({
-    id,
-    links: [
-      { href: "./", say: "toCube" },
-      { href: "cubes.html", say: "toCubes" },
-      { href: "cuboids.html", say: "toCuboids" },
-      { href: "builder.html", say: "toBuilder" },
-      { href: "docs/index.html", say: "pageDocs" },
-      { href: "api.html", say: "toApi" },
-    ],
-  }),
+  famousHeader: familyHeader({ id, links: LINKS }),
   cubesHead: familyHead({
     id,
     title: "Kyuubu キューブ — Twisty cube puzzle for the browser",
@@ -91,17 +89,7 @@ const parts = {
     ogTitle: "Kyuubu キューブ · a cube that keeps turning",
     ogDescription: "A cube that keeps turning by itself, at a pace you choose, small, medium or large.",
   }),
-  cubesHeader: familyHeader({
-    id,
-    links: [
-      { href: "./", say: "toCube" },
-      { href: "famous.html", say: "toFamous" },
-      { href: "cuboids.html", say: "toCuboids" },
-      { href: "builder.html", say: "toBuilder" },
-      { href: "docs/index.html", say: "pageDocs" },
-      { href: "api.html", say: "toApi" },
-    ],
-  }),
+  cubesHeader: familyHeader({ id, links: LINKS }),
   builderHead: familyHead({
     id,
     title: "Kyuubu キューブ — Twisty cube puzzle for the browser",
@@ -110,17 +98,7 @@ const parts = {
     ogTitle: "Kyuubu キューブ · builder",
     ogDescription: "Every option of a turning cube in one page, with the code for the cube you build.",
   }),
-  builderHeader: familyHeader({
-    id,
-    links: [
-      { href: "./", say: "toCube" },
-      { href: "famous.html", say: "toFamous" },
-      { href: "cubes.html", say: "toCubes" },
-      { href: "cuboids.html", say: "toCuboids" },
-      { href: "docs/index.html", say: "pageDocs" },
-      { href: "api.html", say: "toApi" },
-    ],
-  }),
+  builderHeader: familyHeader({ id, links: LINKS }),
   cuboidsHead: familyHead({
     id,
     title: "Kyuubu キューブ — Twisty cube puzzle for the browser",
@@ -129,17 +107,7 @@ const parts = {
     ogTitle: "Kyuubu キューブ · cuboids",
     ogDescription: "Floppy, Tower, Domino and any box-shaped turning puzzle, in CSS 3D.",
   }),
-  cuboidsHeader: familyHeader({
-    id,
-    links: [
-      { href: "./", say: "toCube" },
-      { href: "famous.html", say: "toFamous" },
-      { href: "cubes.html", say: "toCubes" },
-      { href: "builder.html", say: "toBuilder" },
-      { href: "docs/index.html", say: "pageDocs" },
-      { href: "api.html", say: "toApi" },
-    ],
-  }),
+  cuboidsHeader: familyHeader({ id, links: LINKS }),
   unreviewed: familyUnreviewed({ id }),
   footer: familyFooter({ id }),
   script: scripts,
@@ -160,7 +128,7 @@ const headers = {
   famous: headerOf("Famous solves", "有名なソルブ"),
   cubes: headerOf("Turning cubes", "回り続けるキューブ"),
   cuboids: headerOf("Cuboids", "直方体"),
-  builder: headerOf("Embed builder", "埋め込みの作成"),
+  builder: headerOf("Embed builder", "埋め込みコードの作成"),
 };
 
 const fillPage = (file) =>
@@ -170,7 +138,7 @@ const fillPage = (file) =>
       return parts[name];
     })
     .replace("<!--family:head-->", () => heads[file.replace(".html", "")])
-    .replace("<!--frame:header-->", () => headers[file.replace(".html", "")])
+    .replace("<!--frame:header-->", () => headers[file.replace(".html", "")] + pagesRow(file.replace(".html", "")))
     .replace("<!--frame:credits-->", () => credits);
 const page = fillPage("index.html");
 
@@ -191,6 +159,9 @@ kazoku-page-header { margin-bottom: 12px; }
 .embed-options { display: grid; gap: 8px; }
 .embed-options .fam-row { gap: 8px 14px; }
 .embed-options fieldset { min-inline-size: 0; margin: 0; }
+.cube-pages { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
+.cube-pages a { display: inline-flex; align-items: center; min-height: var(--control-height); padding: 0 12px; border: 1px solid var(--rule); border-radius: var(--control-radius); color: inherit; font-size: .9rem; font-weight: 600; text-decoration: none; }
+.cube-pages a[aria-current="page"] { background: var(--tray); }
 `,
 );
 for (const file of [
