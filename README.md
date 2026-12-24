@@ -455,7 +455,7 @@ More are in [More examples](docs/guides/more-examples.md).
 
 The same words give the same scramble for everyone, on every machine, so a club can share one by sharing a phrase. A cube is a string of 54 letters, and a turn is a pure function:
 
-同じ言葉からは、誰がどのコンピュータで作っても同じスクランブルができます。クラブでは、言葉を伝えるだけで同じ問題を共有できます。キューブは54文字の文字列で、回転は副作用のない関数です。
+同じ言葉からは、誰がどのコンピューターで作っても同じスクランブルができます。クラブでは、言葉を伝えるだけで同じ問題を共有できます。キューブは54文字の文字列で、回転は副作用のない関数です。
 
 ```ts
 import { movesNotation, randomScramble, seededRandom, solvedCube, turnAll } from "@johnmorrisdotca/kyuubu";
@@ -515,7 +515,7 @@ D' R2 U' F2 L' S L F' R E' B' R2 D S' R' E' B2 L' B' D2 F' E S U' M'
 
 The scramble is the same for the same seed on every machine. `--solve`, `--verify` and `--json` do the rest of the job from a terminal: see [The command line](docs/guides/command-line-and-export.md#the-command-line).
 
-同じシードなら、どのコンピュータでも同じスクランブルです。`--solve`、`--verify`、`--json`で、残りの作業もターミナルでできます。[コマンドライン](docs/guides/ja/command-line-and-export.md#コマンドライン)をご覧ください。
+同じシードなら、どのコンピューターでも同じスクランブルです。`--solve`、`--verify`、`--json`で、残りの作業もターミナルでできます。[コマンドライン](docs/guides/ja/command-line-and-export.md#コマンドライン)をご覧ください。
 
 ## API
 
