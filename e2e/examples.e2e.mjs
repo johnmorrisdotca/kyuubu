@@ -21,7 +21,10 @@ const panelOf = (page) => page.locator("#embed-panel");
 const code = (page) => panelOf(page).locator('[part="code"]');
 const preview = (page) => panelOf(page).locator('[part="preview"] :is([data-kyuubu], [data-kyuubu-cuboid])');
 /** Show the panel's tab for the ES module, which is the code that can be run as it is written. */
-const moduleTab = (page) => panelOf(page).getByRole("tab", { name: "ES module" }).click();
+const moduleTab = (page) =>
+  panelOf(page)
+    .getByRole("tab", { name: /^ES ?(module|モジュール)$/ })
+    .click();
 
 test("the panel's code follows the size, the theme, the colours, the turn speed and the scramble choice, and its cube is that code's", async ({
   page,
@@ -124,7 +127,7 @@ test("the code is in Japanese's page too, and is the same code", async ({ page }
   await moduleTab(page);
   await tap(page, '#sizes button[data-n="2"]');
   await expect(code(page)).toContainText("size: 2");
-  await expect(panelOf(page).locator('[part="copy"]')).toHaveText("コピー");
+  await expect(panelOf(page).locator('[part="copy"]')).toHaveText("コードをコピー");
   await expect(page.locator("kazoku-page-header")).toContainText("2×2のキューブ");
 });
 

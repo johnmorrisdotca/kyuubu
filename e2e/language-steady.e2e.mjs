@@ -2,7 +2,7 @@
 // and the main controls stay where they were, there and back. Each language's words have room kept for them.
 import { expect, test } from "@playwright/test";
 
-import { serve } from "./page.mjs";
+import { language, serve } from "./page.mjs";
 
 const BOARD = ".cube-stage";
 const CONTROLS = "#sizes, #scramble, #undo";
@@ -37,12 +37,12 @@ for (const width of [390, 828, 1280])
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/?seed=42");
     await expect(page.locator(BOARD).first()).toBeVisible();
-    await page.locator('[data-lang="en"]').first().click();
+    await language(page, "en");
     const english = await places(page);
-    await page.locator('[data-lang="ja"]').first().click();
+    await language(page, "ja");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     const japanese = await places(page);
-    await page.locator('[data-lang="en"]').first().click();
+    await language(page, "en");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     const back = await places(page);
     for (const [name, one] of [

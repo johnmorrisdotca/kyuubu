@@ -148,3 +148,17 @@ export async function hold(page, nth = 5) {
     letGo: () => page.mouse.up(),
   };
 }
+
+/** Choose the page's language, from the header's language button. */
+export async function language(page, code) {
+  await page.locator("header kazoku-language-picker button.opener").click();
+  await page.locator(`header kazoku-language-picker button[data-v="${code}"]`).click();
+  await page.keyboard.press("Escape");
+}
+
+/** Turn the help lines on or off, from Menu. */
+export async function helpSwitch(page) {
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator("header kazoku-menu.fam-menu [data-help-switch]").click();
+  await page.keyboard.press("Escape");
+}

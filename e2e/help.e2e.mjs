@@ -1,7 +1,7 @@
 // The Help switch in the family header: see the top of scripts/family-template.mjs.
 import { expect, test } from "@playwright/test";
 
-import { open } from "./page.mjs";
+import { helpSwitch, language, open } from "./page.mjs";
 
 // The Help switch in the family header (scripts/family-template.mjs): off, the page is as it was; on, every
 // option row says in one line what it does, in the page's language, and every control in it has hover words.
@@ -16,7 +16,7 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   await expect(lines.first()).toBeHidden();
   const surface = page.locator('[data-testid="stage"]').first();
   const before = await surface.boundingBox();
-  await page.locator("[data-help-switch]").click();
+  await helpSwitch(page);
   await expect(page.locator("html")).toHaveAttribute("data-help", "on");
   for (const row of await rows.all()) {
     // A row in a tab that is not showing has its line, and shows it when the tab opens.
@@ -48,12 +48,12 @@ test("Help is off at first, and on it shows a line under each option row, in eit
   );
   expect(untitled).toEqual([]);
   const english = await lines.first().textContent();
-  await page.locator('[data-lang="ja"]').click();
+  await language(page, "ja");
   await expect(lines.first()).not.toHaveText(english);
   // The choice is kept, and turning it off hides every line again.
   await page.reload();
   await expect(page.locator("[data-help-switch]")).toHaveAttribute("aria-pressed", "true");
-  await page.locator("[data-help-switch]").click();
+  await helpSwitch(page);
   await expect(lines.first()).toBeHidden();
   expect(errors).toEqual([]);
 });
