@@ -131,6 +131,16 @@ test("the code is in Japanese's page too, and is the same code", async ({ page }
   await expect(page.locator("kazoku-page-header")).toContainText("2×2のキューブ");
 });
 
+test("the Size row is the last of the choices and sets the width the code asks for", async ({ page }) => {
+  await open(page);
+  await expect(panelOf(page).locator(".embed-options .fam-row").last().locator("#embed-size")).toHaveCount(1);
+  await panelOf(page).getByRole("tab", { name: "iframe" }).click();
+  await expect(code(page)).toContainText('width="320"');
+  await tap(page, '#embed-size button[data-value="480"]');
+  await expect(page.locator('#embed-size button[data-value="480"]')).toHaveAttribute("aria-pressed", "true");
+  await expect(code(page)).toContainText('width="480"');
+});
+
 test.describe("on the page of turning cubes", () => {
   const tag = (page) => page.getByTestId("embed-tag");
   const frame = (page) => page.getByTestId("embed-frame");

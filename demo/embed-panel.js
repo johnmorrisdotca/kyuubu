@@ -11,6 +11,7 @@ const WORDS = {
     title: "Put it in your page",
     text: "Choose a cube or a cuboid, then take the code for your page.",
     theme: "Theme",
+    size: "Size",
     themes: { paper: "Paper", standard: "Standard", stickerless: "Stickerless" },
     own: "Your colours",
     cubes: "Cubes",
@@ -23,6 +24,7 @@ const WORDS = {
     title: "自分のページに入れる",
     text: "キューブか直方体を選ぶと、ページ用のコードをコピーできます。",
     theme: "テーマ",
+    size: "サイズ",
     themes: { paper: "ペーパー", standard: "標準", stickerless: "ステッカーレス" },
     own: "自分で選んだ色",
     cubes: "キューブ",
@@ -35,13 +37,15 @@ const WORDS = {
 
 const panel = document.getElementById("embed-panel");
 const themes = document.getElementById("embed-theme");
+const sizes = document.getElementById("embed-size");
 const header = document.querySelector("kazoku-page-header");
 const lang = () => (document.documentElement.lang === "ja" ? "ja" : "en");
 let choices = { ...USUAL };
 let shown = null;
 let drawn = null;
+let size = USUAL.size;
 
-const now = () => ({ ...choices, size: panel.size ?? USUAL.size, lang: lang() });
+const now = () => ({ ...choices, size, lang: lang() });
 const sign = (puzzle) => {
   const sides = sidesOf(puzzle);
   return (isCube(puzzle) ? sides.slice(1) : sides).join("×");
@@ -106,7 +110,11 @@ function refresh() {
       return button;
     }),
   );
+  document.getElementById("embed-size-label").textContent = words.size;
+  for (const button of sizes.querySelectorAll("button"))
+    button.setAttribute("aria-pressed", String(Number(button.dataset.value) === size));
   panel.setAttribute("lang", at.lang);
+  panel.setAttribute("size", String(size));
   panel.items = items(at.lang);
   panel.value = at.puzzle;
   panel.openHref = embedAddress(at, "");
@@ -134,8 +142,13 @@ function name() {
 
 panel.addEventListener("kazoku-embedchange", ({ detail }) => {
   if (detail.reason === "pick") choices.puzzle = detail.value;
-  if (detail.reason === "pick" || detail.reason === "size") refresh();
+  if (detail.reason === "pick") refresh();
 });
+for (const button of sizes.querySelectorAll("button"))
+  button.addEventListener("click", () => {
+    size = Number(button.dataset.value);
+    refresh();
+  });
 panel.generate = ({ kind, size, preview: picture }) => snippet(kind, { ...now(), size }, picture ? "" : undefined);
 panel.preview = ({ kind }) => (kind === "iframe" ? undefined : preview());
 panel.credits = () => WORDS[lang()].credit;

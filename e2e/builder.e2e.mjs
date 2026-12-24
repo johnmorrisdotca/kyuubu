@@ -328,6 +328,8 @@ test("the page is in Japanese when asked, and fits a phone, light and dark", asy
       await page.evaluate(() => document.documentElement.scrollWidth - window.innerWidth),
       scheme,
     ).toBeLessThanOrEqual(0);
+    // Controls are 44 px only for a finger; a mouse gets the family's smaller ones.
+    if (!test.info().project.use.hasTouch) continue;
     const small = await page.locator("main button, main input:not([type=hidden]), main summary").evaluateAll((all) =>
       all
         .filter((el) => {

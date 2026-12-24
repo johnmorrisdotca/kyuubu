@@ -55,7 +55,7 @@ const credits = pageCreditsHtml(
   { href: "https://github.com/johnmorrisdotca/kyuubu/blob/main/LICENSE" },
 );
 // The panel is written once, in the first page; the cuboids page carries the same section.
-const panel = /<section class="more" aria-labelledby="put-title">[\s\S]*?<\/section>/.exec(
+const panel = /<section class="fam-panel card" aria-labelledby="put-title">[\s\S]*?<\/section>/.exec(
   readFileSync("demo/index.html", "utf8"),
 )[0];
 const scripts = `<script>${FAMILY_SCRIPT}</script>

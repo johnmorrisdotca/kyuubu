@@ -485,3 +485,22 @@
   display: grid;
   gap: 4px;
 }
+
+/* "Put it in your page". */
+.card {
+  margin-top: 24px;
+  border: 1px solid var(--rule);
+  border-radius: var(--radius);
+  background: var(--surface);
+}
+.card h2 {
+  font-size: 1.05rem;
+}
+.card p {
+  color: var(--muted);
+  font-size: 0.9rem;
+}
+.card ~ kazoku-page-credits {
+  display: block;
+  margin-top: 24px;
+}

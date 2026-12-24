@@ -71,7 +71,7 @@ const WORDS = {
     none: "None yet.",
     notationHelp:
       "R L U D F B turn a face a quarter clockwise, R' the other way, R2 a half turn. M E S are the middle layer of an odd side and 2R is the layer next in from R. A layer that is not square only half turns, so R is refused there and R2 is the way to write it. There are no x, y or z: a puzzle turned whole in the hand is another puzzle on its side.",
-    embedTitle: "On your page",
+    embedTitle: "Replay a solve with one tag",
     embedText:
       "One tag plays a solve on any cuboid; the model, notation and scrambles are plain functions. The puzzle below is the tag.",
     foot: "Nothing here is stored. Rubik's Cube is a trademark of its owner; Kyuubu is not affiliated with it.",
@@ -123,7 +123,7 @@ const WORDS = {
     none: "まだありません。",
     notationHelp:
       "R L U D F B は面を時計回りに1/4回転し、R' は反時計回り、R2 は半回転です。M E S は奇数の辺の中央の層、2R は R の隣の層です。正方形でない層は半回転しかできないので、そこでは R は受け付けず、R2 と書きます。x y z はありません。手で持ち替えたパズルは、向きの違う別のパズルだからです。",
-    embedTitle: "自分のページに置く",
+    embedTitle: "タグ1つで解き方を再生",
     embedText:
       "タグ1つで、どの直方体の解き方も再生できます。モデル、回転記号、スクランブルは普通の関数です。下のパズルがそのタグです。",
     foot: "ここでは何も保存しません。Rubik's Cube は権利者の商標です。Kyuubu は権利者とは関係ありません。",

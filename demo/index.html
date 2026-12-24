@@ -91,7 +91,7 @@
 
           <section class="fam-panel" role="tabpanel" id="panel-look" aria-labelledby="tab-look" hidden>
             <p class="fam-muted" data-say="lookIntro"></p>
-            <div class="fam-seg" id="themes" role="group" data-say-label="themeLabel" data-testid="themes" data-help-en="Choose how the cube looks: paper, standard or stickerless. Your own colours below are dropped." data-help-ja="キューブの見た目（ペーパー・標準・ステッカーなし）を選びます。下で変えた色は元に戻ります。">
+            <div class="fam-seg" id="themes" role="group" data-say-label="themeLabel" data-testid="themes" data-help-en="Choose how the cube looks: paper, standard or stickerless. Your own colours below are dropped." data-help-ja="キューブの見た目（ペーパー・標準・ステッカーレス）を選びます。下で変えた色は元に戻ります。">
               <button type="button" data-theme-name="paper" data-say="themePaper"></button>
               <button type="button" data-theme-name="standard" data-say="themeStandard"></button>
               <button type="button" data-theme-name="stickerless" data-say="themeStickerless"></button>
@@ -127,14 +127,22 @@
         </div>
       </div>
       <!-- family:unreviewed -->
-      <section class="more" aria-labelledby="put-title">
+      <section class="fam-panel card" aria-labelledby="put-title">
         <h2 id="put-title">Put it in your page</h2>
         <p id="put-text">Choose a cube or a cuboid, then take the code for your page.</p>
-        <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" sizes="240 320 480" size="320" open-href="embed.html" docs-href="docs/">
+        <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size sizes="240 320 480" size="320" open-href="embed.html" docs-href="docs/">
           <div slot="options" class="embed-options">
             <div class="fam-row">
               <span class="fam-label" id="embed-theme-label">Theme</span>
               <fieldset class="fam-seg" id="embed-theme" aria-labelledby="embed-theme-label" data-testid="embed-theme"></fieldset>
+            </div>
+            <div class="fam-row">
+              <span class="fam-label" id="embed-size-label">Size</span>
+              <fieldset class="fam-seg" id="embed-size" aria-labelledby="embed-size-label" data-testid="embed-size">
+                <button type="button" data-value="240">240</button>
+                <button type="button" data-value="320">320</button>
+                <button type="button" data-value="480">480</button>
+              </fieldset>
             </div>
           </div>
         </kazoku-embed-panel>
