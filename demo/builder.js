@@ -8,8 +8,7 @@ import { builder } from "./builder-code.js";
 const WORDS = {
   en: {
     ...FAMILY_EMBED_BUILDER_WORDS.en,
-    pitch:
-      "Build a cube with every choice the package offers. Watch it change as you choose, and copy the code that makes exactly that cube.",
+    pitch: "Twisty cube and box puzzles to turn, scramble and solve in your browser.",
     name: "Kyuubu is how Japanese says “cube”.",
     nameLink: "About the name",
     toCube: "The cube",
@@ -17,7 +16,7 @@ const WORDS = {
     toCubes: "Turning cubes",
     toCuboids: "Cuboids",
     pageDocs: "Docs",
-    toApi: "API reference",
+    pageApi: "API",
     toBuilder: "Builder",
     foot: "Nothing here is stored. The choices are in the address, so a link shares the cube. Rubik's Cube is a trademark of its owner; Kyuubu is not affiliated with it.",
     makerView: "A cube to turn",
@@ -34,8 +33,7 @@ const WORDS = {
   },
   ja: {
     ...FAMILY_EMBED_BUILDER_WORDS.ja,
-    pitch:
-      "パッケージのすべての選択肢でキューブを作ります。選ぶと見た目がすぐに変わり、そのキューブを作るコードをコピーできます。",
+    pitch: "キューブや直方体のパズルを、ブラウザーで回して、混ぜて、解けます。",
     name: "「キューブ」は、英語の cube を日本語で書いたものです。",
     nameLink: "名前について（英語）",
     toCube: "キューブ",
@@ -43,7 +41,7 @@ const WORDS = {
     toCubes: "回り続けるキューブ",
     toCuboids: "直方体",
     pageDocs: "ドキュメント",
-    toApi: "API（英語）",
+    pageApi: "API",
     toBuilder: "ビルダー",
     foot: "ここでは何も保存しません。選択はアドレスに入るので、リンクでキューブを共有できます。Rubik's Cube は権利者の商標です。Kyuubu は権利者とは関係ありません。",
     makerView: "手で回すキューブ",

@@ -8,13 +8,13 @@ const $ = (id) => document.getElementById(id);
 
 const WORDS = {
   en: {
-    pitch:
-      "Record-setting solves of the 3×3, move for move, at the speed they were made. Watch one, slow it down, step through it, or paste any solve and play it. Then put it on your own page.",
+    pitch: "Twisty cube and box puzzles to turn, scramble and solve in your browser.",
     name: "Kyuubu is how Japanese says “cube”.",
     nameLink: "About the name",
     toCube: "The cube",
+    toFamous: "Famous solves",
     pageDocs: "Docs",
-    toApi: "API reference",
+    pageApi: "API",
     toBuilder: "Builder",
     toCubes: "Turning cubes",
     toCuboids: "Cuboids",
@@ -65,13 +65,13 @@ const WORDS = {
     foot: "Times, names and dates are the World Cube Association's public results; this project is not affiliated with it. Rubik's Cube is a trademark of its owner.",
   },
   ja: {
-    pitch:
-      "3×3の記録を作ったソルブを、一手ずつ、実際の速さで。再生して、ゆっくりにして、一手ずつ進めて。自分のソルブを貼り付けて再生することも、自分のページに埋め込むこともできます。",
+    pitch: "キューブや直方体のパズルを、ブラウザーで回して、混ぜて、解けます。",
     name: "「キューブ」は、英語の cube を日本語で書いたものです。",
     nameLink: "名前について（英語）",
     toCube: "キューブ",
+    toFamous: "有名なソルブ",
     pageDocs: "ドキュメント",
-    toApi: "API（英語）",
+    pageApi: "API",
     toBuilder: "ビルダー",
     toCubes: "回り続けるキューブ",
     toCuboids: "直方体",

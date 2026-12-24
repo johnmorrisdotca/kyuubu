@@ -1,5 +1,5 @@
 import { expect, test } from "@playwright/test";
-import { serve, tap } from "./page.mjs";
+import { language, serve, tap } from "./page.mjs";
 
 for (const path of ["/", "/famous.html", "/cubes.html", "/cuboids.html", "/builder.html"]) {
   test(`the Docs link follows the chosen language on ${path}`, async ({ page }) => {
@@ -8,10 +8,10 @@ for (const path of ["/", "/famous.html", "/cubes.html", "/cuboids.html", "/build
     const docs = page.locator('[data-say="pageDocs"]');
     await expect(docs).toHaveText("ドキュメント");
     await expect(docs).toHaveAttribute("href", "docs/ja/index.html");
-    await tap(page, '[data-lang="en"]');
+    await language(page, "en");
     await expect(docs).toHaveText("Docs");
     await expect(docs).toHaveAttribute("href", "docs/index.html");
-    await tap(page, '[data-lang="ja"]');
+    await language(page, "ja");
     await tap(page, '[data-say="pageDocs"]');
     await expect(page).toHaveURL("/docs/ja/index.html");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");

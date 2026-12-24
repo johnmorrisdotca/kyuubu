@@ -1,6 +1,6 @@
+import { familyEmbedBuilder } from "@johnmorrisdotca/kazoku-ui/family-template";
 import ts from "typescript";
 import { describe, expect, it } from "vitest";
-import { familyEmbedBuilder } from "../scripts/family-template.mjs";
 
 // A second package proves the shared implementation does not depend on cubes.
 const options = [

@@ -8,13 +8,13 @@ const $ = (id) => document.getElementById(id);
 
 const WORDS = {
   en: {
-    pitch:
-      "A cube that keeps turning by itself, at a pace you choose, drawn small, medium or large. For a background, a widget or a list.",
+    pitch: "Twisty cube and box puzzles to turn, scramble and solve in your browser.",
     name: "Kyuubu is how Japanese says “cube”.",
     nameLink: "About the name",
     toCube: "The cube",
+    toCubes: "Turning cubes",
     pageDocs: "Docs",
-    toApi: "API reference",
+    pageApi: "API",
     toBuilder: "Builder",
     toFamous: "Famous solves",
     toCuboids: "Cuboids",
@@ -48,13 +48,13 @@ const WORDS = {
     foot: "Nothing here is stored. Rubik's Cube is a trademark of its owner; Kyuubu is not affiliated with it.",
   },
   ja: {
-    pitch:
-      "ひとりでに回り続けるキューブです。回る間隔を選べて、小・中・大の大きさで表示できます。背景やウィジェット、リストに使えます。",
+    pitch: "キューブや直方体のパズルを、ブラウザーで回して、混ぜて、解けます。",
     name: "「キューブ」は、英語の cube を日本語で書いたものです。",
     nameLink: "名前について（英語）",
     toCube: "キューブ",
+    toCubes: "回り続けるキューブ",
     pageDocs: "ドキュメント",
-    toApi: "API（英語）",
+    pageApi: "API",
     toBuilder: "ビルダー",
     toFamous: "有名なソルブ",
     toCuboids: "直方体",

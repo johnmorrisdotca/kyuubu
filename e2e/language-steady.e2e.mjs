@@ -2,7 +2,7 @@
 // and the main controls stay where they were, there and back. Each language's words have room kept for them.
 import { expect, test } from "@playwright/test";
 
-import { serve } from "./page.mjs";
+import { language, serve } from "./page.mjs";
 
 const BOARD = ".cube-stage";
 const CONTROLS = "#sizes, #scramble, #undo";
@@ -23,6 +23,7 @@ const places = (page) =>
         };
       };
       return {
+        header: box(globalThis.document.querySelector("header")).height,
         board: box(globalThis.document.querySelector(board)),
         controls: [...globalThis.document.querySelectorAll(controls)].map((element) => box(element).y),
       };
@@ -37,12 +38,12 @@ for (const width of [390, 828, 1280])
     await page.setViewportSize({ width, height: 900 });
     await page.goto("/?seed=42");
     await expect(page.locator(BOARD).first()).toBeVisible();
-    await page.locator('[data-lang="en"]').first().click();
+    await language(page, "en");
     const english = await places(page);
-    await page.locator('[data-lang="ja"]').first().click();
+    await language(page, "ja");
     await expect(page.locator("html")).toHaveAttribute("lang", "ja");
     const japanese = await places(page);
-    await page.locator('[data-lang="en"]').first().click();
+    await language(page, "en");
     await expect(page.locator("html")).toHaveAttribute("lang", "en");
     const back = await places(page);
     for (const [name, one] of [
@@ -51,6 +52,7 @@ for (const width of [390, 828, 1280])
     ]) {
       for (const side of ["x", "y", "width", "height"])
         expect(Math.abs(one.board[side] - english.board[side]), `${name}: the board's ${side}`).toBeLessThanOrEqual(1);
+      expect(Math.abs(one.header - english.header), `${name}: the header's rows`).toBeLessThanOrEqual(1);
       expect(one.controls.length).toBe(english.controls.length);
       for (const [at, y] of one.controls.entries())
         expect(Math.abs(y - english.controls[at]), `${name}: control ${at}`).toBeLessThanOrEqual(1);

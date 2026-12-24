@@ -4,6 +4,13 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Changed
+
+- The demo says what each page shows under its title, with the puzzle you chose, and has a credit line.
+- The demo's "Put it in your page" takes a cube or a cuboid and writes the code for HTML, ES modules, React, Vue, Svelte, Angular and an iframe.
+- The embed page draws a puzzle to turn when its address names one: `embed.html#puzzle=3x2x3`.
+- Guides for a plain page, Vite and webpack, iframes, frameworks, and TypeScript and Node, each tested against the packed package.
+
 ## [1.16.2] - 2026-12-23
 
 ### Fixed

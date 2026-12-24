@@ -25,8 +25,7 @@ import "./dist/cuboid/element-define.js";
 // The page's own words, in the two languages the package speaks. Set as text, never as HTML.
 const WORDS = {
   en: {
-    pitch:
-      "Turning puzzles shaped like a box: a 2×3×3, a floppy 1×3×3, a tall pillar, or any a×b×c from 1 to 7 on a side.",
+    pitch: "Twisty cube and box puzzles to turn, scramble and solve in your browser.",
     name: "Kyuubu is how Japanese says “cube”.",
     nameLink: "About the name",
     toCube: "The cube",
@@ -35,7 +34,7 @@ const WORDS = {
     toCuboids: "Cuboids",
     toBuilder: "Builder",
     pageDocs: "Docs",
-    toApi: "API reference",
+    pageApi: "API",
     shape: "Shape",
     moves: "Moves",
     scramble: "Scramble",
@@ -72,13 +71,13 @@ const WORDS = {
     none: "None yet.",
     notationHelp:
       "R L U D F B turn a face a quarter clockwise, R' the other way, R2 a half turn. M E S are the middle layer of an odd side and 2R is the layer next in from R. A layer that is not square only half turns, so R is refused there and R2 is the way to write it. There are no x, y or z: a puzzle turned whole in the hand is another puzzle on its side.",
-    embedTitle: "On your page",
+    embedTitle: "Replay a solve with one tag",
     embedText:
       "One tag plays a solve on any cuboid; the model, notation and scrambles are plain functions. The puzzle below is the tag.",
     foot: "Nothing here is stored. Rubik's Cube is a trademark of its owner; Kyuubu is not affiliated with it.",
   },
   ja: {
-    pitch: "箱の形をした回すパズルです。2×3×3、平たい1×3×3、背の高いピラー、そして各辺1〜7の好きな a×b×c を遊べます。",
+    pitch: "キューブや直方体のパズルを、ブラウザーで回して、混ぜて、解けます。",
     name: "「キューブ」は、英語の cube を日本語で書いたものです。",
     nameLink: "名前について（英語）",
     toCube: "キューブ",
@@ -87,7 +86,7 @@ const WORDS = {
     toCuboids: "直方体",
     toBuilder: "ビルダー",
     pageDocs: "ドキュメント",
-    toApi: "API（英語）",
+    pageApi: "API",
     shape: "形",
     moves: "手数",
     scramble: "スクランブル",
@@ -124,7 +123,7 @@ const WORDS = {
     none: "まだありません。",
     notationHelp:
       "R L U D F B は面を時計回りに1/4回転し、R' は反時計回り、R2 は半回転です。M E S は奇数の辺の中央の層、2R は R の隣の層です。正方形でない層は半回転しかできないので、そこでは R は受け付けず、R2 と書きます。x y z はありません。手で持ち替えたパズルは、向きの違う別のパズルだからです。",
-    embedTitle: "自分のページに置く",
+    embedTitle: "タグ1つで解き方を再生",
     embedText:
       "タグ1つで、どの直方体の解き方も再生できます。モデル、回転記号、スクランブルは普通の関数です。下のパズルがそのタグです。",
     foot: "ここでは何も保存しません。Rubik's Cube は権利者の商標です。Kyuubu は権利者とは関係ありません。",
@@ -163,6 +162,7 @@ function draw() {
     .querySelector('[data-say="pageDocs"]')
     ?.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
   const solved = cuboidSolved(view.state, dims);
+  document.documentElement.dataset.chosen = JSON.stringify({ puzzle: dims.join("x"), theme: "paper" });
   $("name").textContent = cuboidName(dims);
   $("count").textContent = String(moves.length);
   $("log").textContent = moves.length === 0 ? say("none") : cuboidMovesNotation(moves.slice(-60), dims);

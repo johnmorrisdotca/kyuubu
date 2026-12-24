@@ -5,7 +5,7 @@ import { expect, test } from "@playwright/test";
 
 import { CUBE_THEMES, cubeSolved, parseMoves, solvedCube, turnAll } from "../dist/index.js";
 
-import { cube, hold, id, open, panel, sound, tap } from "./page.mjs";
+import { cube, hold, id, language, open, panel, sound, tap } from "./page.mjs";
 
 const after = (n, notation) => turnAll(solvedCube(n), n, parseMoves(notation, n));
 
@@ -187,7 +187,7 @@ test("the language is chosen by a tap, remembered, and overruled by the address"
   const errors = await open(page, "");
   await expect(page.locator("html")).toHaveAttribute("lang", "en");
   await expect(page.locator("#unreviewed")).toBeHidden();
-  await tap(page, '[data-lang="ja"]');
+  await language(page, "ja");
   await expect(page.locator("html")).toHaveAttribute("lang", "ja");
   await expect(page.locator(id("scramble"))).toHaveText("スクランブル");
   await expect(page.locator(":is(#stage, #player) [data-kyuubu]")).toHaveAttribute("aria-label", "3×3のキューブ");

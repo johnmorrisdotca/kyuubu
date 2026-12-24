@@ -2,7 +2,7 @@
 <!-- The turning cubes page's source. `pnpm site` fills each "family:" line from scripts/family-template.mjs and writes site/cubes.html. -->
 <html lang="en">
   <head>
-    <!-- family:cubesHead -->
+    <!--family:head-->
     <meta property="og:image" content="https://johnmorrisdotca.github.io/kyuubu/cube.png" />
     <link rel="stylesheet" href="family.css" />
     <link rel="stylesheet" href="kyuubu.css" />
@@ -10,6 +10,7 @@
   <body>
     <main class="cube-page">
       <!-- family:cubesHeader -->
+      <!--frame:header-->
       <section class="fam-felt cube-felt" aria-labelledby="widget-title" data-testid="widget">
         <h2 class="cube-watch-title" id="widget-title" data-say="widgetTitle"></h2>
         <p data-say="widgetText"></p>
@@ -73,6 +74,7 @@
         <p class="fam-fine" id="embed-copied" aria-live="polite" data-testid="embed-copied"></p>
       </section>
       <!-- family:unreviewed -->
+      <!--frame:credits-->
       <!-- family:footer -->
     </main>
     <!-- family:script -->

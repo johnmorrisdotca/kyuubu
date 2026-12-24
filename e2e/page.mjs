@@ -72,7 +72,8 @@ export async function panel(page, name) {
 
 /**
  * What must hold after every flow: nothing is wider than the screen, nothing
- * to tap is smaller than 44px either way, and the page complained of nothing.
+ * to tap is smaller than 44px either way where the page is touched (the family's
+ * controls are 36px under a mouse), and the page complained of nothing.
  */
 export async function sound(page, errors) {
   const found = await page.evaluate(() => {
@@ -100,7 +101,7 @@ export async function sound(page, errors) {
   });
   expect(found.over, "the page scrolls sideways").toBeLessThanOrEqual(0);
   expect(found.wide, "something is wider than the screen").toEqual([]);
-  expect(found.small, "something to tap is under 44px").toEqual([]);
+  if (test.info().project.use.hasTouch === true) expect(found.small, "something to tap is under 44px").toEqual([]);
   expect(errors, "the page complained").toEqual([]);
 }
 
@@ -146,4 +147,18 @@ export async function hold(page, nth = 5) {
     rest: () => page.waitForTimeout(160),
     letGo: () => page.mouse.up(),
   };
+}
+
+/** Choose the page's language, from the header's language button. */
+export async function language(page, code) {
+  await page.locator("header kazoku-language-picker button.opener").click();
+  await page.locator(`header kazoku-language-picker button[data-v="${code}"]`).click();
+  await page.keyboard.press("Escape");
+}
+
+/** Turn the help lines on or off, from Menu. */
+export async function helpSwitch(page) {
+  await page.locator("header kazoku-menu.fam-menu button.opener").click();
+  await page.locator("header kazoku-menu.fam-menu [data-help-switch]").click();
+  await page.keyboard.press("Escape");
 }

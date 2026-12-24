@@ -1,5 +1,5 @@
+import { FAMILY, familyRepo } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { describe, expect, it } from "vitest";
-import { FAMILY, familyRepo } from "../scripts/family-template.mjs";
 import * as kyuubu from "../src/index.ts";
 import {
   blocks,
@@ -102,43 +102,9 @@ describe("the README's reference", () => {
     const from = readme.indexOf("### The family");
     const block = readme.slice(from, readme.indexOf("\n## ", from));
     expect([...block.matchAll(/^- \[/gm)]).toHaveLength(family.length);
-    for (const one of family) expect(block).toContain(`- [${one.name}](${familyRepo(one.id)}) (${one.kana}):`);
-    const words = [
-      "zero",
-      "one",
-      "two",
-      "three",
-      "four",
-      "five",
-      "six",
-      "seven",
-      "eight",
-      "nine",
-      "ten",
-      "eleven",
-      "twelve",
-      "thirteen",
-      "fourteen",
-      "fifteen",
-      "sixteen",
-      "seventeen",
-      "eighteen",
-      "nineteen",
-      "twenty",
-      "twenty-one",
-      "twenty-two",
-      "twenty-three",
-      "twenty-four",
-      "twenty-five",
-      "twenty-six",
-      "twenty-seven",
-      "twenty-eight",
-      "twenty-nine",
-      "thirty",
-      "thirty-one",
-      "thirty-two",
-    ];
-    expect(block).toContain(`Kyuubu is one of ${words[family.length]} packages`);
+    for (const one of family) expect(block).toContain(`- [${one.name}](${familyRepo(one.id)}) (${one.kana})`);
+    expect(block).toContain(`Kyuubu is one of`);
+    expect(block).toContain(`${family.length} 個のパッケージ`);
     expect(block).toContain("**This package is Kyuubu.**");
     expect(family.length).toBeGreaterThanOrEqual(19);
     expect(readme.match(/is a trademark of its owner/g)).toHaveLength(1);
