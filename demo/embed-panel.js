@@ -10,6 +10,7 @@ const WORDS = {
   en: {
     title: "Put it in your page",
     text: "Choose a cube or a cuboid, then take the code for your page.",
+    build: "Build an embed",
     theme: "Theme",
     size: "Size",
     themes: { paper: "Paper", standard: "Standard", stickerless: "Stickerless" },
@@ -23,6 +24,7 @@ const WORDS = {
   ja: {
     title: "自分のページに入れる",
     text: "キューブか直方体を選ぶと、ページ用のコードをコピーできます。",
+    build: "埋め込みコードの作成",
     theme: "テーマ",
     size: "サイズ",
     themes: { paper: "ペーパー", standard: "標準", stickerless: "ステッカーレス" },
@@ -95,6 +97,7 @@ function refresh() {
   const words = WORDS[at.lang];
   document.getElementById("put-title").textContent = words.title;
   document.getElementById("put-text").textContent = words.text;
+  document.getElementById("put-builder").textContent = words.build;
   document.getElementById("embed-theme-label").textContent = words.theme;
   themes.replaceChildren(
     ...Object.keys(CUBE_THEMES).map((theme) => {

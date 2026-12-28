@@ -158,9 +158,8 @@ const preset = () => CUBOID_PRESETS.find((one) => sameCuboid(one.dims, dims));
 
 /** Everything on the page that is made of the puzzle's state and the language, drawn again. */
 function draw() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+    link.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
   const solved = cuboidSolved(view.state, dims);
   document.documentElement.dataset.chosen = JSON.stringify({ puzzle: dims.join("x"), theme: "paper" });
   $("name").textContent = cuboidName(dims);

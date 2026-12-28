@@ -1,6 +1,6 @@
 // The API reference, made from the source: every export of every entry point in package.json,
 // with its signature and its doc comment, read with the TypeScript compiler the package is
-// built with. `apiOf()` is the data; `apiPage()` is the page the demo site serves as api.html.
+// built with. `apiOf()` is the data.
 // A dev-only tool: the package itself depends on nothing.
 import { Buffer } from "node:buffer";
 import { readFileSync } from "node:fs";
@@ -8,8 +8,6 @@ import { dirname, join, resolve } from "node:path";
 import { fileURLToPath } from "node:url";
 
 import ts from "typescript";
-
-import { FAMILY_SCRIPT, familyFooter, familyHead, familyHeader, familyUnreviewed } from "@johnmorrisdotca/kazoku-ui/family-template";
 
 const root = join(dirname(fileURLToPath(import.meta.url)), "..");
 const pkg = JSON.parse(readFileSync(join(root, "package.json"), "utf8"));
@@ -95,59 +93,4 @@ export function apiBody(api = apiOf()) {
     )
     .join("\n");
   return { total, html: `<section class="api-contents"><p class="fam-fine">${pkg.name} ${pkg.version} · ${api.length} entry points · ${total} exports</p><ul>${contents}</ul></section>\n${sections}` };
-}
-
-/** The reference page's own words, in both languages, under the names the family's header and footer ask for. */
-export const API_WORDS = {
-  en: { pitch: "Twisty cube and box puzzles to turn, scramble and solve in your browser.", name: "", nameLink: "About the name", foot: "Made from the package's own source.", pageBack: "Demo" },
-  ja: { pitch: "キューブや直方体のパズルを、ブラウザーで回して、混ぜて、解けます。", name: "", nameLink: "名前について", foot: "パッケージ自身のソースから作っています。", pageBack: "デモ" },
-};
-
-/** The words the demo's own header link to this page needs, for the page that links to it: `pageApi`. */
-export const API_LINK_WORDS = { en: { pageApi: "API reference" }, ja: { pageApi: "API（英語）" } };
-
-/** The stylesheet of the reference, written beside the family's own as api.css. It uses the family's variables. */
-export const API_CSS = `/* The API reference page: made by scripts/api.mjs. */
-.api-contents ul { list-style: none; margin: 8px 0 0; padding: 0; display: grid; grid-template-columns: repeat(auto-fill, minmax(min(100%, 330px), 1fr)); gap: 0 12px; font-size: .9rem; }
-.api-contents li a { display: inline-flex; align-items: center; min-height: 44px; overflow-wrap: anywhere; }
-.api-contents p { margin: 0 0 4px; }
-.api-entry { margin-top: 28px; min-width: 0; }
-.api-entry h2 { font-size: 1.15rem; margin: 0 0 6px; overflow-wrap: anywhere; }
-.api-names { display: flex; flex-wrap: wrap; gap: 2px 12px; margin: 0 0 12px; font-size: .85rem; }
-.api-names a { font-family: var(--mono); display: inline-flex; align-items: center; min-height: 32px; }
-.api-entry article { border-top: 1px solid var(--rule); padding: 12px 0; display: grid; gap: 8px; min-width: 0; }
-.api-entry article > * { min-width: 0; max-width: 100%; }
-.api-entry h3 { margin: 0; font-size: 1rem; font-family: var(--mono); overflow-wrap: anywhere; display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
-.api-entry h3 .fam-badge { font-family: var(--font); font-weight: 600; }
-.api-entry p { margin: 0; line-height: 1.5; max-width: 72ch; overflow-wrap: anywhere; }
-.api-entry p.api-names { max-width: none; }
-.api-entry pre { white-space: pre-wrap; overflow-wrap: anywhere; }
-`;
-
-/** The whole page, api.html: the family's header and footer around the reference. `name` is the package's name as written, `icon` its data: URI. */
-export function apiPage({ id, name, icon, header = "", credits = "", api = apiBody() }) {
-  return `<!doctype html>
-<html lang="en">
-  <head>
-    ${familyHead({ id, title: `${name} API reference: every export, with its signature`, description: `The API reference of the ${name} package: every export of every entry point, with its signature and its documentation, made from the source.` })}
-    <link rel="icon" href="${icon}" />
-    <link rel="stylesheet" href="family.css" />
-    <link rel="stylesheet" href="api.css" />
-  </head>
-  <body>
-    <main>
-      ${familyHeader({ id, links: [{ href: "./", say: "pageBack" }] })}
-      ${header}
-      ${api.html}
-      ${familyUnreviewed({ id })}
-      ${credits}
-      ${familyFooter({ id })}
-    </main>
-    <script>${FAMILY_SCRIPT}</script>
-    <script type="module" src="kazoku-parts.js"></script>
-    <script type="module" src="page-frame.js"></script>
-    <script>familyLanguage({ id: ${JSON.stringify(id)}, words: ${JSON.stringify(API_WORDS)} });</script>
-  </body>
-</html>
-`;
 }

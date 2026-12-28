@@ -10,7 +10,8 @@
   <body>
     <main class="cube-page">
       <!-- family:header -->
-      <!--frame:header-->
+      <!--family:tabs-->
+      <!--tab:play-->
       <div class="cube-layout">
         <div class="cube-side">
           <section class="fam-felt cube-felt" aria-labelledby="hint">
@@ -126,10 +127,29 @@
           </section>
         </div>
       </div>
-      <!-- family:unreviewed -->
-      <section class="fam-panel cube-card" aria-labelledby="put-title">
+      <!--tab:kinds-->
+      <dl class="fam-facts">
+        <div><dt><a class="fam-button" href="cuboids.html" data-say="toCuboids">Cuboids</a></dt><dd data-say="toCuboidsText"></dd></div>
+        <div><dt><a class="fam-button" href="famous.html" data-say="toFamous">Famous solves</a></dt><dd data-say="toFamousText"></dd></div>
+        <div><dt><a class="fam-button" href="cubes.html" data-say="toCubes">Turning cubes</a></dt><dd data-say="toCubesText"></dd></div>
+        <div><dt><a class="fam-button" href="builder.html" data-say="toBuilder">Builder</a></dt><dd data-say="toBuilderText"></dd></div>
+      </dl>
+      <!--tab:how-->
+      <dl class="fam-facts">
+        <div><dt data-say="howAim"></dt><dd data-say="howAimText"></dd></div>
+        <div><dt data-say="howTurn"></dt><dd data-say="howTurnText"></dd></div>
+        <div><dt data-say="howLook"></dt><dd data-say="howLookText"></dd></div>
+        <div><dt data-say="howScramble"></dt><dd data-say="howScrambleText"></dd></div>
+        <div><dt data-say="howSizes"></dt><dd data-say="howSizesText"></dd></div>
+        <div><dt data-say="howHelp"></dt><dd data-say="howHelpText"></dd></div>
+        <div><dt data-say="howKeys"></dt><dd data-say="howKeysText"></dd></div>
+        <div><dt data-say="howType"></dt><dd data-say="howTypeText"></dd></div>
+      </dl>
+      <!--tab:use-->
+      <section class="embed-own" id="embed" aria-labelledby="put-title">
         <h2 id="put-title">Put it in your page</h2>
         <p id="put-text">Choose a cube or a cuboid, then take the code for your page.</p>
+        <p><a class="fam-button" id="put-builder" href="builder.html">Build an embed</a></p>
         <kazoku-embed-panel id="embed-panel" data-testid="embed-panel" no-size sizes="240 320 480" size="320" open-href="embed.html" docs-href="docs/">
           <div slot="options" class="embed-options">
             <div class="fam-row">
@@ -147,7 +167,8 @@
           </div>
         </kazoku-embed-panel>
       </section>
-      <!--frame:credits-->
+      <!--/family:tabs-->
+      <!-- family:unreviewed -->
       <!-- family:footer -->
     </main>
     <!-- family:panelScript -->

@@ -128,9 +128,8 @@ function drawEmbed() {
   }
 }
 const drawWidget = () => {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+    link.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
   $("widget-toggle").textContent = page.word(widgetOn ? "widgetStop" : "widgetStart");
   $("widget-toggle").setAttribute("aria-pressed", String(widgetOn));
   $("picked").textContent = picked === null ? "" : page.word("picked").replaceAll("{n}", String(picked));

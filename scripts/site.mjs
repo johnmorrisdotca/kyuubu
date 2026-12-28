@@ -14,11 +14,11 @@ import {
   familyHead,
   familyHeader,
   familyUnreviewed,
+  withFamilyTabs,
 } from "@johnmorrisdotca/kazoku-ui/family-template";
 import { pageCreditsHtml, pageHeaderHtml } from "@johnmorrisdotca/kazoku-ui/page-frame";
 import { build } from "esbuild";
 
-import { API_CSS, apiPage } from "./api.mjs";
 import { publishThumbnails, thumbnailHead } from "./family-thumbnail.mjs";
 
 const id = "kyuubu";
@@ -44,18 +44,13 @@ const pagesRow = (current) =>
   ]
     .map(
       ([page, href, say]) =>
-        `<a href="${href}" data-say="${say}"${page === current ? ' aria-current="page"' : ""}></a>`,
+        `<a class="fam-button" href="${href}" data-say="${say}"${page === current ? ' aria-current="page"' : ""}></a>`,
     )
     .join("")}</nav>`;
-const credits = pageCreditsHtml(
-  {
-    en: ["The puzzles are drawn, scrambled and solved by the Kyuubu package itself (MIT)."],
-    ja: ["パズルの表示、スクランブル、解き方の計算は、Kyuubu パッケージ（MIT）で行っています。"],
-  },
-  { href: "https://github.com/johnmorrisdotca/kyuubu/blob/main/LICENSE" },
-);
+const { credits: said } = JSON.parse(readFileSync("docs/site.json", "utf8"));
+const credits = pageCreditsHtml({ en: [said.en], ja: [said.ja] }, { href: said.href });
 // The panel is written once, in the first page; the cuboids page carries the same section.
-const panel = /<section class="fam-panel cube-card" aria-labelledby="put-title">[\s\S]*?<\/section>/.exec(
+const panel = /<section class="embed-own" id="embed" aria-labelledby="put-title">[\s\S]*?<\/section>/.exec(
   readFileSync("demo/index.html", "utf8"),
 )[0];
 const scripts = `<script>${FAMILY_SCRIPT}</script>
@@ -109,7 +104,7 @@ const parts = {
   }),
   cuboidsHeader: familyHeader({ id, links: LINKS }),
   unreviewed: familyUnreviewed({ id }),
-  footer: familyFooter({ id }),
+  footer: familyFooter({ id, credits: said.en, creditsJa: said.ja, creditsHref: said.href }),
   script: scripts,
   panelScript: `${scripts}
     <script type="module" src="embed-panel.js"></script>`,
@@ -124,7 +119,6 @@ const heads = {
   builder: parts.builderHead,
 };
 const headers = {
-  index: headerOf("3×3 cube", "3×3のキューブ"),
   famous: headerOf("Famous solves", "有名なソルブ"),
   cubes: headerOf("Turning cubes", "回り続けるキューブ"),
   cuboids: headerOf("Cuboids", "直方体"),
@@ -140,7 +134,11 @@ const fillPage = (file) =>
     .replace("<!--family:head-->", () => heads[file.replace(".html", "")])
     .replace("<!--frame:header-->", () => headers[file.replace(".html", "")] + pagesRow(file.replace(".html", "")))
     .replace("<!--frame:credits-->", () => credits);
-const page = fillPage("index.html");
+const page = withFamilyTabs(fillPage("index.html"), {
+  id,
+  own: [{ id: "kinds", en: "More cubes", ja: "種類" }],
+  api: "api.html",
+});
 
 rmSync("site", { recursive: true, force: true });
 mkdirSync("site", { recursive: true });
@@ -149,30 +147,12 @@ writeFileSync("site/famous.html", fillPage("famous.html"));
 writeFileSync("site/cubes.html", fillPage("cubes.html"));
 writeFileSync("site/builder.html", fillPage("builder.html"));
 writeFileSync("site/cuboids.html", fillPage("cuboids.html"));
-// The demo and docs copy use AA contrast for muted text on light paper.
-writeFileSync(
-  "site/family.css",
-  `${readFileSync(familyCssPath(), "utf8").trimEnd()}
-
-:root { --muted: #646862; }
-kazoku-page-header { margin-bottom: 12px; }
-.cube-card { margin-top: 24px; border: 1px solid var(--rule); border-radius: var(--radius); background: var(--surface); }
-.cube-card h2 { font-size: 1.05rem; }
-.cube-card p { color: var(--muted); font-size: 0.9rem; }
-.cube-card ~ kazoku-page-credits { display: block; margin-top: 24px; }
-.embed-options { display: grid; gap: 8px; }
-.embed-options .fam-row { gap: 8px 14px; }
-.embed-options fieldset { min-inline-size: 0; margin: 0; }
-@media (max-width: 999px) { header .intro { flex-basis: 100%; } }
-.cube-pages { display: flex; flex-wrap: wrap; gap: 6px; margin-bottom: 12px; }
-.cube-pages a { display: inline-flex; align-items: center; min-height: var(--control-height); padding: 0 12px; border: 1px solid var(--rule); border-radius: var(--control-radius); color: inherit; font-size: .9rem; font-weight: 600; text-decoration: none; }
-.cube-pages a[aria-current="page"] { background: var(--tray); }
-`,
-);
+cpSync(familyCssPath(), "site/family.css");
 for (const file of [
   "downloads.js",
   "kyuubu.css",
   "cuboids.css",
+  "builder.css",
   "app.js",
   "app-controls.js",
   "app-draw.js",
@@ -208,29 +188,6 @@ cpSync("docs/cuboids.jpg", "site/cuboids.jpg");
 cpSync("dist", "site/dist", { recursive: true });
 // The family's card, dark card and icon, at <site>/thumbnail.png, thumbnail-dark.png and icon.png.
 publishThumbnails(".", "site");
-// The API reference, made from the source: every export of every entry point.
-writeFileSync("site/api.css", API_CSS);
-writeFileSync(
-  "site/api.html",
-  apiPage({
-    id,
-    name: "Kyuubu",
-    icon: /rel="icon" href="([^"]+)"/.exec(page)?.[1] ?? "",
-    header: pageHeaderHtml({
-      en: {
-        name: "Kyuubu キューブ",
-        what: "API reference",
-        description: "Every export of the Kyuubu package, with its signature and its documentation.",
-      },
-      ja: {
-        name: "キューブ Kyuubu",
-        what: "API リファレンス（英語）",
-        description: "Kyuubu パッケージのすべてのエクスポートを、シグネチャとドキュメントつきで載せています。",
-      },
-    }),
-    credits,
-  }),
-);
 console.log("site/ is ready: serve it, or let the Pages workflow publish it.");
 
 writeFileSync(
