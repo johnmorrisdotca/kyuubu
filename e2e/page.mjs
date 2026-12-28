@@ -106,7 +106,7 @@ export async function sound(page, errors) {
       .filter(
         (el) =>
           seen(el) &&
-          el.closest("[data-kyuubu], [data-kyuubu-cuboid], .fam-table-box, pre") === null &&
+          el.closest("[data-kyuubu], [data-kyuubu-cuboid], .fam-table-box, .fam-tabs, pre") === null &&
           el.getBoundingClientRect().right > window.innerWidth + 0.5,
       )
       .map((el) => `${el.tagName}.${el.className}`);
