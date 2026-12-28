@@ -104,7 +104,7 @@ describe("the README's reference", () => {
     expect([...block.matchAll(/^- \[/gm)]).toHaveLength(family.length);
     for (const one of family) expect(block).toContain(`- [${one.name}](${familyRepo(one.id)}) (${one.kana})`);
     expect(block).toContain(`Kyuubu is one of`);
-    expect(block).toContain(`${family.length} 個のパッケージ`);
+    expect(block).toContain("小さなパッケージのファミリーの一つ");
     expect(block).toContain("**This package is Kyuubu.**");
     expect(family.length).toBeGreaterThanOrEqual(19);
     expect(readme.match(/is a trademark of its owner/g)).toHaveLength(1);

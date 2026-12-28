@@ -2,7 +2,7 @@
 // change an option, and read the code and the cube; copy the code, and it is the code that was read.
 import { expect, test } from "@playwright/test";
 
-import { id, open, panel, serve, tap } from "./page.mjs";
+import { id, open, panel, serve, show, tap } from "./page.mjs";
 
 /** The demo is served without a secure address, where there is no clipboard: a stand-in that keeps what is written to it. */
 const clipboard = (page) =>
@@ -21,10 +21,12 @@ const panelOf = (page) => page.locator("#embed-panel");
 const code = (page) => panelOf(page).locator('[part="code"]');
 const preview = (page) => panelOf(page).locator('[part="preview"] :is([data-kyuubu], [data-kyuubu-cuboid])');
 /** Show the panel's tab for the ES module, which is the code that can be run as it is written. */
-const moduleTab = (page) =>
-  panelOf(page)
+const moduleTab = async (page) => {
+  await show(page, panelOf(page));
+  await panelOf(page)
     .getByRole("tab", { name: /^ES ?(module|モジュール)$/ })
     .click();
+};
 
 test("the panel's code follows the size, the theme, the colours, the turn speed and the scramble choice, and its cube is that code's", async ({
   page,
@@ -61,27 +63,24 @@ test("the panel's code follows the size, the theme, the colours, the turn speed 
   await page.locator('#speeds button[data-ms="160"]').click();
   await expect(code(page)).not.toContainText("turnMs");
   await expect(code(page)).not.toContainText("animateScramble");
-  await page.getByTestId("animate-scramble").click();
+  await tap(page, id("animate-scramble"));
   await expect(code(page)).toContainText("animateScramble: false");
-  await page.getByTestId("animate-scramble").click();
+  await tap(page, id("animate-scramble"));
   await expect(code(page)).not.toContainText("animateScramble");
   // Turning the cube above does not change the code, which is about how it is made and not what it shows.
   const before = await code(page).textContent();
-  await page.getByTestId("scramble").click();
+  await tap(page, id("scramble"));
   expect(await code(page).textContent()).toBe(before);
 });
 
-test("the panel takes a cuboid from its list, and the header line names what the page is showing", async ({ page }) => {
+test("the panel takes a cuboid from its list, and goes back to the cube the page is showing", async ({ page }) => {
   await open(page);
   await moduleTab(page);
   await tap(page, '#embed-panel [part="item"][data-id="3x2x3"]');
   await expect(code(page)).toContainText("new CuboidView(");
   await expect(code(page)).toContainText("dims: [3, 2, 3]");
   await expect(preview(page)).toHaveCount(1);
-  const header = page.locator("kazoku-page-header");
-  await expect(header).toContainText("3×3 cube");
   await tap(page, '#sizes button[data-n="4"]');
-  await expect(header).toContainText("4×4 cube");
   await expect(code(page)).toContainText("size: 4");
 });
 
@@ -128,12 +127,12 @@ test("the code is in Japanese's page too, and is the same code", async ({ page }
   await tap(page, '#sizes button[data-n="2"]');
   await expect(code(page)).toContainText("size: 2");
   await expect(panelOf(page).locator('[part="copy"]')).toHaveText("コードをコピー");
-  await expect(page.locator("kazoku-page-header")).toContainText("2×2のキューブ");
 });
 
 test("the Size row is the last of the choices and sets the width the code asks for", async ({ page }) => {
   await open(page);
   await expect(panelOf(page).locator(".embed-options .fam-row").last().locator("#embed-size")).toHaveCount(1);
+  await show(page, panelOf(page));
   await panelOf(page).getByRole("tab", { name: "iframe" }).click();
   await expect(code(page)).toContainText('width="320"');
   await tap(page, '#embed-size button[data-value="480"]');

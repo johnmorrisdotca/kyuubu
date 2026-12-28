@@ -48,9 +48,22 @@ export async function open(page, query = "?lang=en") {
   return errors;
 }
 
+/** Open the page's tab that holds a thing, where another one is showing. */
+export async function show(page, target) {
+  const tab = await target.evaluate((element) => {
+    // A part inside an element's own tree has the element as its host.
+    let holder = element.closest(".fam-page");
+    for (let at = element; holder === null && at.getRootNode().host; holder = at.closest(".fam-page"))
+      at = at.getRootNode().host;
+    return holder?.hidden ? `tab-${holder.id}` : null;
+  });
+  if (tab !== null) await page.locator(`#${tab}`).click();
+}
+
 /** Tap, as a finger would where the page is touched and as a mouse where it is not. */
 export async function tap(page, selector, options = {}) {
   const target = page.locator(selector).first();
+  await show(page, target);
   await target.scrollIntoViewIfNeeded();
   if (test.info().project.use.hasTouch === true) await target.tap(options);
   else await target.click(options);
@@ -81,7 +94,7 @@ export async function sound(page, errors) {
       const box = el.getBoundingClientRect();
       return box.width > 0 && box.height > 0 && getComputedStyle(el).visibility !== "hidden";
     };
-    const small = [...document.querySelectorAll("button, input, textarea, select, nav a, footer .family a, summary")]
+    const small = [...document.querySelectorAll("button, input, textarea, select, nav a, footer .fam-kinds a, summary")]
       .filter(seen)
       .map((el) => ({
         what: el.id || el.dataset.testid || el.textContent.trim().slice(0, 20),
@@ -161,4 +174,12 @@ export async function helpSwitch(page) {
   await page.locator("header kazoku-menu.fam-menu button.opener").click();
   await page.locator("header kazoku-menu.fam-menu [data-help-switch]").click();
   await page.keyboard.press("Escape");
+}
+
+/** The page links stand in the header on a desk and in the Menu on a phone: the one that can be pressed. */
+export async function pageLink(page, find) {
+  const link = page.locator("header nav > a").and(find);
+  if (await link.isVisible()) return link;
+  await page.locator("header kazoku-menu.fam-menu .opener").click();
+  return page.locator("header kazoku-menu.fam-menu a").and(find);
 }

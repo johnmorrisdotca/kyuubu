@@ -8,6 +8,11 @@
     "en": "Kyuubu (キューブ) is the Japanese spelling of cube.",
     "ja": "「キューブ」は、英語のcubeを表す日本語の表記です。"
   },
+  "credits": {
+    "en": "The puzzles are drawn, scrambled and solved by this package itself, under the MIT licence.",
+    "ja": "パズルの表示、スクランブル、解き方の計算は、すべてこのパッケージ（MITライセンス）で行っています。",
+    "href": "https://github.com/johnmorrisdotca/kyuubu/blob/main/LICENSE"
+  },
   "entries": {
     ".": {
       "en": "Cube engine and views",

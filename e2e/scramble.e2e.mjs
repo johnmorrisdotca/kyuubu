@@ -3,7 +3,7 @@ import { expect, test } from "@playwright/test";
 
 import { applySolve, parseSolve, solvedCube } from "../dist/index.js";
 
-import { id, open, panel, tap } from "./page.mjs";
+import { id, open, panel, show, tap } from "./page.mjs";
 
 const stage = (page) => page.locator("#stage [data-kyuubu]");
 
@@ -62,7 +62,9 @@ test.describe("with motion allowed", () => {
     const read = parseSolve(await page.locator(id("scrambled")).textContent(), 5);
     expect(await stage(page).getAttribute("data-state")).toBe(applySolve(solvedCube(5), 5, read.steps));
     // And the page's code says so.
-    await page.locator("#embed-panel").getByRole("tab", { name: "ES module" }).click();
+    const embed = page.locator("#embed-panel");
+    await show(page, embed);
+    await embed.getByRole("tab", { name: "ES module" }).click();
     await expect(page.locator('#embed-panel [part="code"]')).toContainText("animateScramble: false");
   });
 });

@@ -17,9 +17,8 @@ import {
 
 /** Everything on the page that is made of the cube's state and the language, drawn again. */
 export function draw() {
-  document
-    .querySelector('[data-say="pageDocs"]')
-    ?.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+    link.setAttribute("href", page.lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
   const n = s.view.size;
   $("count").textContent = String(s.moves.filter(countsAsMove).length);
   $("log").textContent = s.moves.length === 0 ? say("none") : movesNotation(s.moves.slice(-60), n);

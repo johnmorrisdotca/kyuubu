@@ -11,6 +11,9 @@ const views = [
   { name: "builder", path: "/builder.html?lang=en", ready: "#bld-stage [data-kyuubu]", screenshot: "bld-stage" },
   { name: "turning cubes", path: "/cubes.html?lang=en", ready: "#widget-large [data-kyuubu]" },
   { name: "famous solves", path: "/famous.html?lang=en", ready: "#player [data-kyuubu]" },
+  { name: "how to play", path: "/?lang=en#how", ready: "#how .fam-facts" },
+  { name: "more cubes", path: "/?lang=en#kinds", ready: "#kinds .fam-facts" },
+  { name: "use it", path: "/?lang=en#embed", ready: "#embed-panel" },
   { name: "API reference", path: "/api.html", ready: "main" },
   { name: "documentation", path: "/docs/index.html", ready: "main#content" },
 ];

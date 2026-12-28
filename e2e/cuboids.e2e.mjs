@@ -70,12 +70,12 @@ test("opens on a floppy, solved, and the other pages link to it", async ({ page 
   expect(await settled(page)).toBe(solvedCuboid([3, 3, 1]));
   await expect(page.locator(`#stage ${stage}`)).toHaveAttribute("aria-label", "A 3×3×1 cuboid");
   await expect(page.locator(id("name"))).toHaveText("3×3×1");
-  await expect(page.locator("footer .family a[aria-current='page']")).toHaveText("Kyuubu");
+  await expect(page.locator("footer .fam-kinds a[aria-current='page']")).toContainText("Kyuubu");
   await sound(page, errors);
   for (const address of ["", "famous.html", "cubes.html"]) {
     await serve(page);
     await page.goto(`/${address}?lang=en`);
-    await expect(page.locator('header a[href="cuboids.html"], nav a[href="cuboids.html"]').first()).toHaveText(
+    await expect(page.locator('#kinds a[href="cuboids.html"], nav a[href="cuboids.html"]').first()).toHaveText(
       "Cuboids",
     );
   }

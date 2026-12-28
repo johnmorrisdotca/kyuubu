@@ -4,12 +4,15 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.16.3] - 2026-12-28
+
 ### Changed
 
 - The demo says what each page shows under its title, with the puzzle you chose, and has a credit line.
 - The demo's "Put it in your page" takes a cube or a cuboid and writes the code for HTML, ES modules, React, Vue, Svelte, Angular and an iframe.
 - The embed page draws a puzzle to turn when its address names one: `embed.html#puzzle=3x2x3`.
 - Guides for a plain page, Vite and webpack, iframes, frameworks, and TypeScript and Node, each tested against the packed package.
+- The demo and the docs site have the family's new header, tabs, buttons and footer, from Kazoku UI 2.1. / デモとドキュメントサイトのヘッダー、タブ、ボタン、フッターを、Kazoku UI 2.1 の新しいものにしました。
 
 ## [1.16.2] - 2026-12-23
 
@@ -491,7 +494,8 @@ The first stable release, published as a tarball on GitHub Releases.
 - `Kyuubu`, a React component around `CubeView`.
 - A live demo on GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.2...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.3...HEAD
+[1.16.3]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.2...v1.16.3
 [1.16.2]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.1...v1.16.2
 [1.16.1]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.0...v1.16.1
 [1.16.0]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.15.0...v1.16.0

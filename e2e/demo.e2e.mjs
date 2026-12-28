@@ -12,9 +12,9 @@ const after = (n, notation) => turnAll(solvedCube(n), n, parseMoves(notation, n)
 test("opens with a solved 3×3 on the felt, in the family's look", async ({ page }) => {
   const errors = await open(page);
   expect(await cube(page)).toBe(solvedCube(3));
-  await expect(page.locator("h1")).toHaveText("Kyuubuキューブ");
-  await expect(page.locator("footer .family a[aria-current='page']")).toHaveText("Kyuubu");
-  await expect(page.locator("footer code")).toHaveText("npm install @johnmorrisdotca/kyuubu");
+  await expect(page.locator("h1")).toHaveText(/^Kyuubu\s*キューブ$/);
+  await expect(page.locator("footer .fam-kinds a[aria-current='page']")).toHaveText("Kyuubu");
+  await expect(page.locator("#use")).toContainText("npm install @johnmorrisdotca/kyuubu");
   await expect(page.locator(":is(#stage, #player) [data-kyuubu]")).toHaveAttribute("aria-label", "A 3×3 cube");
   // The paper of the family's stylesheet, in light and in dark.
   expect(await page.evaluate(() => getComputedStyle(document.body).backgroundColor)).toBe("rgb(244, 239, 228)");

@@ -82,10 +82,10 @@ function renderPreview({ stage, maker, call, attrs: attributes, note, say }) {
 }
 
 function docsLanguage(options) {
-  const updateDocs = (lang) =>
-    document
-      .querySelector('[data-say="pageDocs"]')
-      ?.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  const updateDocs = (lang) => {
+    for (const link of document.querySelectorAll('header [data-say="pageDocs"]'))
+      link.setAttribute("href", lang === "ja" ? "docs/ja/index.html" : "docs/index.html");
+  };
   const page = globalThis.familyLanguage({
     ...options,
     onChange: (lang) => {
