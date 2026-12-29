@@ -81,7 +81,7 @@ export const builder = familyEmbedBuilder({
   options: CUBE_OPTIONS,
   groups: CUBE_OPTION_GROUPS,
   leftOut: CUBE_OPTIONS_LEFT_OUT,
-  unit: (option) => (option.id === "time" ? "s" : option.id.endsWith("ms") ? "ms" : ""),
+  unit: (option) => (option.id === "time" ? "s" : option.id.endsWith("-ms") ? "ms" : ""),
   code: ({ maker, format, call, literal, attrs, spec, tagOf, cdn }) => {
     const themed = call.some((entry) => entry.name === "theme");
     const imports = (names) => `import { ${names.join(", ")} } from "${PACKAGE}";`;
