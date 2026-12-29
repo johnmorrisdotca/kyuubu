@@ -3,47 +3,47 @@
   "entries": {
     ".": {
       "minified": 136676,
-      "gzip": 45330
+      "gzip": 45619
     },
     "./react": {
       "minified": 122222,
-      "gzip": 35963
+      "gzip": 36158
     },
     "./famous": {
       "minified": 11449,
-      "gzip": 3948
+      "gzip": 3996
     },
     "./player": {
       "minified": 92706,
-      "gzip": 30471
+      "gzip": 30644
     },
     "./element": {
       "minified": 99056,
-      "gzip": 32548
+      "gzip": 32714
     },
     "./element/define": {
       "minified": 98926,
-      "gzip": 32480
+      "gzip": 32650
     },
     "./cuboid": {
       "minified": 42609,
-      "gzip": 13459
+      "gzip": 13554
     },
     "./cuboid/draw": {
       "minified": 24602,
-      "gzip": 9069
+      "gzip": 9139
     },
     "./cuboid/play": {
       "minified": 66671,
-      "gzip": 21687
+      "gzip": 21813
     },
     "./cuboid/element": {
       "minified": 69579,
-      "gzip": 22248
+      "gzip": 22375
     },
     "./cuboid/element/define": {
       "minified": 69526,
-      "gzip": 22209
+      "gzip": 22337
     }
   }
 }
