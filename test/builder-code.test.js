@@ -96,7 +96,7 @@ describe("the code the builder writes", () => {
     expect(code.html).toContain('new CuboidView(document.querySelector("[data-cuboid-host]:empty"),');
     expect(code.element).toContain("<kyuubu-cuboid-view");
     expect(code.element).toContain('dims="2×3×4"');
-    expect(code.url).toContain("embed-cuboid.html#dims=2%C3%973%C3%974&theme=paper");
+    expect(code.url).toContain("cuboid-embed.html#dims=2%C3%973%C3%974&theme=paper");
     expect(code.url).toContain("colours.U=%23ff00aa");
     expect(code.url).toContain("interactive=0");
     expect(code.iframe).toContain(code.url.replaceAll("&", "&amp;"));

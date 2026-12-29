@@ -178,7 +178,7 @@ const embedCredits = pageCreditsHtml(
 );
 for (const [from, to] of [
   ["embed.html", "embed.html"],
-  ["embed-cuboid.html", "embed-cuboid.html"],
+  ["cuboid-embed.html", "cuboid-embed.html"],
   ["scramble-embed.html", "embed-scramble.html"],
 ])
   writeFileSync(

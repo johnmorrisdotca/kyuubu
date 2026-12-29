@@ -19,7 +19,7 @@ choices are in the address, so a link shares the puzzle. It writes nothing for a
 choice that is what the package does when it is left out.
 
 For a cuboid, choose **A cuboid to turn** and enter the width, height and depth
-as `2x3x3`. The iframe uses `embed-cuboid.html#dims=2x3x3`. The code for
+as `2x3x3`. The iframe uses `cuboid-embed.html#dims=2x3x3`. The code for
 `CuboidView` and `KyuubuCuboid` uses `[2, 3, 3]`.
 
 The page has no row of its own for any option. It is drawn from `CUBE_OPTIONS`,

@@ -101,12 +101,12 @@ test("a cuboid follows its sides and colours into the shared link and iframe", a
   await expect(embedded).toHaveCount(1);
   await expect(embedded).toHaveAttribute("aria-label", "Box");
   await expect(embedded.locator("[data-slot]")).toHaveCount(52);
-  await page.goto("/embed-cuboid.html#dims=2x3x3&colours.U=%23abc");
+  await page.goto("/cuboid-embed.html#dims=2x3x3&colours.U=%23abc");
   await expect(embedded.locator('[data-face="U"]').first().locator("> div")).toHaveCSS(
     "background-color",
     "rgb(170, 187, 204)",
   );
-  await page.goto("/embed-cuboid.html?dims=1x1x1&theme=constructor&turnMs=Infinity");
+  await page.goto("/cuboid-embed.html?dims=1x1x1&theme=constructor&turnMs=Infinity");
   await expect(embedded).toHaveAttribute("data-dims", "3×3×3");
   expect(errors).toEqual([]);
 });

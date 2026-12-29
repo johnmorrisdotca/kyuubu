@@ -16,7 +16,7 @@ export const MAKERS = {
     names: "cuboid",
     element: "cuboid",
     tag: "kyuubu-cuboid-view",
-    embed: "embed-cuboid.html",
+    embed: "cuboid-embed.html",
     parameters: "hash",
     required: ["dims"],
     width: 360,
