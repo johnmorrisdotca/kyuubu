@@ -3,7 +3,7 @@ import type { KyuubuLanguage } from "./words.ts";
 /**
  * EVERY CHOICE THE PACKAGE OFFERS, as a list a page can be built from: the
  * demo's builder draws one control for each, groups them, says one plain line
- * about each, and writes the code that makes the cube they describe. A new
+ * about each, and writes the code that makes the puzzle they describe. A new
  * option is a row here; `test/options.test.ts` fails until every option of the
  * view, of the player and of the two custom elements is a row, or is named in
  * `CUBE_OPTIONS_LEFT_OUT` with its reason, so the builder cannot fall behind
@@ -13,10 +13,9 @@ import type { KyuubuLanguage } from "./words.ts";
  * option: `view` is `CubeView` (and `<Kyuubu />`: a cube a person turns),
  * `player` is `mountPlayer` (a solve played back; `<kyuubu-cube>` and the embed
  * page take the same, as `cube`), and `turning` is `<kyuubu-scramble>` (a cube
- * that keeps turning by itself). A box-shaped puzzle has the same three ways,
- * under `cuboid` (`CuboidView`), `cuboidPlayer` (`mountCuboidPlayer`) and
- * `cuboidElement` (`<kyuubu-cuboid>`), and shares a row with the cube wherever
- * the choice is the same one; the builder page draws the cube's three.
+ * that keeps turning by itself). The builder also draws `cuboid` (`CuboidView`).
+ * A cuboid solve uses `cuboidPlayer` (`mountCuboidPlayer`) or `cuboidElement`
+ * (`<kyuubu-cuboid>`). Cubes and cuboids share a row for each common choice.
  */
 
 /** How a choice is made: a number in a range, on or off, one of a few, a colour, or text (moves are text with notation in it).

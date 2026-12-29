@@ -26,6 +26,12 @@ if (reading.ok) console.log(turnAllCuboid(solvedCuboid(dims), dims, reading.move
 else console.log(reading.token, reading.fault);
 ```
 
+## Build a cuboid
+
+In the [Builder](https://johnmorrisdotca.github.io/kyuubu/builder.html#make=cuboid), choose **A cuboid to turn** and enter three sides such as `2x3x3`. Try the puzzle, then copy the code or the iframe URL. The custom element tab loads `<kyuubu-cuboid-view>` from the demo site.
+
+In React, import `KyuubuCuboid` from `@johnmorrisdotca/kyuubu/react` and pass `dims={[2, 3, 3]}`. The component draws a square as wide as its container.
+
 ## Draw and replay
 
 [CuboidView](api:CuboidView) takes `dims` instead of `size`. [The cuboid player](entry:cuboid-play) and [element](entry:cuboid-element) preserve the same legality rules. The full shape and notation material remains in [Cuboids](../cuboids.md) and [Cuboid usage](../CUBOIDS-USE.md).

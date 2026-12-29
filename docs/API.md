@@ -220,6 +220,16 @@ layer lit, an arrow the way to drag it); null shows nothing:
 <Kyuubu size={3} state={state} hint={nextStep.moves.slice(0, 1)} onTurn={(move, now) => setState(now)} />
 ```
 
+`<KyuubuCuboid />` takes the options of `CuboidView` as props (`KyuubuCuboidProps`).
+Give `dims` as width, height and depth. Its `ref` (`KyuubuCuboidHandle`) gives
+`turn`, `setState`, `resetLook`, `setTheme` and `state`.
+
+```tsx
+import { KyuubuCuboid } from "@johnmorrisdotca/kyuubu/react";
+
+<KyuubuCuboid dims={[2, 3, 3]} style={{ maxWidth: 300 }} />
+```
+
 `<KyuubuMoves />`, from the same entry, is the list of moves of a scramble or
 a solve as buttons (see *See each move*), for a page that draws its own cube
 and its own scrubber: give it `groups` and the move just made as `current`,

@@ -4,6 +4,10 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+### Added
+
+- Build a cuboid in the Builder, preview it and copy the code or an iframe link. Use `KyuubuCuboid` in React. / ビルダーで直方体を作って試し、コードやiframeのリンクをコピーできます。Reactでは`KyuubuCuboid`が使えます。
+
 ## [1.16.3] - 2026-12-28
 
 ### Changed

@@ -46,7 +46,7 @@ description: 解き方、ヒント、再生、大きさ、回り続けるキュ�
 | 読み込み先 | 内容 |
 | --- | --- |
 | `@johnmorrisdotca/kyuubu` | 仕組み、記法、スクランブル、解き方、書き出しと読み込み、`CubeView`、ガイド、再生、文言 |
-| `@johnmorrisdotca/kyuubu/react` | `CubeView`を包むコンポーネント`Kyuubu` |
+| `@johnmorrisdotca/kyuubu/react` | `CubeView`用の`Kyuubu`と`CuboidView`用の`KyuubuCuboid` |
 | `@johnmorrisdotca/kyuubu/famous` | 記録の解答 |
 | `@johnmorrisdotca/kyuubu/player` | `mountPlayer`。操作部品付きの解答 |
 | `@johnmorrisdotca/kyuubu/element`, `/element/define` | `<kyuubu-cube>`と`<kyuubu-scramble>` |
