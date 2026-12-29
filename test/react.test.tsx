@@ -119,6 +119,7 @@ describe("the React cuboid", () => {
     act(() => ref.current?.turn(right, { animate: false, report: true }));
     expect(nextTurn).toHaveBeenCalledExactlyOnceWith(right, turnCuboid(mixed, dims, right));
     act(() => ref.current?.setTheme({ colours: { U: "#ff00aa" } }));
+    expect(root.querySelector<HTMLElement>('[data-face="U"] > div')?.style.backgroundColor).toBe("rgb(255, 0, 170)");
 
     page.unmount();
     await user.keyboard("{ArrowRight}");
@@ -126,10 +127,27 @@ describe("the React cuboid", () => {
     expect(ref.current).toBeNull();
   });
 
+  it("keeps a turn when renamed and follows the page when the locale is removed", () => {
+    const ref = createRef<KyuubuCuboidHandle>();
+    const dims = [2, 3, 3] as const;
+    const right = parseCuboidMove("R", dims)!;
+    const mixed = turnCuboid(solvedCuboid(dims), dims, right);
+    const page = render(<KyuubuCuboid ref={ref} dims={dims} locale="ja" />);
+    const root = screen.getByLabelText("2×3×3の直方体パズル");
+    act(() => ref.current?.turn(right, { animate: false }));
+    page.rerender(<KyuubuCuboid ref={ref} dims={dims} />);
+    expect(screen.getByLabelText("A 2×3×3 cuboid")).toBe(root);
+    page.rerender(<KyuubuCuboid ref={ref} dims={dims} label="Box" />);
+    expect(screen.getByLabelText("Box").dataset.state).toBe(mixed);
+    page.rerender(<KyuubuCuboid ref={ref} dims={dims} label="New box" state={solvedCuboid(dims)} />);
+    expect(screen.getByLabelText("New box").dataset.state).toBe(solvedCuboid(dims));
+  });
+
   it("rebuilds for different sides and uses the new puzzle's solved state", () => {
     const ref = createRef<KyuubuCuboidHandle>();
     const page = render(<KyuubuCuboid ref={ref} dims={[2, 3, 3]} label="Box" />);
     const first = screen.getByLabelText("Box");
+    act(() => ref.current?.turn(parseCuboidMove("R", [2, 3, 3])!, { animate: false }));
     page.rerender(<KyuubuCuboid ref={ref} dims={[3, 3, 1]} label="Box" className="puzzle" style={{ width: 300 }} />);
     expect(first.isConnected).toBe(false);
     expect(screen.getByLabelText("Box").querySelectorAll("[data-slot]")).toHaveLength(30);

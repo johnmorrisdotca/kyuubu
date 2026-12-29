@@ -101,6 +101,11 @@ test("a cuboid follows its sides and colours into the shared link and iframe", a
   await expect(embedded).toHaveCount(1);
   await expect(embedded).toHaveAttribute("aria-label", "Box");
   await expect(embedded.locator("[data-slot]")).toHaveCount(52);
+  await page.goto("/embed-cuboid.html#dims=2x3x3&colours.U=%23abc");
+  await expect(embedded.locator('[data-face="U"]').first().locator("> div")).toHaveCSS(
+    "background-color",
+    "rgb(170, 187, 204)",
+  );
   await page.goto("/embed-cuboid.html?dims=1x1x1&theme=constructor&turnMs=Infinity");
   await expect(embedded).toHaveAttribute("data-dims", "3×3×3");
   expect(errors).toEqual([]);
@@ -262,21 +267,59 @@ test.describe("the copied code makes the same cube", () => {
   });
 
   test("the cuboid element draws the same puzzle and clears it when removed", async ({ page }) => {
-    await open(page, "builder.html?lang=en#make=cuboid&dims=2x3x4&label=Box&turn-ms=0&keyboard=page");
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await open(page, "builder.html?lang=en#make=cuboid&dims=2x3x3&label=Box&turn-ms=0&keyboard=page&colour-up=%23abc");
     await tab(page, "element").click();
     const text = await code(page).textContent();
-    const same = await page.evaluate(async (source) => {
+    const script = await page.evaluate((source) => {
       const holder = document.createElement("div");
-      holder.innerHTML = source.slice(source.indexOf("<kyuubu-cuboid-view"));
+      holder.innerHTML = source;
       document.body.append(holder);
-      await import("/cuboid-view.js");
-      const made = holder.querySelector("[data-kyuubu-cuboid]");
-      const shown = document.querySelector("#bld-stage [data-kyuubu-cuboid]");
-      const same = made.dataset.state === shown.dataset.state && made.getAttribute("aria-label") === "Box";
-      holder.remove();
-      return same && !holder.querySelector("[data-kyuubu-cuboid]");
+      return holder.querySelector('script[type="module"]').src;
     }, text);
+    expect(script).toBe("https://johnmorrisdotca.github.io/kyuubu/cuboid-view.js");
+    await page.evaluate(async (path) => {
+      await import(path);
+      const tag = document.querySelector("kyuubu-cuboid-view");
+      window.addEventListener(
+        "keydown",
+        () => {
+          tag.dataset.atKey = tag.querySelector("[data-kyuubu-cuboid]").dataset.state;
+        },
+        { once: true },
+      );
+    }, script.replace("https://johnmorrisdotca.github.io/kyuubu/", "/"));
+    const tag = page.locator("kyuubu-cuboid-view");
+    const made = tag.locator("[data-kyuubu-cuboid]");
+    const shown = stage(page).locator("[data-kyuubu-cuboid]");
+    const initial = await shown.getAttribute("data-state");
+    await expect(made).toHaveAttribute("data-state", initial);
+    await expect(made).toHaveAttribute("aria-label", "Box");
+    await expect(made.locator('[data-face="U"]').first().locator("> div")).toHaveCSS(
+      "background-color",
+      "rgb(170, 187, 204)",
+    );
+    await page.keyboard.press("r");
+    const turned = await tag.getAttribute("data-at-key");
+    expect(turned).toBeTruthy();
+    expect(turned).not.toBe(initial);
+    await expect(made).toHaveAttribute("data-state", turned);
+    await tag.evaluate((el) => el.setAttribute("label", "New box"));
+    await expect(made).toHaveAttribute("aria-label", "New box");
+    await expect(made).toHaveAttribute("data-state", turned);
+    const same = await tag.evaluate((el) => {
+      const root = el.firstElementChild;
+      el.setAttribute("label", "New box");
+      return el.firstElementChild === root;
+    });
     expect(same).toBe(true);
+    await tag.evaluate((el) => el.setAttribute("dims", "3x3x1"));
+    await expect(made.locator("[data-slot]")).toHaveCount(30);
+    const cleared = await tag.evaluate((el) => {
+      el.remove();
+      return el.querySelector("[data-kyuubu-cuboid]") === null;
+    });
+    expect(cleared).toBe(true);
   });
 
   test("the tag of a solve", async ({ page }) => {

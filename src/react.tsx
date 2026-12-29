@@ -6,6 +6,7 @@ import { type MoveListHandle, type MoveListOptions, mountMoveList } from "./move
 import { CUBE_SCALE_INTERACTIVE } from "./scale.ts";
 import type { CubeMove } from "./types.ts";
 import { type CubeTheme, CubeView, type CubeViewOptions } from "./view/view.ts";
+import { languageOf } from "./words.ts";
 
 /** What a parent can ask of the cube on the screen.
  *
@@ -265,6 +266,7 @@ export type KyuubuCuboidProps = CuboidViewOptions & {
 export function KyuubuCuboid({ ref, className, style, dims, state, onTurn, onLook, ...options }: KyuubuCuboidProps) {
   const box = useRef<HTMLDivElement>(null);
   const view = useRef<CuboidView | null>(null);
+  const previous = useRef<{ sides: string; state: string } | null>(null);
   const handlers = useRef({ onTurn, onLook });
   useEffect(() => {
     handlers.current = { onTurn, onLook };
@@ -280,12 +282,13 @@ export function KyuubuCuboid({ ref, className, style, dims, state, onTurn, onLoo
     const made = new CuboidView(box.current, {
       ...options,
       dims,
-      state,
+      state: state ?? (previous.current?.sides === sides ? previous.current.state : undefined),
       onTurn: (move, now) => handlers.current.onTurn?.(move, now),
       onLook: (y, p) => handlers.current.onLook?.(y, p),
     });
     view.current = made;
     return () => {
+      previous.current = { sides: made.dims.join("x"), state: made.state };
       made.destroy();
       view.current = null;
     };
@@ -295,7 +298,8 @@ export function KyuubuCuboid({ ref, className, style, dims, state, onTurn, onLoo
     if (state !== undefined && view.current !== null && view.current.state !== state) view.current.setState(state);
   }, [state]);
   useEffect(() => {
-    if (locale !== undefined) view.current?.setLocale(locale);
+    if (view.current === null) return;
+    view.current.setLocale(locale ?? languageOf(view.current.host.ownerDocument.documentElement.lang));
   }, [locale]);
   useEffect(() => {
     view.current?.setInteractive(interactive);

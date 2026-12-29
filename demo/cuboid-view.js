@@ -18,7 +18,7 @@ function optionsFrom(read) {
     } else if (row.kind === "choice") {
       if (row.choices.includes(value)) options[name] = name === "theme" ? CUBE_THEMES[value] : value;
     } else if (row.kind === "colour") {
-      if (/^#[0-9a-f]{6}$/i.test(value)) {
+      if (/^#[0-9a-f]{3}([0-9a-f]{3})?$/i.test(value)) {
         if (name === "plastic") options.plastic = value;
         else options.colours[name.slice(8)] = value;
       }
@@ -45,10 +45,12 @@ class CuboidElement extends HTMLElement {
     this.view = drawCuboid(this, (name) => this.getAttribute(name));
   }
 
-  attributeChangedCallback() {
-    if (this.view === null) return;
+  attributeChangedCallback(_name, before, after) {
+    if (this.view === null || before === after) return;
+    const options = optionsFrom((name) => this.getAttribute(name));
+    if (options.dims.every((side, at) => side === this.view.dims[at])) options.state = this.view.state;
     this.view.destroy();
-    this.view = drawCuboid(this, (name) => this.getAttribute(name));
+    this.view = new CuboidView(this, options);
   }
 
   disconnectedCallback() {

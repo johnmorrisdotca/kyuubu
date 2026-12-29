@@ -104,7 +104,7 @@ export const builder = familyEmbedBuilder({
       if (format === "html") {
         const base = cdn.replace("element-define.js", "");
         const themes = themed ? `  import { CUBE_THEMES } from "${base}index.js";\n` : "";
-        return `<div id="cuboid" style="width: 300px; height: 300px; position: relative"></div>\n<script type="module">\n${themes}  import { CuboidView } from "${base}cuboid/draw.js";\n  new CuboidView(document.getElementById("cuboid"), ${literal(lines, "  ")});\n</script>`;
+        return `<div data-cuboid-host style="width: 300px; height: 300px; position: relative"></div>\n<script type="module">\n${themes}  import { CuboidView } from "${base}cuboid/draw.js";\n  new CuboidView(document.querySelector("[data-cuboid-host]:empty"), ${literal(lines, "  ")});\n</script>`;
       }
       if (cuboid && format === "module")
         return `${sources}\n\n// #cuboid is an element with a size and position: relative.\nnew CuboidView(document.getElementById("cuboid"), ${literal(lines)});`;

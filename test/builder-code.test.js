@@ -92,6 +92,8 @@ describe("the code the builder writes", () => {
     expect(code.react).toContain("import { KyuubuCuboid }");
     expect(code.react).toContain("dims={[2, 3, 4]}");
     expect(code.react).toContain("interactive={false}");
+    expect(code.html).toContain("<div data-cuboid-host ");
+    expect(code.html).toContain('new CuboidView(document.querySelector("[data-cuboid-host]:empty"),');
     expect(code.element).toContain("<kyuubu-cuboid-view");
     expect(code.element).toContain('dims="2×3×4"');
     expect(code.url).toContain("embed-cuboid.html#dims=2%C3%973%C3%974&theme=paper");
