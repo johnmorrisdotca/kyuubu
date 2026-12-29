@@ -4,6 +4,8 @@ All notable changes to this project are documented here. The format follows [Kee
 
 ## [Unreleased]
 
+## [1.17.0] - 2026-12-28
+
 ### Added
 
 - Build a cuboid in the Builder, preview it and copy the code or an iframe link. Use `KyuubuCuboid` in React. / ビルダーで直方体を作って試し、コードやiframeのリンクをコピーできます。Reactでは`KyuubuCuboid`が使えます。
@@ -498,7 +500,8 @@ The first stable release, published as a tarball on GitHub Releases.
 - `Kyuubu`, a React component around `CubeView`.
 - A live demo on GitHub Pages.
 
-[Unreleased]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.3...HEAD
+[Unreleased]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.17.0...HEAD
+[1.17.0]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.3...v1.17.0
 [1.16.3]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.2...v1.16.3
 [1.16.2]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.1...v1.16.2
 [1.16.1]: https://github.com/johnmorrisdotca/kyuubu/compare/v1.16.0...v1.16.1
