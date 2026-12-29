@@ -44,7 +44,7 @@ test("there is a control for every choice the package lists, for each way of mak
   page,
 }) => {
   const errors = await open(page);
-  for (const name of ["view", "player", "turning"]) {
+  for (const name of Object.keys(MAKERS)) {
     await maker(page, name);
     const shown = await page.locator("[data-option]").evaluateAll((all) => all.map((el) => el.dataset.option));
     expect(shown.sort(), name).toEqual(
@@ -63,6 +63,51 @@ test("there is a control for every choice the package lists, for each way of mak
       .evaluateAll((all) => all.map((el) => el.querySelector(".fam-fine")?.textContent ?? ""));
     for (const line of lines) expect(line.length).toBeGreaterThan(15);
   }
+  expect(errors).toEqual([]);
+});
+
+test("a cuboid follows its sides and colours into the shared link and iframe", async ({ page }) => {
+  const errors = await open(page);
+  await maker(page, "cuboid");
+  const puzzle = stage(page).locator("[data-kyuubu-cuboid]");
+  await expect(puzzle).toHaveAttribute("data-dims", "2×3×3");
+  await page.locator("#opt-dims").fill("1x1x1");
+  await expect(page.getByTestId("bld-note")).toContainText("1×1×1");
+  await expect(page.getByTestId("bld-copy")).toBeDisabled();
+  await page.locator("#opt-dims").fill("3x3x1");
+  await expect(puzzle.locator("[data-slot]")).toHaveCount(30);
+  await page.locator("#opt-colour-up").fill("#ff00aa");
+  await pick(page, "locale", "ja");
+  await expect(puzzle).toHaveAttribute("aria-label", "3×3×1の直方体パズル");
+  await expect(code(page)).toContainText("dims: [3, 3, 1]");
+  await tab(page, "url").click();
+  const address = new URL(await code(page).textContent());
+  await tab(page, "iframe").click();
+  await expect(code(page)).toContainText(address.href.replaceAll("&", "&amp;"));
+  await tab(page, "url").click();
+  await page.reload();
+  await expect(puzzle).toHaveAttribute("data-dims", "3×3×1");
+  await expect(code(page)).toHaveText(address.href);
+  await page.goto(`/${address.pathname.split("/").pop()}${address.hash}`);
+  const embedded = page.locator("[data-kyuubu-cuboid]");
+  await expect(embedded).toHaveAttribute("aria-label", "3×3×1の直方体パズル");
+  await expect(embedded.locator('[data-face="U"]').first().locator("> div")).toHaveCSS(
+    "background-color",
+    "rgb(255, 0, 170)",
+  );
+  await page.evaluate(() => {
+    location.hash = "dims=2x3x4&interactive=0&label=Box";
+  });
+  await expect(embedded).toHaveCount(1);
+  await expect(embedded).toHaveAttribute("aria-label", "Box");
+  await expect(embedded.locator("[data-slot]")).toHaveCount(52);
+  await page.goto("/cuboid-embed.html#dims=2x3x3&colours.U=%23abc");
+  await expect(embedded.locator('[data-face="U"]').first().locator("> div")).toHaveCSS(
+    "background-color",
+    "rgb(170, 187, 204)",
+  );
+  await page.goto("/cuboid-embed.html?dims=1x1x1&theme=constructor&turnMs=Infinity");
+  await expect(embedded).toHaveAttribute("data-dims", "3×3×3");
   expect(errors).toEqual([]);
 });
 
@@ -102,9 +147,9 @@ test("choosing a size turns the cube beside it, the code and the address", async
   await expect(code(page)).not.toContainText("turnMs");
 });
 
-test("every format is there for every way of making a cube, and each follows the choices", async ({ page }) => {
+test("every format is there for every maker, and each follows the choices", async ({ page }) => {
   await open(page);
-  for (const name of ["view", "player", "turning"]) {
+  for (const name of Object.keys(MAKERS)) {
     await maker(page, name);
     if (name === "player") {
       await page.locator("#opt-scramble").fill("R U R' U'");
@@ -112,7 +157,8 @@ test("every format is there for every way of making a cube, and each follows the
       await page.locator("#opt-time").fill("3.13");
       await page.locator('[data-option="autoplay"] button').click();
     } else {
-      await pick(page, "size", 4);
+      if (name === "cuboid") await page.locator("#opt-dims").fill("2x3x4");
+      else await pick(page, "size", 4);
       await pick(page, "theme", "stickerless");
     }
     const formats = await page
@@ -130,7 +176,7 @@ test("every format is there for every way of making a cube, and each follows the
         );
         expect(text, `${name} ${format}`).toMatch(/autoplay/);
       } else {
-        expect(text, `${name} ${format}`).toMatch(/\b4\b/);
+        expect(text, `${name} ${format}`).toMatch(name === "cuboid" ? /2x3x4|2, 3, 4/ : /\b4\b/);
         expect(text, `${name} ${format}`).toMatch(/stickerless/);
       }
     }
@@ -218,6 +264,65 @@ test.describe("the copied code makes the same cube", () => {
     }, text);
     expect(same.count).toBe(96);
     expect(same.made).toBe(same.shown);
+  });
+
+  test("the cuboid element draws the same puzzle and clears it when removed", async ({ page }) => {
+    await page.emulateMedia({ reducedMotion: "no-preference" });
+    await open(page, "builder.html?lang=en#make=cuboid&dims=2x3x3&label=Box&turn-ms=0&keyboard=page&colour-up=%23abc");
+    await tab(page, "element").click();
+    const text = await code(page).textContent();
+    const script = await page.evaluate((source) => {
+      const holder = document.createElement("div");
+      holder.innerHTML = source;
+      document.body.append(holder);
+      return holder.querySelector('script[type="module"]').src;
+    }, text);
+    expect(script).toBe("https://johnmorrisdotca.github.io/kyuubu/cuboid-view.js");
+    await page.evaluate(
+      async (path) => {
+        await import(path);
+        const tag = document.querySelector("kyuubu-cuboid-view");
+        window.addEventListener(
+          "keydown",
+          () => {
+            tag.dataset.atKey = tag.querySelector("[data-kyuubu-cuboid]").dataset.state;
+          },
+          { once: true },
+        );
+      },
+      script.replace("https://johnmorrisdotca.github.io/kyuubu/", "/"),
+    );
+    const tag = page.locator("kyuubu-cuboid-view");
+    const made = tag.locator("[data-kyuubu-cuboid]");
+    const shown = stage(page).locator("[data-kyuubu-cuboid]");
+    const initial = await shown.getAttribute("data-state");
+    await expect(made).toHaveAttribute("data-state", initial);
+    await expect(made).toHaveAttribute("aria-label", "Box");
+    await expect(made.locator('[data-face="U"]').first().locator("> div")).toHaveCSS(
+      "background-color",
+      "rgb(170, 187, 204)",
+    );
+    await page.keyboard.press("r");
+    const turned = await tag.getAttribute("data-at-key");
+    expect(turned).toBeTruthy();
+    expect(turned).not.toBe(initial);
+    await expect(made).toHaveAttribute("data-state", turned);
+    await tag.evaluate((el) => el.setAttribute("label", "New box"));
+    await expect(made).toHaveAttribute("aria-label", "New box");
+    await expect(made).toHaveAttribute("data-state", turned);
+    const same = await tag.evaluate((el) => {
+      const root = el.firstElementChild;
+      el.setAttribute("label", "New box");
+      return el.firstElementChild === root;
+    });
+    expect(same).toBe(true);
+    await tag.evaluate((el) => el.setAttribute("dims", "3x3x1"));
+    await expect(made.locator("[data-slot]")).toHaveCount(30);
+    const cleared = await tag.evaluate((el) => {
+      el.remove();
+      return el.querySelector("[data-kyuubu-cuboid]") === null;
+    });
+    expect(cleared).toBe(true);
   });
 
   test("the tag of a solve", async ({ page }) => {
@@ -317,6 +422,7 @@ function lookOfAll(all) {
 test("the page is in Japanese when asked, and fits a phone, light and dark", async ({ page }) => {
   await open(page, "builder.html?lang=ja");
   await expect(page.locator("#bld-makers [data-maker=view]")).toHaveText("手で回すキューブ");
+  await expect(page.locator("#bld-makers [data-maker=cuboid]")).toHaveText("手で回す直方体");
   await expect(page.locator('[data-option="size"] .fam-fine')).toContainText("キューブの一辺");
   await expect(tab(page, "element")).toHaveCount(0);
   await maker(page, "player");

@@ -14,6 +14,7 @@ import { CUBE_OPTIONS } from "../src/index.ts";
 
 /** A choice that is not what leaving it out is, for any kind of option. */
 function other(option) {
+  if (option.id === "dims") return "2x3x4";
   if (option.kind === "boolean") return !option.default;
   if (option.kind === "number")
     return option.range.max === Number(option.default) ? option.range.min : option.range.max;
@@ -51,7 +52,10 @@ describe("the code the builder writes", () => {
       const settings = Object.fromEntries(applies(maker).map((option) => [option.id, everything[option.id]]));
       for (const format of MAKERS[maker].formats) {
         const text = codeFor(maker, format, CUBE_OPTIONS, settings);
-        const byAttribute = maker === "turning" || (maker === "player" && format !== "module");
+        const byAttribute =
+          maker === "turning" ||
+          (maker === "player" && format !== "module") ||
+          (maker === "cuboid" && ["element", "iframe", "url"].includes(format));
         const names = byAttribute
           ? attributesFor(CUBE_OPTIONS, settings, maker).map(([name]) => name)
           : entriesFor(CUBE_OPTIONS, settings, maker).map((entry) => entry.name.split(".")[0]);
@@ -69,10 +73,45 @@ describe("the code the builder writes", () => {
             format === "iframe" || format === "url"
               ? encodeURIComponent(value).replaceAll("%20", "+").replaceAll("%27", "'").replaceAll("&", "&amp;")
               : value;
-          expect(text, `${maker} ${format}: ${name} = ${value}`).toContain(spelled);
+          const expected = name === "dims" && !byAttribute ? "[2, 3, 4]" : spelled;
+          expect(text, `${maker} ${format}: ${name} = ${value}`).toContain(expected);
         }
       }
     }
+  });
+
+  it("writes a turnable cuboid in every format, with dimensions as numbers in code", () => {
+    const settings = { dims: "2×3×4", theme: "paper", "colour-up": "#ff00aa", interactive: false };
+    const code = allCode("cuboid", CUBE_OPTIONS, settings);
+    for (const format of ["module", "vue", "svelte", "angular", "html"]) {
+      expect(code[format]).toContain("new CuboidView");
+      expect(code[format]).toContain("dims: [2, 3, 4]");
+      expect(code[format]).toContain("theme: CUBE_THEMES.paper");
+      expect(code[format]).toContain('colours: { U: "#ff00aa" }');
+    }
+    expect(code.react).toContain("import { KyuubuCuboid }");
+    expect(code.react).toContain("dims={[2, 3, 4]}");
+    expect(code.react).toContain("interactive={false}");
+    expect(code.html).toContain("<div data-cuboid-host ");
+    expect(code.html).toContain('new CuboidView(document.querySelector("[data-cuboid-host]:empty"),');
+    expect(code.element).toContain("<kyuubu-cuboid-view");
+    expect(code.element).toContain('dims="2×3×4"');
+    expect(code.url).toContain("cuboid-embed.html#dims=2%C3%973%C3%974&theme=paper");
+    expect(code.url).toContain("colours.U=%23ff00aa");
+    expect(code.url).toContain("interactive=0");
+    expect(code.iframe).toContain(code.url.replaceAll("&", "&amp;"));
+    expect(codeFor("cuboid", "module", CUBE_OPTIONS, {})).toContain("dims: [3, 3, 3]");
+  });
+
+  it("keeps invalid sides out of copied code and escapes a label in each format", () => {
+    for (const dims of ["1x1x1", "8x2x3", "2x3", "2x3x4]; alert(1)"]) {
+      for (const text of Object.values(allCode("cuboid", CUBE_OPTIONS, { dims }))) expect(text).toBe("");
+    }
+    const code = allCode("cuboid", CUBE_OPTIONS, { label: '</script><img src="x">' });
+    expect(code.element).toContain("&lt;/script&gt;");
+    expect(code.html).toContain("\\u003c/script>");
+    expect(code.react).toContain("\\u003c/script>");
+    expect(code.iframe).toContain("%3C%2Fscript%3E");
   });
 
   it("writes nothing for a choice that is what leaving it out would be, bar what a cube cannot do without", () => {

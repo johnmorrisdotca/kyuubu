@@ -26,6 +26,12 @@ if (reading.ok) console.log(turnAllCuboid(solvedCuboid(dims), dims, reading.move
 else console.log(reading.token, reading.fault);
 ```
 
+## 直方体を作る
+
+[ビルダー](https://johnmorrisdotca.github.io/kyuubu/builder.html#make=cuboid)で**手で回す直方体**を選び、`2x3x3`のように3辺の長さを入れます。パズルを試してから、コードやiframeのURLをコピーできます。カスタム要素のタブでは、デモサイトから`<kyuubu-cuboid-view>`を読み込みます。
+
+Reactでは`@johnmorrisdotca/kyuubu/react`から`KyuubuCuboid`を読み込み、`dims={[2, 3, 3]}`を渡します。表示は入れ物の幅に合わせた正方形です。
+
 ## 表示と再生
 
 [CuboidView](api:CuboidView)には`size`の代わりに`dims`を渡します。[直方体プレイヤー](entry:cuboid-play)と[要素](entry:cuboid-element)も同じ回転の規則を守ります。詳しくは[Cuboids](../../cuboids.md)と[使い方](../../CUBOIDS-USE.md)を参照してください。

@@ -89,9 +89,9 @@ const parts = {
     id,
     title: "Kyuubu キューブ — Twisty cube puzzle for the browser",
     description:
-      "Choose every option Kyuubu offers, watch the cube change as you do, and copy the code that makes exactly that cube: a custom element, an ES module, an iframe, React, Vue, Svelte or Angular. The choices are in the address, so a link shares the cube.",
+      "Choose a cube or a cuboid, watch it change and copy the code for your page. Share the puzzle with a link.",
     ogTitle: "Kyuubu キューブ · builder",
-    ogDescription: "Every option of a turning cube in one page, with the code for the cube you build.",
+    ogDescription: "Build a cube or a cuboid and copy the code for your page.",
   }),
   builderHeader: familyHeader({ id, links: LINKS }),
   cuboidsHead: familyHead({
@@ -165,18 +165,20 @@ for (const file of [
   "famous.js",
   "cubes.js",
   "cuboids.js",
+  "cuboid-view.js",
   "snippets.js",
   "builder.js",
   "builder-code.js",
 ])
   cpSync(`demo/${file}`, `site/${file}`);
-// The two pages made to sit in another site's iframe: each has the credit line in its small form.
+// The pages made to sit in another site's iframe: each has the credit line in its small form.
 const embedCredits = pageCreditsHtml(
   { en: ["A puzzle from the Kyuubu package (MIT)."], ja: ["Kyuubu パッケージ（MIT）のパズルです。"] },
   { href: "https://johnmorrisdotca.github.io/kyuubu/", embed: true },
 );
 for (const [from, to] of [
   ["embed.html", "embed.html"],
+  ["cuboid-embed.html", "cuboid-embed.html"],
   ["scramble-embed.html", "embed-scramble.html"],
 ])
   writeFileSync(
@@ -197,7 +199,7 @@ writeFileSync(
 writeFileSync(
   "site/builder-code.js",
   readFileSync("demo/builder-code.js", "utf8")
-    .replace('from "../dist/index.js"', 'from "./dist/index.js"')
+    .replaceAll('from "../dist/', 'from "./dist/')
     .replace('from "@johnmorrisdotca/kazoku-ui/family-template"', 'from "./family-embed-builder.js"'),
 );
 

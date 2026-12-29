@@ -9,6 +9,12 @@ const views = [
   { name: "cube", path: "/?lang=en", ready: "#stage [data-kyuubu]", screenshot: "stage" },
   { name: "cuboids", path: "/cuboids.html?lang=en", ready: "#stage [data-kyuubu-cuboid]", screenshot: "stage" },
   { name: "builder", path: "/builder.html?lang=en", ready: "#bld-stage [data-kyuubu]", screenshot: "bld-stage" },
+  {
+    name: "cuboid builder",
+    path: "/builder.html?lang=en#make=cuboid&dims=2x3x3",
+    ready: "#bld-stage [data-kyuubu-cuboid]",
+  },
+  { name: "cuboid embed", path: "/cuboid-embed.html#dims=2x3x3", ready: "#cuboid [data-kyuubu-cuboid]" },
   { name: "turning cubes", path: "/cubes.html?lang=en", ready: "#widget-large [data-kyuubu]" },
   { name: "famous solves", path: "/famous.html?lang=en", ready: "#player [data-kyuubu]" },
   { name: "how to play", path: "/?lang=en#how", ready: "#how .fam-facts" },

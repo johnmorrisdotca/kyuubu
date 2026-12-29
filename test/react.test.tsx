@@ -5,8 +5,9 @@ import userEvent from "@testing-library/user-event";
 import { createRef, StrictMode } from "react";
 import { afterEach, describe, expect, it, vi } from "vitest";
 
+import { parseCuboidMove, solvedCuboid, turnCuboid } from "../src/cuboid/index.ts";
 import { parseMove, solvedCube, turnCube } from "../src/index.ts";
-import { Kyuubu, type KyuubuHandle, KyuubuMoves } from "../src/react.tsx";
+import { Kyuubu, KyuubuCuboid, type KyuubuCuboidHandle, type KyuubuHandle, KyuubuMoves } from "../src/react.tsx";
 
 afterEach(cleanup);
 
@@ -62,6 +63,96 @@ describe("the React cube", () => {
     expect(first.isConnected).toBe(false);
     expect(screen.getByLabelText("A 4×4 cube").querySelectorAll("[data-slot]")).toHaveLength(96);
     expect(ref.current?.state()).toBe(solvedCube(4));
+  });
+});
+
+describe("the React cuboid", () => {
+  it("keeps the same puzzle for equal sides, updates the handlers and removes the keys on unmount", async () => {
+    const user = userEvent.setup();
+    const dims = [2, 3, 3] as const;
+    const ref = createRef<KyuubuCuboidHandle>();
+    const onTurn = vi.fn();
+    const nextTurn = vi.fn();
+    const onLook = vi.fn();
+    const right = parseCuboidMove("R", dims)!;
+    const solved = solvedCuboid(dims);
+    const mixed = turnCuboid(solved, dims, right);
+    const page = render(
+      <StrictMode>
+        <KyuubuCuboid ref={ref} dims={dims} locale="en" keyboard="page" turnMs={0} onTurn={onTurn} data-testid="box" />
+      </StrictMode>,
+    );
+    const root = screen.getByLabelText("A 2×3×3 cuboid");
+    expect(screen.getByTestId("box").style.position).toBe("relative");
+    expect(root.querySelectorAll("[data-slot]")).toHaveLength(42);
+    await user.keyboard("r");
+    expect(ref.current?.state()).toBe(mixed);
+    expect(onTurn).toHaveBeenCalledExactlyOnceWith(right, mixed);
+
+    page.rerender(
+      <StrictMode>
+        <KyuubuCuboid
+          ref={ref}
+          dims={[2, 3, 3]}
+          state={solved}
+          locale="ja"
+          keyboard="page"
+          turnMs={0}
+          onTurn={nextTurn}
+          onLook={onLook}
+          interactive={false}
+        />
+      </StrictMode>,
+    );
+    expect(screen.getByLabelText("2×3×3の直方体パズル")).toBe(root);
+    expect(ref.current?.state()).toBe(solved);
+    await user.keyboard("r");
+    expect(nextTurn).not.toHaveBeenCalled();
+    act(() => ref.current?.resetLook());
+    expect(onLook).toHaveBeenCalledExactlyOnceWith(-35, 28);
+    act(() => ref.current?.setState(mixed));
+    expect(root.dataset.state).toBe(mixed);
+    act(() => ref.current?.setState(solved));
+    act(() => ref.current?.turn(right, { animate: false }));
+    expect(nextTurn).not.toHaveBeenCalled();
+    expect(root.dataset.state).toBe(mixed);
+    act(() => ref.current?.turn(right, { animate: false, report: true }));
+    expect(nextTurn).toHaveBeenCalledExactlyOnceWith(right, turnCuboid(mixed, dims, right));
+    act(() => ref.current?.setTheme({ colours: { U: "#ff00aa" } }));
+    expect(root.querySelector<HTMLElement>('[data-face="U"] > div')?.style.backgroundColor).toBe("rgb(255, 0, 170)");
+
+    page.unmount();
+    await user.keyboard("{ArrowRight}");
+    expect(onLook).toHaveBeenCalledTimes(1);
+    expect(ref.current).toBeNull();
+  });
+
+  it("keeps a turn when renamed and follows the page when the locale is removed", () => {
+    const ref = createRef<KyuubuCuboidHandle>();
+    const dims = [2, 3, 3] as const;
+    const right = parseCuboidMove("R", dims)!;
+    const mixed = turnCuboid(solvedCuboid(dims), dims, right);
+    const page = render(<KyuubuCuboid ref={ref} dims={dims} locale="ja" />);
+    const root = screen.getByLabelText("2×3×3の直方体パズル");
+    act(() => ref.current?.turn(right, { animate: false }));
+    page.rerender(<KyuubuCuboid ref={ref} dims={dims} />);
+    expect(screen.getByLabelText("A 2×3×3 cuboid")).toBe(root);
+    page.rerender(<KyuubuCuboid ref={ref} dims={dims} label="Box" />);
+    expect(screen.getByLabelText("Box").dataset.state).toBe(mixed);
+    page.rerender(<KyuubuCuboid ref={ref} dims={dims} label="New box" state={solvedCuboid(dims)} />);
+    expect(screen.getByLabelText("New box").dataset.state).toBe(solvedCuboid(dims));
+  });
+
+  it("rebuilds for different sides and uses the new puzzle's solved state", () => {
+    const ref = createRef<KyuubuCuboidHandle>();
+    const page = render(<KyuubuCuboid ref={ref} dims={[2, 3, 3]} label="Box" />);
+    const first = screen.getByLabelText("Box");
+    act(() => ref.current?.turn(parseCuboidMove("R", [2, 3, 3])!, { animate: false }));
+    page.rerender(<KyuubuCuboid ref={ref} dims={[3, 3, 1]} label="Box" className="puzzle" style={{ width: 300 }} />);
+    expect(first.isConnected).toBe(false);
+    expect(screen.getByLabelText("Box").querySelectorAll("[data-slot]")).toHaveLength(30);
+    expect(ref.current?.state()).toBe(solvedCuboid([3, 3, 1]));
+    expect(page.container.firstElementChild?.className).toBe("puzzle");
   });
 });
 

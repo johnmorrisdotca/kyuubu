@@ -46,7 +46,7 @@ The options, the examples and the tables are in [docs/CUBOIDS-USE.md](../CUBOIDS
 | Import | What it holds |
 | --- | --- |
 | `@johnmorrisdotca/kyuubu` | The model, notation, scrambles, the solver, export and import, `CubeView`, the guide, the replay and the words |
-| `@johnmorrisdotca/kyuubu/react` | `Kyuubu`, a component wrapping `CubeView` |
+| `@johnmorrisdotca/kyuubu/react` | `Kyuubu` for `CubeView` and `KyuubuCuboid` for `CuboidView` |
 | `@johnmorrisdotca/kyuubu/famous` | The record solves |
 | `@johnmorrisdotca/kyuubu/player` | `mountPlayer`: a solve with its controls |
 | `@johnmorrisdotca/kyuubu/element`, `/element/define` | `<kyuubu-cube>` and `<kyuubu-scramble>` |

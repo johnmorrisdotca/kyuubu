@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <meta name="robots" content="noindex" />
+    <meta name="color-scheme" content="light dark" />
+    <title>Kyuubu · Cuboid / 直方体</title>
+    <style>
+      html, body { margin: 0; }
+      html { touch-action: manipulation; }
+      body { color: CanvasText; background: Canvas; padding: 8px; }
+      #cuboid { position: relative; width: min(100%, calc(100vh - 56px)); aspect-ratio: 1; margin: 0 auto; }
+      kazoku-page-credits { display: block; text-align: right; margin-top: 4px; background: Canvas; }
+    </style>
+  </head>
+  <body>
+    <div id="cuboid"></div>
+    <!--frame:credits-->
+    <script type="module" src="page-frame.js"></script>
+    <script type="module">
+      import { drawCuboid } from "./cuboid-view.js";
+
+      const box = document.getElementById("cuboid");
+      let view;
+      function draw() {
+        const q = new URLSearchParams(location.hash.length > 1 ? location.hash.slice(1) : location.search);
+        const locale = q.get("locale");
+        document.documentElement.lang = ["ja", "fr"].includes(locale) ? locale : "en";
+        view?.destroy();
+        view = drawCuboid(box, (name) => q.get(name));
+      }
+      addEventListener("hashchange", draw);
+      draw();
+    </script>
+  </body>
+</html>

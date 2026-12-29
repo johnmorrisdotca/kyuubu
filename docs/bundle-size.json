@@ -6,8 +6,8 @@
       "gzip": 45619
     },
     "./react": {
-      "minified": 98433,
-      "gzip": 31296
+      "minified": 122222,
+      "gzip": 36158
     },
     "./famous": {
       "minified": 11449,

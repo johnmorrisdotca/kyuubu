@@ -1,10 +1,12 @@
 import { type CSSProperties, type Ref, useEffect, useImperativeHandle, useRef } from "react";
 
 import type { CubeFace } from "./cube.ts";
+import { CuboidView, type CuboidViewOptions } from "./cuboid/draw.ts";
 import { type MoveListHandle, type MoveListOptions, mountMoveList } from "./move-list.ts";
 import { CUBE_SCALE_INTERACTIVE } from "./scale.ts";
 import type { CubeMove } from "./types.ts";
 import { type CubeTheme, CubeView, type CubeViewOptions } from "./view/view.ts";
+import { languageOf } from "./words.ts";
 
 /** What a parent can ask of the cube on the screen.
  *
@@ -206,6 +208,114 @@ export function Kyuubu({
   }));
 
   // With no class of its own the box is a square as wide as its container; a class says where it sits and how big it is, and is left to.
+  const boxStyle: CSSProperties =
+    className === undefined ? { position: "relative", width: "100%", aspectRatio: "1 / 1", ...style } : { ...style };
+  return <div ref={box} className={className} style={boxStyle} {...data} />;
+}
+
+/** What a parent can ask of a cuboid on the screen.
+ *
+ * @example
+ * ```ts no-run
+ * import type { KyuubuCuboidHandle } from "@johnmorrisdotca/kyuubu/react";
+ * import { createRef } from "react";
+ *
+ * const ref = createRef<KyuubuCuboidHandle>();
+ * ref.current?.resetLook();
+ * console.log(ref.current?.state());
+ * ```
+ */
+export type KyuubuCuboidHandle = Pick<CuboidView, "turn" | "setState" | "resetLook" | "setTheme"> & {
+  /** The stickers once every turn asked for is done. */
+  state: () => string;
+};
+
+/** The options of `CuboidView` and the box's class, style and data attributes.
+ *
+ * @example
+ * ```ts
+ * import type { KyuubuCuboidProps } from "@johnmorrisdotca/kyuubu/react";
+ *
+ * const value: KyuubuCuboidProps = { dims: [2, 3, 3], "data-puzzle": "daily" };
+ * console.log(value.dims);
+ * ```
+ */
+export type KyuubuCuboidProps = CuboidViewOptions & {
+  className?: string;
+  style?: CSSProperties;
+  ref?: Ref<KyuubuCuboidHandle>;
+  [data: `data-${string}`]: string | undefined;
+};
+
+/**
+ * A cuboid to turn. Give its width, height and depth in `dims`.
+ * The box is a square as wide as its container. With a `className`,
+ * give the box a size and a relative or absolute position.
+ *
+ * @param options - The cuboid's dimensions, view options and box props.
+ * @returns A host element that draws the cuboid and removes it on unmount.
+ *
+ * @example
+ * ```ts
+ * import { KyuubuCuboid } from "@johnmorrisdotca/kyuubu/react";
+ * import { createElement } from "react";
+ *
+ * console.log(createElement(KyuubuCuboid, { dims: [2, 3, 3] }).props.dims);
+ * ```
+ */
+export function KyuubuCuboid({ ref, className, style, dims, state, onTurn, onLook, ...options }: KyuubuCuboidProps) {
+  const box = useRef<HTMLDivElement>(null);
+  const view = useRef<CuboidView | null>(null);
+  const previous = useRef<{ sides: string; state: string } | null>(null);
+  const handlers = useRef({ onTurn, onLook });
+  useEffect(() => {
+    handlers.current = { onTurn, onLook };
+  }, [onTurn, onLook]);
+
+  const { locale, interactive = true, turnMs = 160, keyboard, commitAngle, yaw, pitch, fill, label, rounded } = options;
+  const data = Object.fromEntries(Object.entries(options).filter(([key]) => key.startsWith("data-")));
+  const sides = dims.join("x");
+  const appearance = JSON.stringify([options.colours, options.theme, options.plastic]);
+  // biome-ignore lint/correctness/useExhaustiveDependencies: Compare dimensions and appearance by value. Mutable options have their own effects.
+  useEffect(() => {
+    if (box.current === null) return;
+    const made = new CuboidView(box.current, {
+      ...options,
+      dims,
+      state: state ?? (previous.current?.sides === sides ? previous.current.state : undefined),
+      onTurn: (move, now) => handlers.current.onTurn?.(move, now),
+      onLook: (y, p) => handlers.current.onLook?.(y, p),
+    });
+    view.current = made;
+    return () => {
+      previous.current = { sides: made.dims.join("x"), state: made.state };
+      made.destroy();
+      view.current = null;
+    };
+  }, [sides, appearance, keyboard, commitAngle, yaw, pitch, fill, label, rounded]);
+
+  useEffect(() => {
+    if (state !== undefined && view.current !== null && view.current.state !== state) view.current.setState(state);
+  }, [state]);
+  useEffect(() => {
+    if (view.current === null) return;
+    view.current.setLocale(locale ?? languageOf(view.current.host.ownerDocument.documentElement.lang));
+  }, [locale]);
+  useEffect(() => {
+    view.current?.setInteractive(interactive);
+  }, [interactive]);
+  useEffect(() => {
+    view.current?.setTurnMs(turnMs);
+  }, [turnMs]);
+
+  useImperativeHandle(ref, () => ({
+    turn: (move, options) => view.current?.turn(move, options),
+    setState: (next, sides) => view.current?.setState(next, sides),
+    resetLook: () => view.current?.resetLook(),
+    setTheme: (next) => view.current?.setTheme(next),
+    state: () => view.current?.state ?? state ?? "",
+  }));
+
   const boxStyle: CSSProperties =
     className === undefined ? { position: "relative", width: "100%", aspectRatio: "1 / 1", ...style } : { ...style };
   return <div ref={box} className={className} style={boxStyle} {...data} />;
