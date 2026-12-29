@@ -278,17 +278,20 @@ test.describe("the copied code makes the same cube", () => {
       return holder.querySelector('script[type="module"]').src;
     }, text);
     expect(script).toBe("https://johnmorrisdotca.github.io/kyuubu/cuboid-view.js");
-    await page.evaluate(async (path) => {
-      await import(path);
-      const tag = document.querySelector("kyuubu-cuboid-view");
-      window.addEventListener(
-        "keydown",
-        () => {
-          tag.dataset.atKey = tag.querySelector("[data-kyuubu-cuboid]").dataset.state;
-        },
-        { once: true },
-      );
-    }, script.replace("https://johnmorrisdotca.github.io/kyuubu/", "/"));
+    await page.evaluate(
+      async (path) => {
+        await import(path);
+        const tag = document.querySelector("kyuubu-cuboid-view");
+        window.addEventListener(
+          "keydown",
+          () => {
+            tag.dataset.atKey = tag.querySelector("[data-kyuubu-cuboid]").dataset.state;
+          },
+          { once: true },
+        );
+      },
+      script.replace("https://johnmorrisdotca.github.io/kyuubu/", "/"),
+    );
     const tag = page.locator("kyuubu-cuboid-view");
     const made = tag.locator("[data-kyuubu-cuboid]");
     const shown = stage(page).locator("[data-kyuubu-cuboid]");
